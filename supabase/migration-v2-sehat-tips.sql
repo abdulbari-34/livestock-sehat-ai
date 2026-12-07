@@ -513,14 +513,14 @@ drop policy if exists "sehat_tips_videos_upload_own_folder" on storage.objects;
 create policy "sehat_tips_videos_upload_own_folder" on storage.objects
   for insert with check (
     bucket_id = 'sehat-tips-videos'
-    and storage.foldername(name) = auth.uid()::text
+    and (storage.foldername(name))[1] = auth.uid()::text
   );
 
 drop policy if exists "sehat_tips_videos_delete_own" on storage.objects;
 create policy "sehat_tips_videos_delete_own" on storage.objects
   for delete using (
     bucket_id = 'sehat-tips-videos'
-    and storage.foldername(name) = auth.uid()::text
+    and (storage.foldername(name))[1] = auth.uid()::text
   );
 
 -- NOTE: file type (mp4/webm/mov) and the 500 MB size cap are enforced in the
