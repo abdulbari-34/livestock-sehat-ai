@@ -13,7 +13,7 @@ import type {
 export const dynamic = "force-dynamic";
 
 const inputCls =
-  "mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-stone-900 focus:border-brand-600 focus:outline-none";
+  "mt-1 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2 text-[#1C1917] focus:border-brand-600 focus:outline-none";
 const labelCls = "block text-sm font-semibold text-stone-800";
 
 interface ScheduleRow extends VaccinationScheduleItem {
@@ -65,8 +65,8 @@ function ScheduleGroup({
       : tone === "amber"
         ? "rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800"
         : tone === "green"
-          ? "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
-          : "rounded-full bg-stone-200 px-3 py-1 text-xs font-semibold text-stone-700";
+          ? "rounded-full bg-[#EAF4EC] px-3 py-1 text-xs font-semibold text-[#1B4332]"
+          : "rounded-full bg-[#E7E5E4] px-3 py-1 text-xs font-semibold text-stone-700";
   const statusLabel =
     tone === "red"
       ? "Overdue"
@@ -76,27 +76,27 @@ function ScheduleGroup({
           ? "Done"
           : "Upcoming";
   return (
-    <section className="rounded-xl border border-stone-200 bg-white p-5">
-      <h2 className="text-lg font-bold text-stone-900">
+    <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+      <h2 className="text-lg font-bold text-[#1C1917]">
         {title} ({rows.length})
       </h2>
       {rows.length === 0 ? (
-        <p className="mt-2 text-sm text-stone-600">Is mein kuch nahi hai.</p>
+        <p className="mt-2 text-sm text-[#57534E]">Is mein kuch nahi hai.</p>
       ) : (
         <ul className="mt-3 space-y-3">
           {rows.map((row) => (
             <li
               key={row.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-stone-200 p-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E7E5E4] p-3"
             >
               <div>
-                <p className="font-semibold text-stone-900">
+                <p className="font-semibold text-[#1C1917]">
                   {row.vaccine_name}
                   {row.animals?.name_or_tag
                     ? ` — ${row.animals.name_or_tag}`
                     : ""}
                 </p>
-                <p className="mt-1 text-sm text-stone-600">
+                <p className="mt-1 text-sm text-[#57534E]">
                   Due: {formatDate(row.due_date)} •{" "}
                   {row.status === "done"
                     ? "Ho gaya"
@@ -260,22 +260,22 @@ export default function HealthPage() {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
-        <p className="text-stone-600">Loading... (barah-e-karam intezar karen)</p>
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+        <p className="text-[#57534E]">Loading... (barah-e-karam intezar karen)</p>
       </div>
     );
   }
 
   if (!signedIn) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-white p-5 text-center">
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-center">
         <h1 className="text-2xl font-bold text-brand-900">Health</h1>
-        <p className="mt-2 text-stone-600">
+        <p className="mt-2 text-[#57534E]">
           Vaccination schedule dekhne ke liye pehle sign in karen.
         </p>
         <Link
           href="/auth"
-          className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           Sign in karen
         </Link>
@@ -287,16 +287,16 @@ export default function HealthPage() {
     return (
       <div className="space-y-6">
         <h1 className="text-2xl font-bold text-brand-900">Health</h1>
-        <div className="rounded-xl border border-stone-200 bg-white p-5 text-center">
-          <p className="text-lg font-semibold text-stone-900">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-center">
+          <p className="text-lg font-semibold text-[#1C1917]">
             Abhi koi janwar add nahi kiya
           </p>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-[#57534E]">
             Vaccination schedule tab dikhega jab ap pehla janwar add karenge.
           </p>
           <Link
             href="/animals/new"
-            className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+            className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
           >
             Add Animal
           </Link>
@@ -314,13 +314,13 @@ export default function HealthPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-brand-900">Health</h1>
-        <p className="mt-1 text-sm text-stone-600">
+        <p className="mt-1 text-sm text-[#57534E]">
           Sab janwaron ka vaccination schedule — overdue, due soon, aur done.
         </p>
       </div>
 
       {error && (
-        <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <p className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           Error: {error}
         </p>
       )}
@@ -339,17 +339,17 @@ export default function HealthPage() {
       <ScheduleGroup title="Aane wale (upcoming)" tone="stone" rows={upcoming} />
 
       {/* Add health record */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
-        <h2 className="text-lg font-bold text-stone-900">
+      <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+        <h2 className="text-lg font-bold text-[#1C1917]">
           Health record add karen
         </h2>
         {formError && (
-          <p className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <p className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
             {formError}
           </p>
         )}
         {formSuccess && (
-          <p className="mt-3 rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-brand-800">
+          <p className="mt-3 rounded-xl border border-brand-200 bg-brand-50 p-3 text-sm text-brand-800">
             {formSuccess}
           </p>
         )}
@@ -475,7 +475,7 @@ export default function HealthPage() {
           <button
             type="submit"
             disabled={formSaving}
-            className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+            className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
           >
             {formSaving ? "Save ho raha hai..." : "Record save karen"}
           </button>

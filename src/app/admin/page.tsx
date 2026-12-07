@@ -5,6 +5,8 @@ export const dynamic = "force-dynamic";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase/client";
+import TipsAdmin from "@/components/admin/TipsAdmin";
+import AiKeysPanel from "@/components/admin/AiKeysPanel";
 import type {
   CommunityPost,
   MarketplaceListing,
@@ -21,7 +23,7 @@ const btnSecondary =
   "rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50";
 const btnDanger =
   "rounded-lg border border-red-600 bg-white px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50";
-const cardCls = "rounded-xl border border-stone-200 bg-white p-5";
+const cardCls = "rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm";
 
 interface PostWithRelations extends Omit<CommunityPost, "profiles"> {
   profiles?: { name: string } | null;
@@ -543,6 +545,29 @@ export default function AdminPage() {
             </table>
           </div>
         )}
+      </section>
+      {/* ---- (f-i) Sehat Tips admin: moderation, Tip of the Day, reports, stats ---- */}
+      <section className={`${cardCls} mt-6`}>
+        <h2 className="text-xl font-bold text-[#1B4332]">Sehat Tips Admin</h2>
+        <p className="mt-1 text-sm text-stone-600">
+          Pending tips approve/reject karen, Tip of the Day chunen, reports
+          dekhen, aur tips stats dekhen.
+        </p>
+        <div className="mt-4">
+          <TipsAdmin />
+        </div>
+      </section>
+
+      {/* ---- (j) AI Keys & Models ---- */}
+      <section className={`${cardCls} mt-6`}>
+        <h2 className="text-xl font-bold text-[#1B4332]">AI Keys &amp; Models</h2>
+        <p className="mt-1 text-sm text-stone-600">
+          Gemini, ChatGPT, Grok, ya kisi aur model ki key yahan dalen — key
+          save hote hi Sehat Check usi se jawab dega, koi redeploy nahi.
+        </p>
+        <div className="mt-4">
+          <AiKeysPanel />
+        </div>
       </section>
     </main>
   );

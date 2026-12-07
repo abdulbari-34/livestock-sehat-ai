@@ -127,18 +127,18 @@ export default function CommunityListPage() {
   }
 
   if (loading) {
-    return <p className="py-10 text-center text-stone-500">Loading communities...</p>;
+    return <p className="py-10 text-center text-[#57534E]">Loading communities...</p>;
   }
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-brand-900">Community</h1>
-        <p className="mt-1 text-stone-600">
+        <p className="mt-1 text-[#57534E]">
           Apne sheher ke kisano se baat karen — sawal poochhen, tajurba share karen.
         </p>
         {!userId && (
-          <p className="mt-3 rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-900">
+          <p className="mt-3 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
             Sign in to join a community and post.{" "}
             <Link href="/auth" className="font-semibold underline">
               Sign in karen
@@ -148,11 +148,11 @@ export default function CommunityListPage() {
       </div>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
       )}
 
       {communities.length === 0 ? (
-        <p className="rounded-xl border border-stone-200 bg-white p-5 text-stone-600">
+        <p className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-[#57534E]">
           Abhi koi community nahi hai.
         </p>
       ) : (
@@ -162,7 +162,7 @@ export default function CommunityListPage() {
             return (
               <article
                 key={c.id}
-                className="rounded-xl border border-stone-200 bg-white p-5"
+                className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <h2 className="text-lg font-semibold text-brand-900">
@@ -180,23 +180,23 @@ export default function CommunityListPage() {
                     {c.type === "general" ? "General" : "City"}
                   </span>
                 </div>
-                {c.city && <p className="mt-1 text-sm text-stone-500">{c.city}</p>}
+                {c.city && <p className="mt-1 text-sm text-[#57534E]">{c.city}</p>}
                 {c.description && (
-                  <p className="mt-2 text-sm text-stone-600">{c.description}</p>
+                  <p className="mt-2 text-sm text-[#57534E]">{c.description}</p>
                 )}
-                <p className="mt-3 text-sm text-stone-500">
+                <p className="mt-3 text-sm text-[#57534E]">
                   {memberCounts[c.id] ?? 0} member
                   {(memberCounts[c.id] ?? 0) === 1 ? "" : "s"}
                 </p>
                 {latestPost[c.id] && (
-                  <p className="mt-1 truncate text-sm text-stone-600">
+                  <p className="mt-1 truncate text-sm text-[#57534E]">
                     Latest: {latestPost[c.id]}
                   </p>
                 )}
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link
                     href={`/community/${c.id}`}
-                    className="rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+                    className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
                   >
                     View posts
                   </Link>
@@ -206,7 +206,7 @@ export default function CommunityListPage() {
                         type="button"
                         disabled={busyId === c.id}
                         onClick={() => toggleJoin(c.id, true)}
-                        className="rounded-lg border border-stone-300 bg-white px-4 py-2 font-semibold text-stone-700 disabled:opacity-50"
+                        className="rounded-xl border border-[#D6D3D1] bg-white px-4 py-2 font-semibold text-stone-700 disabled:opacity-50"
                       >
                         {busyId === c.id ? "Leaving..." : "Leave"}
                       </button>
@@ -215,7 +215,7 @@ export default function CommunityListPage() {
                         type="button"
                         disabled={busyId === c.id}
                         onClick={() => toggleJoin(c.id, false)}
-                        className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                        className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                       >
                         {busyId === c.id ? "Joining..." : "Join"}
                       </button>

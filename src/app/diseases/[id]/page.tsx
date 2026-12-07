@@ -60,19 +60,19 @@ export default function DiseaseDetailPage() {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
-        <p className="text-sm text-stone-600">Loading...</p>
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+        <p className="text-sm text-[#57534E]">Loading...</p>
       </div>
     );
   }
 
   if (error || !disease) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <p className="text-sm text-red-600">{error || "Bimari nahi mili."}</p>
         <Link
           href="/diseases"
-          className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           Disease library par wapas
         </Link>
@@ -86,7 +86,7 @@ export default function DiseaseDetailPage() {
         ← Disease library par wapas
       </Link>
 
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-bold text-brand-900">
             {disease.name} {disease.name_urdu ? `(${disease.name_urdu})` : ""}
@@ -102,17 +102,17 @@ export default function DiseaseDetailPage() {
             </span>
           )}
         </div>
-        <p className="mt-3 text-sm text-stone-600">
-          <span className="font-semibold text-stone-900">Janwar: </span>
+        <p className="mt-3 text-sm text-[#57534E]">
+          <span className="font-semibold text-[#1C1917]">Janwar: </span>
           {disease.animal_types.length > 0
             ? disease.animal_types.map((t) => ANIMAL_TYPE_LABELS[t]).join(", ")
             : "Sab janwar"}
         </p>
       </div>
 
-      <div className="space-y-4 rounded-xl border border-stone-200 bg-white p-5">
+      <div className="space-y-4 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div>
-          <h2 className="font-semibold text-stone-900">Alamat (Symptoms)</h2>
+          <h2 className="font-semibold text-[#1C1917]">Alamat (Symptoms)</h2>
           {disease.symptoms.length > 0 ? (
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-stone-700">
               {disease.symptoms.map((s, i) => (
@@ -122,19 +122,19 @@ export default function DiseaseDetailPage() {
           ) : disease.symptoms_text ? (
             <p className="mt-1 text-sm text-stone-700">{disease.symptoms_text}</p>
           ) : (
-            <p className="mt-1 text-sm text-stone-600">Alamat abhi darj nahi hain.</p>
+            <p className="mt-1 text-sm text-[#57534E]">Alamat abhi darj nahi hain.</p>
           )}
         </div>
 
         <div>
-          <h2 className="font-semibold text-stone-900">Bachao (Prevention)</h2>
+          <h2 className="font-semibold text-[#1C1917]">Bachao (Prevention)</h2>
           <p className="mt-1 text-sm text-stone-700">
             {disease.prevention ?? "Bachao ki maloomat abhi darj nahi hain."}
           </p>
         </div>
 
         <div>
-          <h2 className="font-semibold text-stone-900">
+          <h2 className="font-semibold text-[#1C1917]">
             Treatment guidance — General guidance — dawaai ki khuraak vet batayega
           </h2>
           <p className="mt-1 text-sm text-stone-700">
@@ -142,20 +142,20 @@ export default function DiseaseDetailPage() {
           </p>
         </div>
 
-        <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
+        <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
           {AI_DISCLAIMER}
         </p>
 
         <div className="flex flex-wrap gap-3">
           <Link
             href="/sehat-check"
-            className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+            className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
           >
             AI Sehat Check karen
           </Link>
           <Link
             href="/vets"
-            className="rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+            className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
           >
             Vet dhoondhen
           </Link>

@@ -184,19 +184,19 @@ export default function VetDetailPage() {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
-        <p className="text-sm text-stone-600">Loading...</p>
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+        <p className="text-sm text-[#57534E]">Loading...</p>
       </div>
     );
   }
 
   if (error || !vet) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <p className="text-sm text-red-600">{error || "Vet nahi mila."}</p>
         <Link
           href="/vets"
-          className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           Vets par wapas
         </Link>
@@ -210,7 +210,7 @@ export default function VetDetailPage() {
         ← Vets par wapas
       </Link>
 
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-bold text-brand-900">{vet.clinic_name}</h1>
           {vet.is_verified ? (
@@ -225,24 +225,24 @@ export default function VetDetailPage() {
         </div>
         <dl className="mt-3 space-y-1 text-sm text-stone-700">
           <p>
-            <span className="font-semibold text-stone-900">City: </span>
+            <span className="font-semibold text-[#1C1917]">City: </span>
             {vet.city}
           </p>
           <p>
-            <span className="font-semibold text-stone-900">Phone: </span>
+            <span className="font-semibold text-[#1C1917]">Phone: </span>
             {vet.phone}
           </p>
           <p>
-            <span className="font-semibold text-stone-900">Fee: </span>
+            <span className="font-semibold text-[#1C1917]">Fee: </span>
             {vet.fee_pkr != null ? `Rs ${Number(vet.fee_pkr).toLocaleString("en-PK")}` : "—"}
           </p>
           <p>
-            <span className="font-semibold text-stone-900">Tajurba (Experience): </span>
+            <span className="font-semibold text-[#1C1917]">Tajurba (Experience): </span>
             {vet.experience_years != null ? `${vet.experience_years} saal` : "—"}
           </p>
         </dl>
         {!vet.is_verified && (
-          <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
+          <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
             Ye vet abhi unverified hai — booking se pehle clinic aur tajurba khud
             confirm karen.
           </p>
@@ -250,16 +250,16 @@ export default function VetDetailPage() {
       </div>
 
       {!isOwnClinic && (
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
           <h2 className="text-lg font-bold text-brand-900">Visit book karen</h2>
           {!userId ? (
-            <p className="mt-2 text-sm text-stone-600">
+            <p className="mt-2 text-sm text-[#57534E]">
               Please sign in to book — booking ke liye sign in zaroori hai.
             </p>
           ) : (
             <form onSubmit={handleBooking} className="mt-3 space-y-4">
               <div>
-                <label htmlFor="visit-date" className="block text-sm font-semibold text-stone-900">
+                <label htmlFor="visit-date" className="block text-sm font-semibold text-[#1C1917]">
                   Visit date
                 </label>
                 <input
@@ -268,19 +268,19 @@ export default function VetDetailPage() {
                   value={visitDate}
                   min={todayLocal()}
                   onChange={(e) => setVisitDate(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 sm:w-64"
+                  className="mt-1 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2 sm:w-64"
                 />
               </div>
               {animals.length > 0 && (
                 <div>
-                  <label htmlFor="booking-animal" className="block text-sm font-semibold text-stone-900">
+                  <label htmlFor="booking-animal" className="block text-sm font-semibold text-[#1C1917]">
                     Janwar (optional)
                   </label>
                   <select
                     id="booking-animal"
                     value={selectedAnimalId}
                     onChange={(e) => setSelectedAnimalId(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2"
+                    className="mt-1 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2"
                   >
                     <option value="">— Janwar chunen —</option>
                     {animals.map((a) => (
@@ -293,7 +293,7 @@ export default function VetDetailPage() {
                 </div>
               )}
               <div>
-                <label htmlFor="booking-notes" className="block text-sm font-semibold text-stone-900">
+                <label htmlFor="booking-notes" className="block text-sm font-semibold text-[#1C1917]">
                   Notes (optional)
                 </label>
                 <textarea
@@ -302,23 +302,23 @@ export default function VetDetailPage() {
                   onChange={(e) => setNotes(e.target.value)}
                   rows={3}
                   placeholder="Janwar ki takleef ya visit ki wajah likhen"
-                  className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2"
+                  className="mt-1 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2"
                 />
               </div>
               {bookingError && (
-                <p className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+                <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
                   {bookingError}
                 </p>
               )}
               {bookingSuccess && (
-                <p className="rounded-lg bg-brand-50 px-3 py-2 text-sm font-medium text-brand-700">
+                <p className="rounded-xl bg-brand-50 px-3 py-2 text-sm font-medium text-brand-700">
                   {bookingSuccess}
                 </p>
               )}
               <button
                 type="submit"
                 disabled={bookingSubmitting}
-                className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
               >
                 {bookingSubmitting ? "Bhej rahe hain..." : "Booking request bhejen"}
               </button>
@@ -328,23 +328,23 @@ export default function VetDetailPage() {
       )}
 
       {userId && !isOwnClinic && (
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
           <h2 className="text-lg font-bold text-brand-900">Is vet ke liye meri bookings</h2>
           {myBookings.length === 0 ? (
-            <p className="mt-2 text-sm text-stone-600">
+            <p className="mt-2 text-sm text-[#57534E]">
               Is vet ke liye abhi koi booking nahi hai.
             </p>
           ) : (
             <ul className="mt-3 space-y-2">
               {myBookings.map((b) => (
-                <li key={b.id} className="rounded-lg border border-stone-200 p-3">
+                <li key={b.id} className="rounded-xl border border-[#E7E5E4] p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-stone-900">
+                    <p className="text-sm font-semibold text-[#1C1917]">
                       Visit: {b.visit_date} — {animalLabel(b.animal_id)}
                     </p>
                     {statusBadge(b.status)}
                   </div>
-                  {b.notes && <p className="mt-1 text-sm text-stone-600">{b.notes}</p>}
+                  {b.notes && <p className="mt-1 text-sm text-[#57534E]">{b.notes}</p>}
                 </li>
               ))}
             </ul>
@@ -353,31 +353,31 @@ export default function VetDetailPage() {
       )}
 
       {isOwnClinic && (
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
           <h2 className="text-lg font-bold text-brand-900">
             Apki clinic ki bookings (Vet view)
           </h2>
           {actionError && (
-            <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+            <p className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
               {actionError}
             </p>
           )}
           {vetBookings.length === 0 ? (
-            <p className="mt-2 text-sm text-stone-600">
+            <p className="mt-2 text-sm text-[#57534E]">
               Apki clinic ke liye abhi koi booking nahi hai.
             </p>
           ) : (
             <ul className="mt-3 space-y-2">
               {vetBookings.map((b) => (
-                <li key={b.id} className="rounded-lg border border-stone-200 p-3">
+                <li key={b.id} className="rounded-xl border border-[#E7E5E4] p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-stone-900">
+                    <p className="text-sm font-semibold text-[#1C1917]">
                       Visit: {b.visit_date}
                     </p>
                     {statusBadge(b.status)}
                   </div>
-                  {b.notes && <p className="mt-1 text-sm text-stone-600">{b.notes}</p>}
-                  <p className="mt-1 text-xs text-stone-500">
+                  {b.notes && <p className="mt-1 text-sm text-[#57534E]">{b.notes}</p>}
+                  <p className="mt-1 text-xs text-[#57534E]">
                     Requested: {new Date(b.created_at).toLocaleDateString("en-PK")}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -387,7 +387,7 @@ export default function VetDetailPage() {
                           type="button"
                           disabled={updatingId === b.id}
                           onClick={() => updateBookingStatus(b.id, "confirmed")}
-                          className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                          className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                         >
                           Confirm
                         </button>
@@ -395,7 +395,7 @@ export default function VetDetailPage() {
                           type="button"
                           disabled={updatingId === b.id}
                           onClick={() => updateBookingStatus(b.id, "cancelled")}
-                          className="rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+                          className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
                         >
                           Decline
                         </button>
@@ -406,7 +406,7 @@ export default function VetDetailPage() {
                         type="button"
                         disabled={updatingId === b.id}
                         onClick={() => updateBookingStatus(b.id, "completed")}
-                        className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                        className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                       >
                         Mark completed
                       </button>

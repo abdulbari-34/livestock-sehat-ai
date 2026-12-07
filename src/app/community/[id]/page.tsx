@@ -163,13 +163,13 @@ export default function CommunityDetailPage() {
   }
 
   if (loading) {
-    return <p className="py-10 text-center text-stone-500">Loading community...</p>;
+    return <p className="py-10 text-center text-[#57534E]">Loading community...</p>;
   }
 
   if (error && !community) {
     return (
       <div className="space-y-4">
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
         <Link href="/community" className="font-semibold text-brand-700">
           &larr; Back to communities
         </Link>
@@ -184,28 +184,28 @@ export default function CommunityDetailPage() {
           &larr; All communities
         </Link>
         <h1 className="mt-2 text-2xl font-bold text-brand-900">{community?.name}</h1>
-        <p className="mt-1 text-sm text-stone-500">
+        <p className="mt-1 text-sm text-[#57534E]">
           {community?.type === "general" ? "General community" : "City community"}
           {community?.city ? ` — ${community.city}` : ""}
           {isMember ? " · You are a member" : ""}
         </p>
         {community?.description && (
-          <p className="mt-2 text-stone-600">{community.description}</p>
+          <p className="mt-2 text-[#57534E]">{community.description}</p>
         )}
       </div>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
       )}
 
       {userId ? (
         <form
           onSubmit={handleCreatePost}
-          className="rounded-xl border border-stone-200 bg-white p-5"
+          className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
         >
           <h2 className="text-lg font-semibold text-brand-900">New post likhen</h2>
           {formError && (
-            <p className="mt-3 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+            <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
               {formError}
             </p>
           )}
@@ -216,7 +216,7 @@ export default function CommunityDetailPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+              className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
               placeholder="Apna sawal ya update likhen"
             />
           </label>
@@ -227,20 +227,20 @@ export default function CommunityDetailPage() {
               onChange={(e) => setBody(e.target.value)}
               required
               rows={4}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+              className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
               placeholder="Tafseel se likhen..."
             />
           </label>
           <button
             type="submit"
             disabled={submitting}
-            className="mt-4 rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+            className="mt-4 rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
           >
             {submitting ? "Posting..." : "Post karen"}
           </button>
         </form>
       ) : (
-        <p className="rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-900">
+        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
           Please sign in to post.{" "}
           <Link href="/auth" className="font-semibold underline">
             Sign in karen
@@ -249,7 +249,7 @@ export default function CommunityDetailPage() {
       )}
 
       {posts.length === 0 ? (
-        <p className="rounded-xl border border-stone-200 bg-white p-5 text-stone-600">
+        <p className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-[#57534E]">
           Abhi is community mein koi post nahi hai — pehli post ap likhen!
         </p>
       ) : (
@@ -257,7 +257,7 @@ export default function CommunityDetailPage() {
           {posts.map((post) => (
             <article
               key={post.id}
-              className="rounded-xl border border-stone-200 bg-white p-5"
+              className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
             >
               <h2 className="text-lg font-semibold text-brand-900">
                 <Link
@@ -267,8 +267,8 @@ export default function CommunityDetailPage() {
                   {post.title}
                 </Link>
               </h2>
-              <p className="mt-1 line-clamp-3 text-sm text-stone-600">{post.body}</p>
-              <p className="mt-3 text-xs text-stone-500">
+              <p className="mt-1 line-clamp-3 text-sm text-[#57534E]">{post.body}</p>
+              <p className="mt-3 text-xs text-[#57534E]">
                 {authorNames[post.user_id] ?? "Kissan"} ·{" "}
                 {new Date(post.created_at).toLocaleDateString("en-PK", {
                   day: "numeric",
@@ -280,7 +280,7 @@ export default function CommunityDetailPage() {
               </p>
               <Link
                 href={`/community/post/${post.id}`}
-                className="mt-3 inline-block rounded-lg border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
+                className="mt-3 inline-block rounded-xl border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
               >
                 Read & reply
               </Link>

@@ -178,13 +178,13 @@ export default function PostDetailPage() {
   }
 
   if (loading) {
-    return <p className="py-10 text-center text-stone-500">Loading post...</p>;
+    return <p className="py-10 text-center text-[#57534E]">Loading post...</p>;
   }
 
   if (error && !post) {
     return (
       <div className="space-y-4">
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
         <Link href="/community" className="font-semibold text-brand-700">
           &larr; Back to communities
         </Link>
@@ -204,7 +204,7 @@ export default function PostDetailPage() {
           </Link>
         )}
         <h1 className="mt-2 text-2xl font-bold text-brand-900">{post?.title}</h1>
-        <p className="mt-1 text-sm text-stone-500">
+        <p className="mt-1 text-sm text-[#57534E]">
           {authorName} ·{" "}
           {post &&
             new Date(post.created_at).toLocaleDateString("en-PK", {
@@ -216,10 +216,10 @@ export default function PostDetailPage() {
       </div>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
       )}
 
-      <article className="rounded-xl border border-stone-200 bg-white p-5">
+      <article className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <p className="whitespace-pre-wrap text-stone-700">{post?.body}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           {userId ? (
@@ -227,7 +227,7 @@ export default function PostDetailPage() {
               type="button"
               disabled={likeBusy}
               onClick={toggleLike}
-              className={`rounded-lg px-4 py-2 font-semibold disabled:opacity-50 ${
+              className={`rounded-xl px-4 py-2 font-semibold disabled:opacity-50 ${
                 likedByMe
                   ? "bg-brand-600 text-white hover:bg-brand-700"
                   : "border border-brand-600 bg-white text-brand-700"
@@ -236,7 +236,7 @@ export default function PostDetailPage() {
               {likedByMe ? "♥ Liked" : "♡ Like"} ({likeCount})
             </button>
           ) : (
-            <span className="text-sm text-stone-500">
+            <span className="text-sm text-[#57534E]">
               {likeCount} likes —{" "}
               <Link href="/auth" className="font-semibold text-brand-700 underline">
                 sign in to like
@@ -247,7 +247,7 @@ export default function PostDetailPage() {
             <button
               type="button"
               onClick={deletePost}
-              className="rounded-lg border border-red-600 bg-white px-4 py-2 font-semibold text-red-600"
+              className="rounded-xl border border-red-600 bg-white px-4 py-2 font-semibold text-red-600"
             >
               Delete post
             </button>
@@ -260,14 +260,14 @@ export default function PostDetailPage() {
           Replies ({replies.length})
         </h2>
         {replies.length === 0 ? (
-          <p className="rounded-xl border border-stone-200 bg-white p-5 text-stone-600">
+          <p className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-[#57534E]">
             Abhi koi reply nahi hai — pehla jawab ap den!
           </p>
         ) : (
           replies.map((reply) => (
             <article
               key={reply.id}
-              className="rounded-xl border border-stone-200 bg-white p-5"
+              className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
             >
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-brand-900">
@@ -278,7 +278,7 @@ export default function PostDetailPage() {
                     Vet
                   </span>
                 )}
-                <span className="text-xs text-stone-500">
+                <span className="text-xs text-[#57534E]">
                   {new Date(reply.created_at).toLocaleDateString("en-PK", {
                     day: "numeric",
                     month: "short",
@@ -291,7 +291,7 @@ export default function PostDetailPage() {
                 <button
                   type="button"
                   onClick={() => deleteReply(reply.id)}
-                  className="mt-3 rounded-lg border border-red-600 bg-white px-3 py-1 text-sm font-semibold text-red-600"
+                  className="mt-3 rounded-xl border border-red-600 bg-white px-3 py-1 text-sm font-semibold text-red-600"
                 >
                   Delete reply
                 </button>
@@ -304,11 +304,11 @@ export default function PostDetailPage() {
       {userId ? (
         <form
           onSubmit={handleReply}
-          className="rounded-xl border border-stone-200 bg-white p-5"
+          className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
         >
           <h2 className="text-lg font-semibold text-brand-900">Reply likhen</h2>
           {formError && (
-            <p className="mt-3 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+            <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
               {formError}
             </p>
           )}
@@ -317,22 +317,22 @@ export default function PostDetailPage() {
             onChange={(e) => setReplyBody(e.target.value)}
             required
             rows={3}
-            className="mt-3 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-3 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
             placeholder="Apna jawab likhen..."
           />
           <button
             type="submit"
             disabled={replying}
-            className="mt-3 rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+            className="mt-3 rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
           >
             {replying ? "Sending..." : "Reply karen"}
           </button>
-          <p className="mt-3 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-600">
+          <p className="mt-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-600">
             Dawaai ki khuraak ke mashware na den — hamesha vet se confirm karen.
           </p>
         </form>
       ) : (
-        <p className="rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-900">
+        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
           Please sign in to reply.{" "}
           <Link href="/auth" className="font-semibold underline">
             Sign in karen

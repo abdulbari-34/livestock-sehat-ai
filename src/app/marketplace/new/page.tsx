@@ -87,14 +87,14 @@ export default function NewListingPage() {
   }
 
   if (checkingAuth) {
-    return <p className="py-10 text-center text-stone-500">Loading...</p>;
+    return <p className="py-10 text-center text-[#57534E]">Loading...</p>;
   }
 
   if (!userId) {
     return (
       <div className="space-y-4">
         <h1 className="text-2xl font-bold text-brand-900">Create Listing</h1>
-        <p className="rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-900">
+        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
           Listing banane ke liye sign in karen.{" "}
           <Link href="/auth" className="font-semibold underline">
             Sign in karen
@@ -114,7 +114,7 @@ export default function NewListingPage() {
           &larr; Back to marketplace
         </Link>
         <h1 className="mt-2 text-2xl font-bold text-brand-900">Create Listing</h1>
-        <p className="mt-1 text-stone-600">
+        <p className="mt-1 text-[#57534E]">
           Apna janwar bechen — photo, price aur city saaf likhen. Listing 30 din ke
           liye live rahegi.
         </p>
@@ -122,10 +122,10 @@ export default function NewListingPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border border-stone-200 bg-white p-5"
+        className="space-y-4 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
       >
         {error && (
-          <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+          <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
         )}
 
         <label className="block text-sm font-semibold text-stone-700">
@@ -133,7 +133,7 @@ export default function NewListingPage() {
           <select
             value={animalType}
             onChange={(e) => setAnimalType(e.target.value as AnimalType)}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
           >
             {ANIMAL_TYPES.map((t) => (
               <option key={t.value} value={t.value}>
@@ -149,7 +149,7 @@ export default function NewListingPage() {
             type="text"
             value={breed}
             onChange={(e) => setBreed(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
             placeholder="e.g. Sahiwal, Beetal"
           />
         </label>
@@ -162,7 +162,7 @@ export default function NewListingPage() {
               min={0}
               value={ageYears}
               onChange={(e) => setAgeYears(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+              className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
               placeholder="e.g. 2"
             />
           </label>
@@ -171,7 +171,7 @@ export default function NewListingPage() {
             <select
               value={gender}
               onChange={(e) => setGender(e.target.value as Gender)}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+              className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
             >
               <option value="female">Female</option>
               <option value="male">Male</option>
@@ -187,7 +187,7 @@ export default function NewListingPage() {
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             required
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
             placeholder="e.g. 150000"
           />
         </label>
@@ -197,7 +197,7 @@ export default function NewListingPage() {
           <select
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
           >
             {PUNJAB_CITIES.map((c) => (
               <option key={c} value={c}>
@@ -214,7 +214,7 @@ export default function NewListingPage() {
             value={photoUrl}
             onChange={(e) => setPhotoUrl(e.target.value)}
             required
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
             placeholder="https://... (janwar ki photo ka link)"
           />
         </label>
@@ -225,7 +225,7 @@ export default function NewListingPage() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={4}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
             placeholder="Janwar ki sehat, doodh, ya khaas baat likhen..."
           />
         </label>
@@ -233,7 +233,7 @@ export default function NewListingPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+          className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
         >
           {submitting ? "Publishing..." : "Publish listing"}
         </button>

@@ -55,7 +55,7 @@ export default function MarketplacePage() {
   }, [listings, city, animalType, maxPrice, search]);
 
   if (loading) {
-    return <p className="py-10 text-center text-stone-500">Loading listings...</p>;
+    return <p className="py-10 text-center text-[#57534E]">Loading listings...</p>;
   }
 
   return (
@@ -63,29 +63,29 @@ export default function MarketplacePage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-brand-900">Marketplace</h1>
-          <p className="mt-1 text-stone-600">
+          <p className="mt-1 text-[#57534E]">
             Janwar khareeden ya bechen — seedha kissan se, bina middleman ke.
           </p>
         </div>
         <Link
           href="/marketplace/new"
-          className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           + Create Listing
         </Link>
       </div>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
       )}
 
-      <div className="grid gap-3 rounded-xl border border-stone-200 bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 sm:grid-cols-2 lg:grid-cols-4">
         <label className="block text-sm font-semibold text-stone-700">
           City
           <select
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
           >
             <option value="">All cities</option>
             {PUNJAB_CITIES.map((c) => (
@@ -100,7 +100,7 @@ export default function MarketplacePage() {
           <select
             value={animalType}
             onChange={(e) => setAnimalType(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
           >
             <option value="">All types</option>
             {ANIMAL_TYPES.map((t) => (
@@ -117,7 +117,7 @@ export default function MarketplacePage() {
             min={0}
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
             placeholder="e.g. 200000"
           />
         </label>
@@ -127,14 +127,14 @@ export default function MarketplacePage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
             placeholder="e.g. Sahiwal"
           />
         </label>
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-xl border border-stone-200 bg-white p-5 text-stone-600">
+        <p className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-[#57534E]">
           Abhi koi listing nahi hai.
         </p>
       ) : (
@@ -142,7 +142,7 @@ export default function MarketplacePage() {
           {filtered.map((l) => (
             <article
               key={l.id}
-              className="overflow-hidden rounded-xl border border-stone-200 bg-white"
+              className="overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-sm"
             >
               {l.photo_url ? (
                 <img
@@ -170,12 +170,12 @@ export default function MarketplacePage() {
                 <p className="mt-1 text-xl font-bold text-brand-700">
                   Rs {l.price_pkr.toLocaleString("en-PK")}
                 </p>
-                <p className="mt-1 text-sm text-stone-600">
+                <p className="mt-1 text-sm text-[#57534E]">
                   {l.city} · {l.age_years} saal · {l.gender === "female" ? "Female" : "Male"}
                 </p>
                 <Link
                   href={`/marketplace/${l.id}`}
-                  className="mt-4 inline-block rounded-lg border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
+                  className="mt-4 inline-block rounded-xl border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
                 >
                   View details
                 </Link>

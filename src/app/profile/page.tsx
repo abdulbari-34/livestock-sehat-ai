@@ -12,14 +12,22 @@ import type {
   Profile,
   VetBooking,
 } from "@/lib/types";
+import type { TipSummary } from "@/lib/social";
+import { initials } from "@/lib/social";
+import Avatar from "@/components/inbox/Avatar";
 
 interface BookingWithVet extends VetBooking {
   vets?: { clinic_name: string; city: string } | null;
 }
 
+interface ProfileWithSocial extends Profile {
+  avatar_url: string | null;
+  bio: string | null;
+}
+
 const inputClass =
-  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600";
-const labelClass = "mb-1 block text-sm font-semibold text-stone-700";
+  "w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-[#1C1917] focus:border-[#2D6A4F] focus:outline-none focus:ring-1 focus:ring-[#2D6A4F]";
+const labelClass = "mb-1 block text-sm font-semibold text-[#1C1917]";
 
 const BOOKING_STATUS_LABELS: Record<string, string> = {
   requested: "Requested",
@@ -34,19 +42,33 @@ const LISTING_STATUS_LABELS: Record<string, string> = {
   expired: "Expired",
 };
 
+const TIP_STATUS_LABELS: Record<string, string> = {
+  pending: "Pending",
+  approved: "Approved",
+  rejected: "Rejected",
+};
+
 function animalLabel(a: Animal): string {
   const typeLabel = ANIMAL_TYPE_LABELS[a.type] ?? a.type;
   const name = a.name_or_tag?.trim();
-  return name ? `${name} — ${typeLabel}` : typeLabel;
+  return name ? `${name} - ${typeLabel}` : typeLabel;
+}
+
+function tipStatusBadge(status: string) {
+  if (status === "approved")
+    return "bg-[#EAF4EC] text-[#2D6A4F]";
+  if (status === "rejected") return "bg-red-50 text-[#B91C1C]";
+  return "bg-amber-50 text-[#B45309]";
 }
 
 export default function ProfilePage() {
   const [userId, setUserId] = useState<string | null>(null);
   const [checkedSession, setCheckedSession] = useState(false);
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const [profile, setProfile] = useState<ProfileWithSocial | null>(null);
   const [animals, setAnimals] = useState<Animal[]>([]);
   const [listings, setListings] = useState<MarketplaceListing[]>([]);
   const [bookings, setBookings] = useState<BookingWithVet[]>([]);
+  const [tips, setTips] = useState<TipSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -55,6 +77,8 @@ export default function ProfilePage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState(PUNJAB_CITIES[0]);
+  const [avatarUrl, setAvatarUrl] = useState("");
+  const [bio, setBio] = useState("");
 
   useEffect(() => {
     let mounted = true;
@@ -68,11 +92,11 @@ export default function ProfilePage() {
         return;
       }
       setUserId(user.id);
-      const [profileRes, animalsRes, listingsRes, bookingsRes] =
+      const [profileRes, animalsRes, listingsRes, bookingsRes, tipsRes] =
         await Promise.all([
           supabase
             .from("profiles")
-            .select("id, name, email, phone, city, role, created_at")
+            .select("id, name, email, phone, city, role, avatar_url, bio, created_at")
             .eq("id", user.id)
             .maybeSingle(),
           supabase
@@ -96,16 +120,25 @@ export default function ProfilePage() {
             )
             .eq("farmer_id", user.id)
             .order("visit_date", { ascending: false }),
+          supabase
+            .from("sehat_tips")
+            .select(
+              "id, title, description, category, animal_types, city, video_url, thumbnail_url, status, rejection_reason, is_official, is_tip_of_day, views_count, created_at"
+            )
+            .eq("creator_id", user.id)
+            .order("created_at", { ascending: false }),
         ]);
       if (!mounted) return;
       if (profileRes.error) {
         setError(profileRes.error.message);
       } else if (profileRes.data) {
-        const p = profileRes.data as Profile;
+        const p = profileRes.data as ProfileWithSocial;
         setProfile(p);
         setName(p.name);
         setPhone(p.phone ?? "");
         setCity(p.city ?? PUNJAB_CITIES[0]);
+        setAvatarUrl(p.avatar_url ?? "");
+        setBio(p.bio ?? "");
       }
       if (animalsRes.error) setError(animalsRes.error.message);
       else setAnimals((animalsRes.data ?? []) as Animal[]);
@@ -113,6 +146,9 @@ export default function ProfilePage() {
       else setListings((listingsRes.data ?? []) as MarketplaceListing[]);
       if (bookingsRes.error) setError(bookingsRes.error.message);
       else setBookings((bookingsRes.data ?? []) as unknown as BookingWithVet[]);
+      // Tips table aati hai v2 migration se; agar abhi nahi hai to
+      // section khali dikhayen, baaki profile kaam karta rahe.
+      if (!tipsRes.error) setTips((tipsRes.data ?? []) as TipSummary[]);
       setLoading(false);
     }
     load();
@@ -130,10 +166,20 @@ export default function ProfilePage() {
       setError("Naam khali nahi ho sakta.");
       return;
     }
+    if (bio.length > 200) {
+      setError("Bio 200 characters se zyada nahi ho sakti.");
+      return;
+    }
     setSaving(true);
     const { error: updateError } = await supabase
       .from("profiles")
-      .update({ name: name.trim(), phone: phone.trim() || null, city })
+      .update({
+        name: name.trim(),
+        phone: phone.trim() || null,
+        city,
+        avatar_url: avatarUrl.trim() || null,
+        bio: bio.trim() || null,
+      })
       .eq("id", userId);
     setSaving(false);
     if (updateError) {
@@ -142,7 +188,14 @@ export default function ProfilePage() {
     }
     setProfile((prev) =>
       prev
-        ? { ...prev, name: name.trim(), phone: phone.trim() || null, city }
+        ? {
+            ...prev,
+            name: name.trim(),
+            phone: phone.trim() || null,
+            city,
+            avatar_url: avatarUrl.trim() || null,
+            bio: bio.trim() || null,
+          }
         : prev
     );
     setSaved(true);
@@ -151,7 +204,7 @@ export default function ProfilePage() {
   if (!checkedSession || loading) {
     return (
       <div className="mx-auto max-w-3xl">
-        <p className="rounded-xl border border-stone-200 bg-white p-5 text-stone-600">
+        <p className="rounded-2xl border border-[#E7E5E4] bg-white p-5 text-[#57534E] shadow-sm">
           Loading ho raha hai...
         </p>
       </div>
@@ -161,14 +214,14 @@ export default function ProfilePage() {
   if (!userId) {
     return (
       <div className="mx-auto max-w-md">
-        <div className="rounded-xl border border-stone-200 bg-white p-5 text-center">
-          <h1 className="text-xl font-bold text-brand-900">Please sign in</h1>
-          <p className="mt-2 text-sm text-stone-600">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 text-center shadow-sm">
+          <h1 className="text-xl font-bold text-[#1B4332]">Please sign in</h1>
+          <p className="mt-2 text-sm text-[#57534E]">
             Profile dekhne ke liye pehle sign in karen.
           </p>
           <Link
             href="/auth"
-            className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+            className="mt-4 inline-block rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white"
           >
             Sign in karen
           </Link>
@@ -179,22 +232,37 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="text-2xl font-bold text-brand-900">Meri Profile</h1>
+      <div className="flex items-center gap-4">
+        <Avatar
+          name={name || profile?.name || "?"}
+          avatarUrl={avatarUrl.trim() || profile?.avatar_url}
+          size={64}
+        />
+        <div>
+          <h1 className="text-2xl font-bold text-[#1B4332]">Meri Profile</h1>
+          {profile?.bio && (
+            <p className="mt-1 text-sm text-[#57534E]">{profile.bio}</p>
+          )}
+          <p className="mt-1 text-xs text-[#57534E]">
+            Initials avatar tab dikhta hai jab tak aap photo URL na lagayen.
+          </p>
+        </div>
+      </div>
 
       {error && (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+        <p className="rounded-xl border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
           {error}
         </p>
       )}
       {saved && (
-        <p className="rounded-lg border border-brand-100 bg-brand-50 px-3 py-2 text-sm font-medium text-brand-900">
+        <p className="rounded-xl border border-[#2D6A4F]/30 bg-[#EAF4EC] px-3 py-2 text-sm font-medium text-[#1B4332]">
           Profile save ho gayi.
         </p>
       )}
 
       {/* Edit profile */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
-        <h2 className="text-lg font-bold text-stone-900">Profile edit karen</h2>
+      <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
+        <h2 className="text-lg font-bold text-[#1B4332]">Profile edit karen</h2>
         <form onSubmit={handleSave} className="mt-4 space-y-4">
           <div>
             <label htmlFor="profile-name" className={labelClass}>
@@ -221,6 +289,10 @@ export default function ProfilePage() {
               placeholder="03XX-XXXXXXX"
               className={inputClass}
             />
+            <p className="mt-1 text-xs text-[#57534E]">
+              Phone number sirf aap dekh sakte hain, public profile par nahi
+              dikhta.
+            </p>
           </div>
           <div>
             <label htmlFor="profile-city" className={labelClass}>
@@ -239,8 +311,41 @@ export default function ProfilePage() {
               ))}
             </select>
           </div>
+          <div>
+            <label htmlFor="profile-avatar" className={labelClass}>
+              Profile photo URL (Avatar)
+            </label>
+            <input
+              id="profile-avatar"
+              type="url"
+              value={avatarUrl}
+              onChange={(e) => setAvatarUrl(e.target.value)}
+              placeholder="https://example.com/meri-photo.jpg"
+              className={inputClass}
+            />
+            <p className="mt-1 text-xs text-[#57534E]">
+              Khali chhoren to aapke naam ke initials dikhenge.
+            </p>
+          </div>
+          <div>
+            <label htmlFor="profile-bio" className={labelClass}>
+              Bio (max 200 characters)
+            </label>
+            <textarea
+              id="profile-bio"
+              value={bio}
+              onChange={(e) => setBio(e.target.value.slice(0, 200))}
+              rows={3}
+              maxLength={200}
+              placeholder="Apne baare mein aik line likhen, masalan: Multan mein 10 bakriyan palta hoon."
+              className={inputClass}
+            />
+            <p className="mt-1 text-right text-xs text-[#57534E]">
+              {bio.length}/200
+            </p>
+          </div>
           {profile && (
-            <p className="text-sm text-stone-500">
+            <p className="text-sm text-[#57534E]">
               Email: {profile.email} · Role:{" "}
               {profile.role === "farmer"
                 ? "Farmer (Kissan)"
@@ -252,27 +357,80 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+            className="rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white disabled:opacity-60"
           >
             {saving ? "Save ho raha hai..." : "Save karen"}
           </button>
         </form>
       </section>
 
-      {/* My animals */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
+      {/* My tips */}
+      <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-stone-900">
+          <h2 className="text-lg font-bold text-[#1B4332]">
+            Meri tips ({tips.length})
+          </h2>
+          <Link
+            href="/tips/new"
+            className="text-sm font-semibold text-[#2D6A4F]"
+          >
+            Nayi tip upload karen
+          </Link>
+        </div>
+        {tips.length === 0 ? (
+          <p className="mt-3 text-sm text-[#57534E]">
+            Abhi koi tip upload nahi ki. Apni pehli tip banayen aur dosre
+            kisano se share karen.
+          </p>
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {tips.map((t) => (
+              <li
+                key={t.id}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E5E4] px-3 py-2"
+              >
+                <Link
+                  href={`/tips/${t.id}`}
+                  className="font-medium text-[#1C1917] hover:text-[#2D6A4F]"
+                >
+                  {t.title}
+                </Link>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-xs font-semibold ${tipStatusBadge(t.status)}`}
+                >
+                  {TIP_STATUS_LABELS[t.status] ?? t.status}
+                </span>
+                {t.status === "rejected" && t.rejection_reason && (
+                  <p className="w-full text-xs text-[#B91C1C]">
+                    Reject hone ki wajah: {t.rejection_reason}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* My animals */}
+      <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-lg font-bold text-[#1B4332]">
             Mere janwar ({animals.length})
           </h2>
-          <Link href="/animals/new" className="text-sm font-semibold">
+          <Link
+            href="/animals/new"
+            className="text-sm font-semibold text-[#2D6A4F]"
+          >
             Naya janwar add karen
           </Link>
         </div>
         {animals.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-600">
-            Abhi koi janwar add nahi kiya —{" "}
-            <Link href="/animals/new" className="font-semibold">
+          <p className="mt-3 text-sm text-[#57534E]">
+            Abhi koi janwar add nahi kiya, 
+            <Link
+              href="/animals/new"
+              className="font-semibold text-[#2D6A4F]"
+            >
               pehla janwar add karen
             </Link>
             .
@@ -282,15 +440,15 @@ export default function ProfilePage() {
             {animals.map((a) => (
               <li
                 key={a.id}
-                className="flex items-center justify-between gap-3 rounded-lg border border-stone-200 px-3 py-2"
+                className="flex items-center justify-between gap-3 rounded-xl border border-[#E7E5E4] px-3 py-2"
               >
                 <Link
                   href={`/animals/${a.id}`}
-                  className="font-medium text-stone-900 hover:text-brand-700"
+                  className="font-medium text-[#1C1917] hover:text-[#2D6A4F]"
                 >
                   {animalLabel(a)}
                 </Link>
-                <span className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+                <span className="text-xs font-semibold uppercase tracking-wide text-[#57534E]">
                   {a.status}
                 </span>
               </li>
@@ -300,17 +458,20 @@ export default function ProfilePage() {
       </section>
 
       {/* My marketplace listings */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
+      <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-stone-900">
+          <h2 className="text-lg font-bold text-[#1B4332]">
             Meri marketplace listings ({listings.length})
           </h2>
-          <Link href="/marketplace/new" className="text-sm font-semibold">
+          <Link
+            href="/marketplace/new"
+            className="text-sm font-semibold text-[#2D6A4F]"
+          >
             Nayi listing banayen
           </Link>
         </div>
         {listings.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-600">
+          <p className="mt-3 text-sm text-[#57534E]">
             Abhi koi listing nahi hai. Janwar bechna ho to marketplace mein
             listing banayen.
           </p>
@@ -319,20 +480,20 @@ export default function ProfilePage() {
             {listings.map((l) => (
               <li
                 key={l.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-stone-200 px-3 py-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E5E4] px-3 py-2"
               >
                 <Link
                   href={`/marketplace/${l.id}`}
-                  className="font-medium capitalize text-stone-900 hover:text-brand-700"
+                  className="font-medium capitalize text-[#1C1917] hover:text-[#2D6A4F]"
                 >
                   {l.animal_type}
-                  {l.breed ? ` — ${l.breed}` : ""} · Rs{" "}
+                  {l.breed ? ` - ${l.breed}` : ""} · Rs{" "}
                   {Number(l.price_pkr).toLocaleString("en-PK")}
                 </Link>
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                     l.status === "available"
-                      ? "bg-brand-50 text-brand-700"
+                      ? "bg-[#EAF4EC] text-[#2D6A4F]"
                       : l.status === "sold"
                         ? "bg-stone-100 text-stone-600"
                         : "bg-amber-50 text-amber-600"
@@ -347,17 +508,20 @@ export default function ProfilePage() {
       </section>
 
       {/* My vet bookings */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
+      <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-stone-900">
+          <h2 className="text-lg font-bold text-[#1B4332]">
             Meri vet bookings ({bookings.length})
           </h2>
-          <Link href="/vets" className="text-sm font-semibold">
+          <Link
+            href="/vets"
+            className="text-sm font-semibold text-[#2D6A4F]"
+          >
             Vet dhoondhen
           </Link>
         </div>
         {bookings.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-600">
+          <p className="mt-3 text-sm text-[#57534E]">
             Abhi koi vet booking nahi hai. Janwar beemar ho to vet directory
             se visit book karen.
           </p>
@@ -366,11 +530,11 @@ export default function ProfilePage() {
             {bookings.map((b) => (
               <li
                 key={b.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-stone-200 px-3 py-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E5E4] px-3 py-2"
               >
-                <span className="font-medium text-stone-900">
+                <span className="font-medium text-[#1C1917]">
                   {b.vets?.clinic_name ?? "Vet"}
-                  {b.vets?.city ? ` — ${b.vets.city}` : ""} ·{" "}
+                  {b.vets?.city ? ` - ${b.vets.city}` : ""} ·{" "}
                   {new Date(b.visit_date + "T00:00:00").toLocaleDateString(
                     "en-GB",
                     { day: "numeric", month: "short", year: "numeric" }
@@ -379,7 +543,7 @@ export default function ProfilePage() {
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                     b.status === "confirmed"
-                      ? "bg-brand-50 text-brand-700"
+                      ? "bg-[#EAF4EC] text-[#2D6A4F]"
                       : b.status === "cancelled"
                         ? "bg-red-50 text-red-700"
                         : b.status === "completed"

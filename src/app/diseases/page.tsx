@@ -72,21 +72,21 @@ export default function DiseasesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-brand-900">Disease Library — Bimariyon ki kitab</h1>
-        <p className="mt-1 text-sm text-stone-600">
+        <p className="mt-1 text-sm text-[#57534E]">
           Pakistan mein janwaron ki aam bimariyan — alamat, bachao, aur general
           guidance. Dawaai ki khuraak hamesha vet batayega.
         </p>
       </div>
 
-      <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-5">
+      <div className="space-y-3 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setFilter("all")}
             className={
               filter === "all"
-                ? "rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
-                : "rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+                ? "rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+                : "rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
             }
           >
             All
@@ -98,8 +98,8 @@ export default function DiseasesPage() {
               onClick={() => setFilter(t.value)}
               className={
                 filter === t.value
-                  ? "rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
-                  : "rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+                  ? "rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+                  : "rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
               }
             >
               {t.label} ({t.label_urdu})
@@ -111,21 +111,21 @@ export default function DiseasesPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Bimari dhoondhen — naam likhen (e.g. FMD, mastitis)"
-          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2"
+          className="w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2"
         />
       </div>
 
       {loading ? (
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
-          <p className="text-sm text-stone-600">Loading...</p>
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+          <p className="text-sm text-[#57534E]">Loading...</p>
         </div>
       ) : error ? (
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
           <p className="text-sm text-red-600">{error}</p>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
-          <p className="text-sm text-stone-600">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+          <p className="text-sm text-[#57534E]">
             Koi bimari nahi mili — filter ya search badal kar dobara dekhen.
           </p>
         </div>
@@ -135,15 +135,15 @@ export default function DiseasesPage() {
             <Link
               key={d.id}
               href={`/diseases/${d.id}`}
-              className="rounded-xl border border-stone-200 bg-white p-5 hover:border-brand-400"
+              className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 hover:border-brand-400"
             >
               <div className="flex items-start justify-between gap-2">
-                <p className="font-semibold text-stone-900">
+                <p className="font-semibold text-[#1C1917]">
                   {d.name} {d.name_urdu ? `(${d.name_urdu})` : ""}
                 </p>
                 {urgencyBadge(d.urgency)}
               </div>
-              <p className="mt-2 text-sm text-stone-600">
+              <p className="mt-2 text-sm text-[#57534E]">
                 {d.animal_types.length > 0
                   ? d.animal_types.map((t) => ANIMAL_TYPE_LABELS[t]).join(", ")
                   : "Sab janwar"}

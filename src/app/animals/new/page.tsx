@@ -11,7 +11,7 @@ import type { AnimalType } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 const inputCls =
-  "mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-stone-900 focus:border-brand-600 focus:outline-none";
+  "mt-1 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2 text-[#1C1917] focus:border-brand-600 focus:outline-none";
 const labelCls = "block text-sm font-semibold text-stone-800";
 
 export default function NewAnimalPage() {
@@ -129,22 +129,22 @@ export default function NewAnimalPage() {
 
   if (checkingAuth) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
-        <p className="text-stone-600">Loading... (barah-e-karam intezar karen)</p>
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+        <p className="text-[#57534E]">Loading... (barah-e-karam intezar karen)</p>
       </div>
     );
   }
 
   if (!signedIn) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-white p-5 text-center">
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-center">
         <h1 className="text-2xl font-bold text-brand-900">Add Animal</h1>
-        <p className="mt-2 text-stone-600">
+        <p className="mt-2 text-[#57534E]">
           Janwar add karne ke liye pehle sign in karen.
         </p>
         <Link
           href="/auth"
-          className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           Sign in karen
         </Link>
@@ -159,20 +159,20 @@ export default function NewAnimalPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-brand-900">Add Animal</h1>
-        <p className="mt-1 text-sm text-stone-600">
+        <p className="mt-1 text-sm text-[#57534E]">
           Naya janwar add karen — vaccination schedule khud ban jayega.
         </p>
       </div>
 
       {error && (
-        <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <p className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           {error}
         </p>
       )}
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border border-stone-200 bg-white p-5"
+        className="space-y-4 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
       >
         <div>
           <label htmlFor="type" className={labelCls}>
@@ -340,13 +340,13 @@ export default function NewAnimalPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+            className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
           >
             {saving ? "Save ho raha hai..." : "Save karen"}
           </button>
           <Link
             href="/animals"
-            className="rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+            className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
           >
             Wapas
           </Link>

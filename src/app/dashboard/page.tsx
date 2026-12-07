@@ -182,7 +182,7 @@ export default function DashboardPage() {
   if (!checkedSession || loading) {
     return (
       <div className="mx-auto max-w-4xl">
-        <p className="rounded-xl border border-stone-200 bg-white p-5 text-stone-600">
+        <p className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-[#57534E]">
           Loading ho raha hai...
         </p>
       </div>
@@ -192,14 +192,14 @@ export default function DashboardPage() {
   if (!userId) {
     return (
       <div className="mx-auto max-w-md">
-        <div className="rounded-xl border border-stone-200 bg-white p-5 text-center">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-center">
           <h1 className="text-xl font-bold text-brand-900">Please sign in</h1>
-          <p className="mt-2 text-sm text-stone-600">
+          <p className="mt-2 text-sm text-[#57534E]">
             Dashboard dekhne ke liye pehle sign in karen.
           </p>
           <Link
             href="/auth"
-            className="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+            className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
           >
             Sign in karen
           </Link>
@@ -216,29 +216,29 @@ export default function DashboardPage() {
       <h1 className="text-2xl font-bold text-brand-900">Mera Dashboard</h1>
 
       {error && (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+        <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
           {error}
         </p>
       )}
 
       {/* Stats row */}
       <section className="grid grid-cols-3 gap-3">
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
-          <p className="text-sm font-medium text-stone-500">Kul janwar</p>
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+          <p className="text-sm font-medium text-[#57534E]">Kul janwar</p>
           <p className="mt-1 text-3xl font-bold text-brand-900">
             {animals.length}
           </p>
         </div>
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
-          <p className="text-sm font-medium text-stone-500">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+          <p className="text-sm font-medium text-[#57534E]">
             Aaj ka doodh (litres)
           </p>
           <p className="mt-1 text-3xl font-bold text-brand-900">
             {milkToday.toFixed(1)}
           </p>
         </div>
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
-          <p className="text-sm font-medium text-stone-500">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+          <p className="text-sm font-medium text-[#57534E]">
             Due vaccinations
           </p>
           <p className="mt-1 text-3xl font-bold text-brand-900">
@@ -248,12 +248,12 @@ export default function DashboardPage() {
       </section>
 
       {/* Today's tasks */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
-        <h2 className="text-lg font-bold text-stone-900">
+      <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+        <h2 className="text-lg font-bold text-[#1C1917]">
           Aaj ke kaam (Today&apos;s tasks)
         </h2>
         {!hasTasks ? (
-          <p className="mt-3 text-sm text-stone-600">
+          <p className="mt-3 text-sm text-[#57534E]">
             Aaj koi kaam nahi hai — sab theek hai.
           </p>
         ) : (
@@ -270,9 +270,9 @@ export default function DashboardPage() {
                     return (
                       <li
                         key={v.id}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-stone-200 px-3 py-2"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E5E4] px-3 py-2"
                       >
-                        <span className="text-sm font-medium text-stone-900">
+                        <span className="text-sm font-medium text-[#1C1917]">
                           {v.vaccine_name} —{" "}
                           {v.animals
                             ? animalDisplayName(v.animals)
@@ -311,11 +311,11 @@ export default function DashboardPage() {
                   {sickAnimals.map((a) => (
                     <li
                       key={a.id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2"
                     >
                       <Link
                         href={`/animals/${a.id}`}
-                        className="text-sm font-medium text-stone-900 hover:text-brand-700"
+                        className="text-sm font-medium text-[#1C1917] hover:text-brand-700"
                       >
                         {animalDisplayName({
                           name_or_tag: a.name_or_tag,
@@ -346,11 +346,11 @@ export default function DashboardPage() {
                   {calvingSoon.map((b) => (
                     <li
                       key={b.id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2"
                     >
                       <Link
                         href={`/animals/${b.animal_id}`}
-                        className="text-sm font-medium text-stone-900 hover:text-brand-700"
+                        className="text-sm font-medium text-[#1C1917] hover:text-brand-700"
                       >
                         {b.animals
                           ? animalDisplayName(b.animals)
@@ -372,9 +372,9 @@ export default function DashboardPage() {
       </section>
 
       {/* Recent AI checks */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
+      <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-stone-900">
+          <h2 className="text-lg font-bold text-[#1C1917]">
             Recent AI Sehat Checks
           </h2>
           <Link href="/sehat-check" className="text-sm font-semibold">
@@ -382,7 +382,7 @@ export default function DashboardPage() {
           </Link>
         </div>
         {aiChecks.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-600">
+          <p className="mt-3 text-sm text-[#57534E]">
             Abhi koi AI check nahi kiya. Janwar beemar lage to Sehat Check
             karen.
           </p>
@@ -391,11 +391,11 @@ export default function DashboardPage() {
             {aiChecks.map((c) => (
               <li
                 key={c.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-stone-200 px-3 py-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E5E4] px-3 py-2"
               >
                 <Link
                   href={`/sehat-check/result/${c.id}`}
-                  className="text-sm font-medium text-stone-900 hover:text-brand-700"
+                  className="text-sm font-medium text-[#1C1917] hover:text-brand-700"
                 >
                   {c.symptoms_text.length > 80
                     ? `${c.symptoms_text.slice(0, 80)}...`
@@ -419,9 +419,9 @@ export default function DashboardPage() {
       </section>
 
       {/* Recent community posts */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
+      <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-stone-900">
+          <h2 className="text-lg font-bold text-[#1C1917]">
             Community mein naya
           </h2>
           <Link href="/community" className="text-sm font-semibold">
@@ -429,7 +429,7 @@ export default function DashboardPage() {
           </Link>
         </div>
         {posts.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-600">
+          <p className="mt-3 text-sm text-[#57534E]">
             Abhi koi post nahi hai. Pehla sawal ap poochhen.
           </p>
         ) : (
@@ -437,15 +437,15 @@ export default function DashboardPage() {
             {posts.map((p) => (
               <li
                 key={p.id}
-                className="rounded-lg border border-stone-200 px-3 py-2"
+                className="rounded-xl border border-[#E7E5E4] px-3 py-2"
               >
                 <Link
                   href={`/community/post/${p.id}`}
-                  className="text-sm font-medium text-stone-900 hover:text-brand-700"
+                  className="text-sm font-medium text-[#1C1917] hover:text-brand-700"
                 >
                   {p.title}
                 </Link>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-[#57534E]">
                   {formatDate(p.created_at.slice(0, 10))}
                 </p>
               </li>
@@ -456,18 +456,18 @@ export default function DashboardPage() {
 
       {/* Empty state: no animals yet */}
       {animals.length === 0 && (
-        <section className="rounded-xl border border-brand-100 bg-brand-50 p-5">
+        <section className="rounded-2xl border border-brand-100 bg-brand-50 p-5">
           <h2 className="text-lg font-bold text-brand-900">
             Abhi koi janwar add nahi kiya — pehla janwar add karen
           </h2>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-[#57534E]">
             Janwar add karte hi uska vaccination schedule khud ban jayega, aur
             dashboard par uski sehat, doodh aur calving ki yaad-dehani
             dikhegi.
           </p>
           <Link
             href="/animals/new"
-            className="mt-3 inline-block rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+            className="mt-3 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
           >
             Pehla janwar add karen
           </Link>

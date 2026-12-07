@@ -18,13 +18,13 @@ import type {
 } from "@/lib/types";
 
 const inputCls =
-  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:border-brand-600 focus:outline-none";
+  "w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2 text-sm text-[#1C1917] focus:border-brand-600 focus:outline-none";
 const labelCls = "mb-1 block text-sm font-medium text-stone-700";
 const btnPrimary =
-  "rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50";
+  "rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50";
 const btnSecondary =
-  "rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 hover:bg-brand-50";
-const cardCls = "rounded-xl border border-stone-200 bg-white p-5";
+  "rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 hover:bg-brand-50";
+const cardCls = "rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5";
 
 function todayStr(): string {
   return new Date().toLocaleDateString("en-CA");
@@ -337,7 +337,7 @@ export default function MilkKhataPage() {
   if (loading) {
     return (
       <main className="mx-auto max-w-5xl px-4 py-8">
-        <p className="text-stone-600">Loading... (barah-e-karam intezar karen)</p>
+        <p className="text-[#57534E]">Loading... (barah-e-karam intezar karen)</p>
       </main>
     );
   }
@@ -349,7 +349,7 @@ export default function MilkKhataPage() {
           <h1 className="text-2xl font-bold text-brand-900">
             Milk &amp; Khata
           </h1>
-          <p className="mt-2 text-stone-600">
+          <p className="mt-2 text-[#57534E]">
             Please sign in — pehle sign in karen taake aap apna doodh aur
             khata dekh saken.
           </p>
@@ -364,19 +364,19 @@ export default function MilkKhataPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="text-3xl font-bold text-brand-900">Milk &amp; Khata</h1>
-      <p className="mt-1 text-stone-600">
+      <p className="mt-1 text-[#57534E]">
         Rozana doodh, khata (income / expense) aur breeding record — sab aik
         jagah.
       </p>
 
       {error && (
-        <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </p>
       )}
 
       {animals.length === 0 && (
-        <p className="mt-4 rounded-lg border border-stone-200 bg-white px-4 py-3 text-sm text-stone-600">
+        <p className="mt-4 rounded-xl border border-[#E7E5E4] bg-white shadow-sm px-4 py-3 text-sm text-[#57534E]">
           Abhi koi janwar add nahi kiya — pehle{" "}
           <Link href="/animals" className="font-semibold text-brand-700 underline">
             My Animals
@@ -391,7 +391,7 @@ export default function MilkKhataPage() {
           {lowYieldAlerts.map((al) => (
             <div
               key={al.animal.id}
-              className="rounded-xl border border-amber-300 bg-amber-50 p-5"
+              className="rounded-2xl border border-amber-300 bg-amber-50 p-5"
             >
               <p className="font-semibold text-amber-700">
                 Doodh kam ho gaya: {animalLabel(al.animal)} — aaj{" "}
@@ -492,14 +492,14 @@ export default function MilkKhataPage() {
           Milk History (Pichle 14 din)
         </h3>
         {milkRecords.length === 0 ? (
-          <p className="mt-2 text-sm text-stone-600">
+          <p className="mt-2 text-sm text-[#57534E]">
             Abhi koi doodh ka record nahi hai.
           </p>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-stone-200 text-stone-500">
+                <tr className="border-b border-[#E7E5E4] text-[#57534E]">
                   <th className="py-2 pr-3">Janwar</th>
                   <th className="py-2 pr-3">Date</th>
                   <th className="py-2 pr-3">Subah (L)</th>
@@ -549,20 +549,20 @@ export default function MilkKhataPage() {
             />
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-lg bg-brand-50 px-4 py-2">
-              <p className="text-xs text-stone-500">Total Income</p>
+            <div className="rounded-xl bg-brand-50 px-4 py-2">
+              <p className="text-xs text-[#57534E]">Total Income</p>
               <p className="font-bold text-brand-700">
                 Rs {monthIncome.toLocaleString("en-PK")}
               </p>
             </div>
-            <div className="rounded-lg bg-stone-100 px-4 py-2">
-              <p className="text-xs text-stone-500">Total Expense</p>
+            <div className="rounded-xl bg-[#F5F5F4] px-4 py-2">
+              <p className="text-xs text-[#57534E]">Total Expense</p>
               <p className="font-bold text-stone-800">
                 Rs {monthExpense.toLocaleString("en-PK")}
               </p>
             </div>
-            <div className="rounded-lg bg-brand-50 px-4 py-2">
-              <p className="text-xs text-stone-500">Balance</p>
+            <div className="rounded-xl bg-brand-50 px-4 py-2">
+              <p className="text-xs text-[#57534E]">Balance</p>
               <p className="font-bold text-brand-900">
                 Rs {(monthIncome - monthExpense).toLocaleString("en-PK")}
               </p>
@@ -674,7 +674,7 @@ export default function MilkKhataPage() {
           Transactions
         </h3>
         {transactions.length === 0 ? (
-          <p className="mt-2 text-sm text-stone-600">
+          <p className="mt-2 text-sm text-[#57534E]">
             Abhi koi khata entry nahi hai.
           </p>
         ) : (
@@ -682,13 +682,13 @@ export default function MilkKhataPage() {
             {transactions.map((t) => (
               <li
                 key={t.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-stone-100 px-3 py-2 text-sm"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-100 px-3 py-2 text-sm"
               >
                 <span className="flex flex-wrap items-center gap-2">
                   <span
                     className={
                       t.type === "income"
-                        ? "rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800"
+                        ? "rounded-full bg-[#EAF4EC] px-2 py-0.5 text-xs font-semibold text-[#1B4332]"
                         : "rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-800"
                     }
                   >
@@ -699,16 +699,16 @@ export default function MilkKhataPage() {
                       ?.label ?? t.category}
                   </span>
                   {t.animal_id && animalById.get(t.animal_id) && (
-                    <span className="text-stone-500">
+                    <span className="text-[#57534E]">
                       ({animalLabel(animalById.get(t.animal_id)!)})
                     </span>
                   )}
                   {t.notes && (
-                    <span className="text-stone-500">— {t.notes}</span>
+                    <span className="text-[#57534E]">— {t.notes}</span>
                   )}
                 </span>
                 <span className="flex items-center gap-3">
-                  <span className="text-stone-500">{t.record_date}</span>
+                  <span className="text-[#57534E]">{t.record_date}</span>
                   <span className="font-semibold">
                     Rs {Number(t.amount_pkr).toLocaleString("en-PK")}
                   </span>
@@ -730,7 +730,7 @@ export default function MilkKhataPage() {
             {calvingSoon.map((b) => (
               <div
                 key={b.id}
-                className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3"
+                className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3"
               >
                 <p className="font-semibold text-amber-700">
                   Calving due soon:{" "}
@@ -811,7 +811,7 @@ export default function MilkKhataPage() {
             />
           </div>
           {breedEvent === "insemination" && breedAnimal && (
-            <p className="text-sm text-stone-600 sm:col-span-2">
+            <p className="text-sm text-[#57534E] sm:col-span-2">
               Expected calving date (khud calculate hogi):{" "}
               <span className="font-semibold">
                 {addDays(
@@ -841,7 +841,7 @@ export default function MilkKhataPage() {
           Breeding Events
         </h3>
         {breeding.length === 0 ? (
-          <p className="mt-2 text-sm text-stone-600">
+          <p className="mt-2 text-sm text-[#57534E]">
             Abhi koi breeding record nahi hai.
           </p>
         ) : (
@@ -849,20 +849,20 @@ export default function MilkKhataPage() {
             {breeding.map((b) => (
               <li
                 key={b.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-stone-100 px-3 py-2 text-sm"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-100 px-3 py-2 text-sm"
               >
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">
                     {BREEDING_EVENTS.find((e) => e.value === b.event_type)
                       ?.label ?? b.event_type}
                   </span>
-                  <span className="text-stone-600">
+                  <span className="text-[#57534E]">
                     {animalById.get(b.animal_id)
                       ? animalLabel(animalById.get(b.animal_id)!)
                       : "—"}
                   </span>
                   {b.notes && (
-                    <span className="text-stone-500">— {b.notes}</span>
+                    <span className="text-[#57534E]">— {b.notes}</span>
                   )}
                 </span>
                 <span className="flex items-center gap-3">
@@ -871,7 +871,7 @@ export default function MilkKhataPage() {
                       Expected calving: {b.expected_calving_date}
                     </span>
                   )}
-                  <span className="text-stone-500">{b.event_date}</span>
+                  <span className="text-[#57534E]">{b.event_date}</span>
                 </span>
               </li>
             ))}

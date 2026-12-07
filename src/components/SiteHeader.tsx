@@ -45,15 +45,15 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-brand-100 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#E7E5E4] bg-white/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 text-brand-900">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-lg font-bold text-white">
+        <Link href="/" className="flex items-center gap-2 text-[#1B4332]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1B4332] text-lg font-bold text-white">
             L
           </span>
           <span className="leading-tight">
             <span className="block text-base font-bold sm:text-lg">Livestock Sehat AI</span>
-            <span className="hidden text-xs text-stone-500 sm:block">
+            <span className="hidden text-xs text-[#57534E] sm:block">
               Janwaron ki sehat, AI ki madad se
             </span>
           </span>
@@ -61,36 +61,36 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
 
         <button
           type="button"
-          className="rounded-md border border-stone-300 px-3 py-1.5 text-sm font-medium text-stone-700 md:hidden"
+          className="rounded-xl border border-[#D6D3D1] px-3 py-1.5 text-sm font-medium text-[#57534E] md:hidden"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Menu"
         >
           Menu
         </button>
 
-        <nav className="hidden items-center gap-4 text-sm font-medium text-stone-700 md:flex">
+        <nav className="hidden items-center gap-4 text-sm font-medium text-[#57534E] md:flex">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="hover:text-brand-700">
+            <Link key={n.href} href={n.href} className="hover:text-[#2D6A4F]">
               {n.label}
             </Link>
           ))}
           {isAdmin && (
-            <Link href="/admin" className="font-semibold text-brand-700">
+            <Link href="/admin" className="font-semibold text-[#2D6A4F]">
               Admin
             </Link>
           )}
           {userEmail ? (
             <>
-              <Link href="/dashboard" className="hover:text-brand-700">
+              <Link href="/dashboard" className="hover:text-[#2D6A4F]">
                 Dashboard
               </Link>
-              <Link href="/profile" className="hover:text-brand-700">
+              <Link href="/profile" className="hover:text-[#2D6A4F]">
                 Profile
               </Link>
               <button
                 type="button"
                 onClick={signOut}
-                className="rounded-md bg-stone-100 px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-200"
+                className="rounded-xl bg-[#F5F5F4] px-3 py-1.5 text-sm font-medium text-[#57534E] hover:bg-[#E7E5E4]"
               >
                 Sign out
               </button>
@@ -98,7 +98,7 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
           ) : (
             <Link
               href="/auth"
-              className="rounded-md bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-700"
+              className="rounded-xl bg-[#1B4332] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#2D6A4F]"
             >
               Sign in
             </Link>
@@ -107,13 +107,13 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
       </div>
 
       {menuOpen && (
-        <nav className="border-t border-stone-200 bg-white px-4 py-3 md:hidden">
-          <div className="grid grid-cols-2 gap-2 text-sm font-medium text-stone-700">
+        <nav className="border-t border-[#E7E5E4] bg-white px-4 py-3 md:hidden">
+          <div className="grid grid-cols-2 gap-2 text-sm font-medium text-[#57534E]">
             {nav.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
-                className="rounded-md bg-brand-50 px-3 py-2 hover:bg-brand-100"
+                className="rounded-xl bg-[#EAF4EC] px-3 py-2 hover:bg-[#D8EBDD]"
                 onClick={() => setMenuOpen(false)}
               >
                 {n.label}
@@ -122,7 +122,7 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
             {isAdmin && (
               <Link
                 href="/admin"
-                className="rounded-md bg-brand-50 px-3 py-2 font-semibold text-brand-700"
+                className="rounded-xl bg-[#EAF4EC] px-3 py-2 font-semibold text-[#2D6A4F]"
                 onClick={() => setMenuOpen(false)}
               >
                 Admin
@@ -132,14 +132,14 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
               <>
                 <Link
                   href="/dashboard"
-                  className="rounded-md bg-brand-50 px-3 py-2"
+                  className="rounded-xl bg-[#EAF4EC] px-3 py-2"
                   onClick={() => setMenuOpen(false)}
                 >
                   Dashboard
                 </Link>
                 <Link
                   href="/profile"
-                  className="rounded-md bg-brand-50 px-3 py-2"
+                  className="rounded-xl bg-[#EAF4EC] px-3 py-2"
                   onClick={() => setMenuOpen(false)}
                 >
                   Profile
@@ -147,7 +147,7 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
                 <button
                   type="button"
                   onClick={signOut}
-                  className="rounded-md bg-stone-100 px-3 py-2 text-left"
+                  className="rounded-xl bg-[#F5F5F4] px-3 py-2 text-left"
                 >
                   Sign out
                 </button>
@@ -155,7 +155,7 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
             ) : (
               <Link
                 href="/auth"
-                className="rounded-md bg-brand-600 px-3 py-2 font-semibold text-white"
+                className="rounded-xl bg-[#1B4332] px-3 py-2 font-semibold text-white"
                 onClick={() => setMenuOpen(false)}
               >
                 Sign in

@@ -84,14 +84,14 @@ export default function MyListingsPage() {
   }
 
   if (loading) {
-    return <p className="py-10 text-center text-stone-500">Loading your listings...</p>;
+    return <p className="py-10 text-center text-[#57534E]">Loading your listings...</p>;
   }
 
   if (!userId) {
     return (
       <div className="space-y-4">
         <h1 className="text-2xl font-bold text-brand-900">My Listings</h1>
-        <p className="rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-900">
+        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
           Apni listings dekhne ke liye sign in karen.{" "}
           <Link href="/auth" className="font-semibold underline">
             Sign in karen
@@ -109,24 +109,24 @@ export default function MyListingsPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-brand-900">My Listings</h1>
-          <p className="mt-1 text-stone-600">
+          <p className="mt-1 text-[#57534E]">
             Apki marketplace listings — sold mark karen, renew karen, ya delete karen.
           </p>
         </div>
         <Link
           href="/marketplace/new"
-          className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           + Create Listing
         </Link>
       </div>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
       )}
 
       {listings.length === 0 ? (
-        <p className="rounded-xl border border-stone-200 bg-white p-5 text-stone-600">
+        <p className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-[#57534E]">
           Abhi apki koi listing nahi hai.{" "}
           <Link href="/marketplace/new" className="font-semibold text-brand-700">
             Pehli listing banayen
@@ -137,7 +137,7 @@ export default function MyListingsPage() {
           {listings.map((l) => (
             <article
               key={l.id}
-              className="rounded-xl border border-stone-200 bg-white p-5"
+              className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -150,11 +150,11 @@ export default function MyListingsPage() {
                       {l.breed ? ` — ${l.breed}` : ""}
                     </Link>
                   </h2>
-                  <p className="mt-1 text-sm text-stone-600">
+                  <p className="mt-1 text-sm text-[#57534E]">
                     Rs {l.price_pkr.toLocaleString("en-PK")} · {l.city} ·{" "}
                     {l.age_years} saal · {l.gender === "female" ? "Female" : "Male"}
                   </p>
-                  <p className="mt-1 text-xs text-stone-500">
+                  <p className="mt-1 text-xs text-[#57534E]">
                     Posted:{" "}
                     {new Date(l.created_at).toLocaleDateString("en-PK", {
                       day: "numeric",
@@ -174,7 +174,7 @@ export default function MyListingsPage() {
                     l.status === "available"
                       ? "bg-brand-50 text-brand-700"
                       : l.status === "sold"
-                        ? "bg-stone-100 text-stone-600"
+                        ? "bg-[#F5F5F4] text-[#57534E]"
                         : "bg-amber-50 text-amber-600"
                   }`}
                 >
@@ -188,7 +188,7 @@ export default function MyListingsPage() {
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link
                   href={`/marketplace/${l.id}`}
-                  className="rounded-lg border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
+                  className="rounded-xl border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
                 >
                   View
                 </Link>
@@ -197,7 +197,7 @@ export default function MyListingsPage() {
                     type="button"
                     disabled={busyId === l.id}
                     onClick={() => updateListing(l.id, { status: "sold" })}
-                    className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                    className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                   >
                     Mark Sold
                   </button>
@@ -206,7 +206,7 @@ export default function MyListingsPage() {
                   type="button"
                   disabled={busyId === l.id}
                   onClick={() => renewListing(l.id)}
-                  className="rounded-lg border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700 disabled:opacity-50"
+                  className="rounded-xl border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700 disabled:opacity-50"
                 >
                   Renew (30 din)
                 </button>
@@ -214,7 +214,7 @@ export default function MyListingsPage() {
                   type="button"
                   disabled={busyId === l.id}
                   onClick={() => deleteListing(l.id)}
-                  className="rounded-lg border border-red-600 bg-white px-4 py-2 text-sm font-semibold text-red-600 disabled:opacity-50"
+                  className="rounded-xl border border-red-600 bg-white px-4 py-2 text-sm font-semibold text-red-600 disabled:opacity-50"
                 >
                   Delete
                 </button>

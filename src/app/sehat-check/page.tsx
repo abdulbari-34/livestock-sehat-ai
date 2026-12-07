@@ -162,8 +162,8 @@ export default function SehatCheckPage() {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
-        <p className="text-sm text-stone-600">Loading...</p>
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
+        <p className="text-sm text-[#57534E]">Loading...</p>
       </div>
     );
   }
@@ -172,14 +172,14 @@ export default function SehatCheckPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-brand-900">AI Sehat Check</h1>
-        <p className="mt-1 text-sm text-stone-600">
+        <p className="mt-1 text-sm text-[#57534E]">
           Janwar ki alamat likhen — AI possible bimariyan, urgency, aur ghar
           par dekh-bhaal batayega. Ye mashwara hai, ilaaj nahi.
         </p>
       </div>
 
       {!userId && (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+        <p className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
           Sign in karen taa ke ap ki check history save ho. Bina sign in ke bhi
           check kar sakte hain, lekin result save nahi hoga.
         </p>
@@ -187,18 +187,18 @@ export default function SehatCheckPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-xl border border-stone-200 bg-white p-5"
+        className="space-y-5 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
       >
         {userId && animals.length > 0 && (
           <div>
-            <label htmlFor="animal" className="block text-sm font-semibold text-stone-900">
+            <label htmlFor="animal" className="block text-sm font-semibold text-[#1C1917]">
               Apna janwar chunen (optional)
             </label>
             <select
               id="animal"
               value={selectedAnimalId}
               onChange={(e) => handleAnimalChange(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2"
+              className="mt-1 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2"
             >
               <option value="">— Janwar chunen —</option>
               {animals.map((a) => (
@@ -212,14 +212,14 @@ export default function SehatCheckPage() {
         )}
 
         <div>
-          <label htmlFor="animal-type" className="block text-sm font-semibold text-stone-900">
+          <label htmlFor="animal-type" className="block text-sm font-semibold text-[#1C1917]">
             Janwar ki type
           </label>
           <select
             id="animal-type"
             value={animalType}
             onChange={(e) => setAnimalType(e.target.value as AnimalType | "")}
-            className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2"
           >
             <option value="">— Type chunen —</option>
             {ANIMAL_TYPES.map((t) => (
@@ -231,7 +231,7 @@ export default function SehatCheckPage() {
         </div>
 
         <div>
-          <label htmlFor="symptoms" className="block text-sm font-semibold text-stone-900">
+          <label htmlFor="symptoms" className="block text-sm font-semibold text-[#1C1917]">
             Symptoms likhen (Roman Urdu / Urdu / English)
           </label>
           <textarea
@@ -240,19 +240,19 @@ export default function SehatCheckPage() {
             onChange={(e) => setSymptomsText(e.target.value)}
             rows={4}
             placeholder="bakri khana nahi kha rahi, bukhar hai"
-            className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2"
+            className="mt-1 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2"
           />
         </div>
 
         <fieldset>
-          <legend className="text-sm font-semibold text-stone-900">
+          <legend className="text-sm font-semibold text-[#1C1917]">
             Symptom checklist (jo bhi ho, tick karen)
           </legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {SYMPTOM_CHECKLIST.map((symptom) => (
               <label
                 key={symptom}
-                className="flex cursor-pointer items-start gap-2 rounded-lg border border-stone-200 px-3 py-2 text-sm text-stone-700"
+                className="flex cursor-pointer items-start gap-2 rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm text-stone-700"
               >
                 <input
                   type="checkbox"
@@ -267,7 +267,7 @@ export default function SehatCheckPage() {
         </fieldset>
 
         {error && (
-          <p className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+          <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
             {error}
           </p>
         )}
@@ -275,46 +275,46 @@ export default function SehatCheckPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+          className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
         >
           {submitting ? "Check ho raha hai..." : "Sehat Check karen"}
         </button>
       </form>
 
       {result && (
-        <div className="space-y-4 rounded-xl border border-stone-200 bg-white p-5">
+        <div className="space-y-4 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-bold text-brand-900">Sehat Check Result</h2>
             {urgencyBadge(result.urgency)}
           </div>
           {reused && (
-            <p className="text-sm text-stone-500">
+            <p className="text-sm text-[#57534E]">
               Yehi symptoms pehle bhi check hue the — pichla result dikhaya gaya hai.
             </p>
           )}
           {(result.urgency === "urgent" || result.urgency === "emergency") && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm font-bold text-red-700">
+            <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-bold text-red-700">
               Foran vet se rabta karen — ye case urgent hai.
             </p>
           )}
 
           <div>
-            <h3 className="font-semibold text-stone-900">Possible bimariyan</h3>
+            <h3 className="font-semibold text-[#1C1917]">Possible bimariyan</h3>
             {result.matches.length === 0 ? (
-              <p className="mt-1 text-sm text-stone-600">
+              <p className="mt-1 text-sm text-[#57534E]">
                 Koi wazeh match nahi mila — vet se mashwara karen.
               </p>
             ) : (
               <ul className="mt-2 space-y-2">
                 {result.matches.map((m) => (
-                  <li key={m.disease_id} className="rounded-lg border border-stone-200 p-3">
-                    <p className="font-semibold text-stone-900">
+                  <li key={m.disease_id} className="rounded-xl border border-[#E7E5E4] p-3">
+                    <p className="font-semibold text-[#1C1917]">
                       {m.name} {m.name_urdu ? `(${m.name_urdu})` : ""} —{" "}
                       <span className="text-sm font-medium text-brand-700">
                         {confidenceLabel(m.confidence)}
                       </span>
                     </p>
-                    <p className="mt-1 text-sm text-stone-600">{m.why}</p>
+                    <p className="mt-1 text-sm text-[#57534E]">{m.why}</p>
                   </li>
                 ))}
               </ul>
@@ -323,7 +323,7 @@ export default function SehatCheckPage() {
 
           {result.home_care.length > 0 && (
             <div>
-              <h3 className="font-semibold text-stone-900">Ghar par dekh-bhaal (Home care)</h3>
+              <h3 className="font-semibold text-[#1C1917]">Ghar par dekh-bhaal (Home care)</h3>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-stone-700">
                 {result.home_care.map((step, i) => (
                   <li key={i}>{step}</li>
@@ -333,22 +333,22 @@ export default function SehatCheckPage() {
           )}
 
           <div>
-            <h3 className="font-semibold text-stone-900">Vet ki salah (Vet advice)</h3>
+            <h3 className="font-semibold text-[#1C1917]">Vet ki salah (Vet advice)</h3>
             <p className="mt-1 text-sm text-stone-700">{result.vet_advice}</p>
           </div>
 
           {result.ai_explanation && (
             <div>
-              <h3 className="font-semibold text-stone-900">AI ki wazahat</h3>
+              <h3 className="font-semibold text-[#1C1917]">AI ki wazahat</h3>
               <p className="mt-1 text-sm text-stone-700">{result.ai_explanation}</p>
             </div>
           )}
 
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-[#57534E]">
             Source: {result.source === "kb+gemini" ? "Knowledge base + AI" : "Knowledge base"}
           </p>
 
-          <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
+          <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
             {result.disclaimer || AI_DISCLAIMER}
           </p>
 
@@ -356,14 +356,14 @@ export default function SehatCheckPage() {
             {resultId && (
               <Link
                 href={`/sehat-check/result/${resultId}`}
-                className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+                className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
               >
                 Full result dekhen
               </Link>
             )}
             <Link
               href="/vets"
-              className="rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+              className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
             >
               Vet dhoondhen
             </Link>
@@ -372,26 +372,26 @@ export default function SehatCheckPage() {
       )}
 
       {userId && (
-        <div className="rounded-xl border border-stone-200 bg-white p-5">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
           <h2 className="text-lg font-bold text-brand-900">Meri recent AI checks</h2>
           {recentError && (
             <p className="mt-2 text-sm text-red-600">{recentError}</p>
           )}
           {recent.length === 0 ? (
-            <p className="mt-2 text-sm text-stone-600">
+            <p className="mt-2 text-sm text-[#57534E]">
               Abhi koi AI check nahi hai. Upar se pehla check karen.
             </p>
           ) : (
             <ul className="mt-3 space-y-2">
               {recent.map((c) => (
-                <li key={c.id} className="rounded-lg border border-stone-200 p-3">
+                <li key={c.id} className="rounded-xl border border-[#E7E5E4] p-3">
                   <Link
                     href={`/sehat-check/result/${c.id}`}
-                    className="font-medium text-stone-900 hover:text-brand-700"
+                    className="font-medium text-[#1C1917] hover:text-brand-700"
                   >
                     {c.symptoms_text}
                   </Link>
-                  <p className="mt-1 text-xs text-stone-500">
+                  <p className="mt-1 text-xs text-[#57534E]">
                     {new Date(c.created_at).toLocaleDateString("en-PK")} — Urgency: {c.urgency}
                   </p>
                 </li>

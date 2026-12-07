@@ -11,7 +11,7 @@ import { PUNJAB_CITIES } from "@/lib/constants";
 type Mode = "signin" | "signup";
 
 const inputClass =
-  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-stone-900 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600";
+  "w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2 text-[#1C1917] focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600";
 const labelClass = "mb-1 block text-sm font-semibold text-stone-700";
 
 export default function AuthPage() {
@@ -146,17 +146,17 @@ export default function AuthPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <div className="rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
+      <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 sm:p-6">
         <h1 className="text-2xl font-bold text-brand-900">
           {mode === "signin" ? "Sign in karen" : "Naya account banayen"}
         </h1>
-        <p className="mt-1 text-sm text-stone-600">
+        <p className="mt-1 text-sm text-[#57534E]">
           {mode === "signin"
             ? "Apne account mein sign in karen."
             : "Livestock Sehat AI mein shamil hon — bilkul free."}
         </p>
 
-        <div className="mt-5 grid grid-cols-2 gap-2 rounded-lg bg-brand-50 p-1">
+        <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-brand-50 p-1">
           <button
             type="button"
             onClick={() => {
@@ -164,7 +164,7 @@ export default function AuthPage() {
               setError(null);
               setMessage(null);
             }}
-            className={`rounded-md px-3 py-2 text-sm font-semibold ${
+            className={`rounded-xl px-3 py-2 text-sm font-semibold ${
               mode === "signin"
                 ? "bg-brand-600 text-white"
                 : "text-brand-700 hover:bg-brand-100"
@@ -179,7 +179,7 @@ export default function AuthPage() {
               setError(null);
               setMessage(null);
             }}
-            className={`rounded-md px-3 py-2 text-sm font-semibold ${
+            className={`rounded-xl px-3 py-2 text-sm font-semibold ${
               mode === "signup"
                 ? "bg-brand-600 text-white"
                 : "text-brand-700 hover:bg-brand-100"
@@ -190,12 +190,12 @@ export default function AuthPage() {
         </div>
 
         {error && (
-          <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+          <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
             {error}
           </p>
         )}
         {message && (
-          <p className="mt-4 rounded-lg border border-brand-100 bg-brand-50 px-3 py-2 text-sm font-medium text-brand-900">
+          <p className="mt-4 rounded-xl border border-brand-100 bg-brand-50 px-3 py-2 text-sm font-medium text-brand-900">
             {message}
           </p>
         )}
@@ -301,7 +301,7 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+            className="w-full rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
           >
             {busy
               ? "Rukiye..."
@@ -311,7 +311,7 @@ export default function AuthPage() {
           </button>
         </form>
 
-        <p className="mt-4 text-center text-sm text-stone-500">
+        <p className="mt-4 text-center text-sm text-[#57534E]">
           {mode === "signin" ? (
             <>
               Account nahi hai?{" "}
@@ -346,7 +346,7 @@ export default function AuthPage() {
         </p>
       </div>
 
-      <p className="mt-4 text-center text-sm text-stone-500">
+      <p className="mt-4 text-center text-sm text-[#57534E]">
         <Link href="/" className="font-semibold text-brand-700">
           Home wapas jayen
         </Link>

@@ -104,13 +104,13 @@ export default function ListingDetailPage() {
   }
 
   if (loading) {
-    return <p className="py-10 text-center text-stone-500">Loading listing...</p>;
+    return <p className="py-10 text-center text-[#57534E]">Loading listing...</p>;
   }
 
   if (error && !listing) {
     return (
       <div className="space-y-4">
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
         <Link href="/marketplace" className="font-semibold text-brand-700">
           &larr; Back to marketplace
         </Link>
@@ -128,10 +128,10 @@ export default function ListingDetailPage() {
       </Link>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-sm">
         {listing.photo_url ? (
           <img
             src={listing.photo_url}
@@ -156,7 +156,7 @@ export default function ListingDetailPage() {
                 listing.status === "available"
                   ? "bg-brand-50 text-brand-700"
                   : listing.status === "sold"
-                    ? "bg-stone-100 text-stone-600"
+                    ? "bg-[#F5F5F4] text-[#57534E]"
                     : "bg-amber-50 text-amber-600"
               }`}
             >
@@ -174,25 +174,25 @@ export default function ListingDetailPage() {
 
           <dl className="grid gap-2 text-sm sm:grid-cols-2">
             <div>
-              <dt className="font-semibold text-stone-500">City</dt>
+              <dt className="font-semibold text-[#57534E]">City</dt>
               <dd className="text-stone-800">{listing.city}</dd>
             </div>
             <div>
-              <dt className="font-semibold text-stone-500">Age</dt>
+              <dt className="font-semibold text-[#57534E]">Age</dt>
               <dd className="text-stone-800">{listing.age_years} saal</dd>
             </div>
             <div>
-              <dt className="font-semibold text-stone-500">Gender</dt>
+              <dt className="font-semibold text-[#57534E]">Gender</dt>
               <dd className="text-stone-800">
                 {listing.gender === "female" ? "Female" : "Male"}
               </dd>
             </div>
             <div>
-              <dt className="font-semibold text-stone-500">Posted on</dt>
+              <dt className="font-semibold text-[#57534E]">Posted on</dt>
               <dd className="text-stone-800">{formatDate(listing.created_at)}</dd>
             </div>
             <div>
-              <dt className="font-semibold text-stone-500">Expires on</dt>
+              <dt className="font-semibold text-[#57534E]">Expires on</dt>
               <dd className="text-stone-800">{formatDate(listing.expires_at)}</dd>
             </div>
           </dl>
@@ -206,7 +206,7 @@ export default function ListingDetailPage() {
             </div>
           )}
 
-          <div className="rounded-lg bg-brand-50 p-4">
+          <div className="rounded-xl bg-brand-50 p-4">
             <h2 className="font-semibold text-brand-900">Seller contact</h2>
             {userId ? (
               <div className="mt-2 text-sm text-stone-700">
@@ -215,7 +215,7 @@ export default function ListingDetailPage() {
                 {seller?.phone ? (
                   <a
                     href={`tel:${seller.phone}`}
-                    className="mt-1 inline-block rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+                    className="mt-1 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
                   >
                     Call: {seller.phone}
                   </a>
@@ -234,13 +234,13 @@ export default function ListingDetailPage() {
           </div>
 
           {isSeller && (
-            <div className="flex flex-wrap gap-2 border-t border-stone-200 pt-4">
+            <div className="flex flex-wrap gap-2 border-t border-[#E7E5E4] pt-4">
               {listing.status !== "sold" && (
                 <button
                   type="button"
                   disabled={actionBusy}
                   onClick={() => updateListing({ status: "sold" })}
-                  className="rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                  className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                 >
                   Mark Sold
                 </button>
@@ -249,7 +249,7 @@ export default function ListingDetailPage() {
                 type="button"
                 disabled={actionBusy}
                 onClick={renewListing}
-                className="rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 disabled:opacity-50"
+                className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 disabled:opacity-50"
               >
                 Renew (30 din)
               </button>
@@ -257,7 +257,7 @@ export default function ListingDetailPage() {
                 type="button"
                 disabled={actionBusy}
                 onClick={deleteListing}
-                className="rounded-lg border border-red-600 bg-white px-4 py-2 font-semibold text-red-600 disabled:opacity-50"
+                className="rounded-xl border border-red-600 bg-white px-4 py-2 font-semibold text-red-600 disabled:opacity-50"
               >
                 Delete
               </button>

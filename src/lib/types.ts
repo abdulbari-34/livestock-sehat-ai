@@ -130,7 +130,8 @@ export interface AiCheckResult {
   home_care: string[];
   vet_advice: string;
   ai_explanation: string | null;
-  source: "kb" | "kb+gemini";
+  source: "kb" | "kb+gemini" | "kb+openai" | "kb+grok" | "kb+anthropic" | "kb+custom";
+  ai_provider?: string | null;
   disclaimer: string;
 }
 
