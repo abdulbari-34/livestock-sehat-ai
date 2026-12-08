@@ -177,13 +177,13 @@ export default function InboxThreadPage({
     return (
       <div className="mx-auto max-w-md">
         <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 text-center shadow-sm">
-          <h1 className="text-xl font-bold text-[#1B4332]">Please sign in</h1>
+          <h1 className="text-xl font-extrabold text-[#111827]">Please sign in</h1>
           <p className="mt-2 text-sm text-[#57534E]">
             Inbox dekhne ke liye pehle sign in karen.
           </p>
           <Link
             href="/auth"
-            className="mt-4 inline-block rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white"
+            className="mt-4 inline-block rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white"
           >
             Sign in karen
           </Link>
@@ -200,7 +200,7 @@ export default function InboxThreadPage({
         </p>
         <Link
           href="/inbox"
-          className="mt-3 inline-block text-sm font-semibold text-[#2D6A4F]"
+          className="mt-3 inline-block text-sm font-semibold text-[#15803D]"
         >
           Inbox par wapas jayen
         </Link>
@@ -211,7 +211,7 @@ export default function InboxThreadPage({
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E7E5E4] bg-white p-4 shadow-sm">
-        <Link href="/inbox" className="text-sm font-semibold text-[#2D6A4F]">
+        <Link href="/inbox" className="text-sm font-semibold text-[#15803D]">
           Inbox
         </Link>
         {other && (
@@ -237,7 +237,7 @@ export default function InboxThreadPage({
             type="button"
             onClick={handleBlockToggle}
             disabled={busy}
-            className="rounded-xl border border-[#B91C1C] px-3 py-1.5 text-sm font-semibold text-[#B91C1C] disabled:opacity-60"
+            className="rounded-full border border-[#B91C1C] px-3 py-1.5 text-sm font-semibold text-[#B91C1C] disabled:opacity-60"
           >
             {busy
               ? "Ho raha hai..."
@@ -249,12 +249,12 @@ export default function InboxThreadPage({
       </div>
 
       {error && (
-        <p className="rounded-xl border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
+        <p className="rounded-full border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
           {error}
         </p>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-[#E7E5E4] bg-[#FAF9F6] shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[#E7E5E4] bg-[#F0FDF4] shadow-sm">
         <MessageThread
           messages={messages}
           myId={userId}
@@ -271,7 +271,7 @@ export default function InboxThreadPage({
       </div>
 
       <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4 shadow-sm">
-        <h2 className="font-bold text-[#1B4332]">Conversation report karen</h2>
+        <h2 className="font-bold text-[#111827]">Conversation report karen</h2>
         {reportDone ? (
           <p className="mt-2 text-sm text-[#57534E]">
             Report bhej di gayi hai. Admin is ko review karega.
@@ -283,7 +283,7 @@ export default function InboxThreadPage({
               onChange={(e) =>
                 setReportReason(e.target.value as ConversationReportReason)
               }
-              className="rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-[#1C1917] focus:border-[#2D6A4F] focus:outline-none focus:ring-1 focus:ring-[#2D6A4F]"
+              className="rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-[#1C1917] focus:border-[#16A34A] focus:outline-none focus:ring-1 focus:ring-[#16A34A]"
             >
               {CONVERSATION_REPORT_REASONS.map((r) => (
                 <option key={r.value} value={r.value}>
@@ -295,7 +295,7 @@ export default function InboxThreadPage({
               type="button"
               onClick={handleReport}
               disabled={reportBusy}
-              className="rounded-xl border border-[#B91C1C] px-4 py-2 font-semibold text-[#B91C1C] disabled:opacity-60"
+              className="rounded-full border border-[#B91C1C] px-4 py-2 font-semibold text-[#B91C1C] disabled:opacity-60"
             >
               {reportBusy ? "Bhej rahe hain..." : "Report karen"}
             </button>

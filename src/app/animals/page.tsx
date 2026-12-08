@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 const STATUS_BADGE: Record<AnimalStatus, string> = {
   healthy:
-    "rounded-full bg-[#EAF4EC] px-3 py-1 text-xs font-semibold text-[#1B4332]",
+    "rounded-full bg-[#EAF4EC] px-3 py-1 text-xs font-semibold text-[#166534]",
   sick: "rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-800",
   sold: "rounded-full bg-[#E7E5E4] px-3 py-1 text-xs font-semibold text-stone-700",
   dead: "rounded-full bg-[#E7E5E4] px-3 py-1 text-xs font-semibold text-stone-700",
@@ -73,13 +73,13 @@ export default function AnimalsPage() {
   if (!signedIn) {
     return (
       <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-center">
-        <h1 className="text-2xl font-bold text-brand-900">My Animals</h1>
+        <h1 className="text-2xl font-extrabold text-[#111827]">My Animals</h1>
         <p className="mt-2 text-[#57534E]">
           Apne janwar dekhne ke liye pehle sign in karen.
         </p>
         <Link
           href="/auth"
-          className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           Sign in karen
         </Link>
@@ -91,14 +91,14 @@ export default function AnimalsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-brand-900">My Animals</h1>
+          <h1 className="text-2xl font-extrabold text-[#111827]">My Animals</h1>
           <p className="mt-1 text-sm text-[#57534E]">
             Apne janwar — sehat, umar, aur status ek jagah.
           </p>
         </div>
         <Link
           href="/animals/new"
-          className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           + Add Animal
         </Link>
@@ -120,7 +120,7 @@ export default function AnimalsPage() {
           </p>
           <Link
             href="/animals/new"
-            className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+            className="mt-4 inline-block rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
           >
             Add Animal
           </Link>

@@ -23,7 +23,7 @@ const labelCls = "block text-sm font-semibold text-stone-800";
 
 const STATUS_BADGE: Record<AnimalStatus, string> = {
   healthy:
-    "rounded-full bg-[#EAF4EC] px-3 py-1 text-xs font-semibold text-[#1B4332]",
+    "rounded-full bg-[#EAF4EC] px-3 py-1 text-xs font-semibold text-[#166534]",
   sick: "rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-800",
   sold: "rounded-full bg-[#E7E5E4] px-3 py-1 text-xs font-semibold text-stone-700",
   dead: "rounded-full bg-[#E7E5E4] px-3 py-1 text-xs font-semibold text-stone-700",
@@ -270,13 +270,13 @@ export default function AnimalDetailPage() {
   if (!signedIn) {
     return (
       <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-center">
-        <h1 className="text-2xl font-bold text-brand-900">Janwar ki detail</h1>
+        <h1 className="text-2xl font-extrabold text-[#111827]">Janwar ki detail</h1>
         <p className="mt-2 text-[#57534E]">
           Janwar ki detail dekhne ke liye pehle sign in karen.
         </p>
         <Link
           href="/auth"
-          className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           Sign in karen
         </Link>
@@ -287,11 +287,11 @@ export default function AnimalDetailPage() {
   if (!animal || !isOwner) {
     return (
       <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-center">
-        <h1 className="text-2xl font-bold text-brand-900">Janwar ki detail</h1>
+        <h1 className="text-2xl font-extrabold text-[#111827]">Janwar ki detail</h1>
         <p className="mt-2 text-[#57534E]">Ye janwar ap ka nahi hai.</p>
         <Link
           href="/animals"
-          className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           My Animals wapas
         </Link>
@@ -308,7 +308,7 @@ export default function AnimalDetailPage() {
         <Link href="/animals" className="text-sm font-semibold">
           ← My Animals
         </Link>
-        <h1 className="mt-2 text-2xl font-bold text-brand-900">
+        <h1 className="mt-2 text-2xl font-extrabold text-[#111827]">
           {animal.name_or_tag ?? "Bina naam"}
         </h1>
         <p className="mt-1 text-sm text-[#57534E]">
@@ -326,7 +326,7 @@ export default function AnimalDetailPage() {
       {/* Profile card */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#1C1917]">Profile</h2>
+          <h2 className="text-lg font-bold text-[#111827]">Profile</h2>
           <span className={STATUS_BADGE[animal.status]}>
             {animal.status === "healthy"
               ? "Healthy"
@@ -413,7 +413,7 @@ export default function AnimalDetailPage() {
 
       {/* Vaccination schedule */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
-        <h2 className="text-lg font-bold text-[#1C1917]">
+        <h2 className="text-lg font-bold text-[#111827]">
           Vaccination schedule
         </h2>
         {schedule.length === 0 ? (
@@ -449,7 +449,7 @@ export default function AnimalDetailPage() {
                     type="button"
                     disabled={markingId === item.id}
                     onClick={() => handleMarkDone(item)}
-                    className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+                    className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
                   >
                     {markingId === item.id ? "Saving..." : "Mark done"}
                   </button>
@@ -469,7 +469,7 @@ export default function AnimalDetailPage() {
                     Due tha: {formatDate(item.due_date)}
                   </p>
                 </div>
-                <span className="rounded-full bg-[#EAF4EC] px-3 py-1 text-xs font-semibold text-[#1B4332]">
+                <span className="rounded-full bg-[#EAF4EC] px-3 py-1 text-xs font-semibold text-[#166534]">
                   Done
                 </span>
               </div>
@@ -480,7 +480,7 @@ export default function AnimalDetailPage() {
 
       {/* Add health record */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
-        <h2 className="text-lg font-bold text-[#1C1917]">
+        <h2 className="text-lg font-bold text-[#111827]">
           Health record add karen
         </h2>
         {formError && (
@@ -597,7 +597,7 @@ export default function AnimalDetailPage() {
           <button
             type="submit"
             disabled={formSaving}
-            className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+            className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
           >
             {formSaving ? "Save ho raha hai..." : "Record save karen"}
           </button>
@@ -606,7 +606,7 @@ export default function AnimalDetailPage() {
 
       {/* Health timeline */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
-        <h2 className="text-lg font-bold text-[#1C1917]">
+        <h2 className="text-lg font-bold text-[#111827]">
           Health timeline (sehat ki history)
         </h2>
         {healthRecords.length === 0 ? (
@@ -635,7 +635,7 @@ export default function AnimalDetailPage() {
                   <p className="mt-1 text-sm text-[#57534E]">{record.notes}</p>
                 ) : null}
                 {record.next_due_date ? (
-                  <p className="mt-1 text-sm text-amber-600">
+                  <p className="mt-1 text-sm text-amber-800">
                     Agli due date: {formatDate(record.next_due_date)}
                   </p>
                 ) : null}
@@ -647,7 +647,7 @@ export default function AnimalDetailPage() {
 
       {/* Milk history */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
-        <h2 className="text-lg font-bold text-[#1C1917]">
+        <h2 className="text-lg font-bold text-[#111827]">
           Doodh — pichle 14 din
         </h2>
         {milkRecords.length === 0 ? (
@@ -684,7 +684,7 @@ export default function AnimalDetailPage() {
 
       {/* Breeding events */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
-        <h2 className="text-lg font-bold text-[#1C1917]">Breeding events</h2>
+        <h2 className="text-lg font-bold text-[#111827]">Breeding events</h2>
         {breedingRecords.length === 0 ? (
           <p className="mt-2 text-sm text-[#57534E]">
             Abhi koi breeding event nahi hai.
@@ -705,7 +705,7 @@ export default function AnimalDetailPage() {
                   </p>
                 </div>
                 {b.expected_calving_date ? (
-                  <p className="mt-1 text-sm text-amber-600">
+                  <p className="mt-1 text-sm text-amber-800">
                     Expected calving: {formatDate(b.expected_calving_date)}
                   </p>
                 ) : null}

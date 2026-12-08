@@ -57,7 +57,7 @@ function VetsContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-brand-900">Vets — Doctor dhoondhen</h1>
+        <h1 className="text-2xl font-extrabold text-[#111827]">Vets — Doctor dhoondhen</h1>
         <p className="mt-1 text-sm text-[#57534E]">
           Apne sheher ke vet dhoondhen — clinic, fee, tajurba, aur Verified
           badge dekhen. Sirf verified vet hi verified hota hai.
@@ -112,11 +112,11 @@ function VetsContent() {
               <div className="flex items-start justify-between gap-2">
                 <p className="font-semibold text-[#1C1917]">{v.clinic_name}</p>
                 {v.is_verified ? (
-                  <span className="inline-block shrink-0 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-700">
+                  <span className="inline-block shrink-0 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-800">
                     Verified
                   </span>
                 ) : (
-                  <span className="inline-block shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">
+                  <span className="inline-block shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
                     Unverified
                   </span>
                 )}

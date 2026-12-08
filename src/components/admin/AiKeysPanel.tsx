@@ -144,7 +144,7 @@ function ProviderCard({
   return (
     <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-base font-bold text-[#1B4332]">{provider.display_name}</h3>
+        <h3 className="text-base font-bold text-[#111827]">{provider.display_name}</h3>
         <label className="flex items-center gap-2 text-sm font-medium text-[#57534E]">
           <input
             type="checkbox"
@@ -163,7 +163,7 @@ function ProviderCard({
             value={model}
             onChange={(e) => setModel(e.target.value)}
             placeholder="jaise gemini-2.0-flash"
-            className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#2D6A4F]"
+            className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
           />
         </div>
 
@@ -175,7 +175,7 @@ function ProviderCard({
             onChange={(e) => setApiKey(e.target.value)}
             placeholder={provider.key_hint ? `Saved key: ${provider.key_hint}` : "Key yahan paste karen"}
             autoComplete="off"
-            className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#2D6A4F]"
+            className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
           />
           <p className="mt-1 text-xs text-[#57534E]">
             Khali choren to purani key waisi hi rahegi. Poori key kabhi show nahi hoti.
@@ -190,7 +190,7 @@ function ProviderCard({
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
               placeholder="https://api.example.com/v1"
-              className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#2D6A4F]"
+              className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
             />
           </div>
         )}
@@ -201,7 +201,7 @@ function ProviderCard({
             type="number"
             value={priority}
             onChange={(e) => setPriority(Number(e.target.value) || 0)}
-            className="mt-1 w-24 rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#2D6A4F]"
+            className="mt-1 w-24 rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
           />
         </div>
       </div>
@@ -221,7 +221,7 @@ function ProviderCard({
           type="button"
           onClick={save}
           disabled={saving}
-          className="rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-full bg-[#15803D] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save"}
         </button>
@@ -229,7 +229,7 @@ function ProviderCard({
           type="button"
           onClick={runTest}
           disabled={test?.status === "loading"}
-          className="rounded-xl border border-[#2D6A4F] px-4 py-2 text-sm font-semibold text-[#2D6A4F] disabled:opacity-50"
+          className="rounded-full border border-[#16A34A] px-4 py-2 text-sm font-semibold text-[#15803D] disabled:opacity-50"
         >
           Test
         </button>
@@ -237,7 +237,7 @@ function ProviderCard({
           type="button"
           onClick={remove}
           disabled={deleting}
-          className="rounded-xl border border-[#B91C1C] px-4 py-2 text-sm font-semibold text-[#B91C1C] disabled:opacity-50"
+          className="rounded-full border border-[#B91C1C] px-4 py-2 text-sm font-semibold text-[#B91C1C] disabled:opacity-50"
         >
           {deleting ? "Deleting..." : "Delete"}
         </button>
@@ -246,7 +246,7 @@ function ProviderCard({
       {test && (
         <p
           className={`mt-2 text-sm font-medium ${
-            test.status === "ok" ? "text-[#2D6A4F]" : test.status === "failed" ? "text-[#B91C1C]" : "text-[#57534E]"
+            test.status === "ok" ? "text-[#15803D]" : test.status === "failed" ? "text-[#B91C1C]" : "text-[#57534E]"
           }`}
         >
           {test.status === "loading" && "Testing..."}
@@ -254,7 +254,7 @@ function ProviderCard({
           {test.status === "failed" && `Failed (${(test.ms / 1000).toFixed(1)}s): ${test.error}`}
         </p>
       )}
-      {message && <p className="mt-2 text-sm text-[#2D6A4F]">{message}</p>}
+      {message && <p className="mt-2 text-sm text-[#15803D]">{message}</p>}
     </div>
   );
 }
@@ -413,12 +413,12 @@ export default function AiKeysPanel() {
   if (error) {
     return (
       <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5">
-        <h2 className="text-lg font-bold text-[#1B4332]">AI Keys and Models</h2>
+        <h2 className="text-lg font-bold text-[#111827]">AI Keys and Models</h2>
         <p className="mt-2 text-sm text-[#B91C1C]">{error}</p>
         <button
           type="button"
           onClick={load}
-          className="mt-3 rounded-xl border border-[#2D6A4F] px-4 py-2 text-sm font-semibold text-[#2D6A4F]"
+          className="mt-3 rounded-full border border-[#16A34A] px-4 py-2 text-sm font-semibold text-[#15803D]"
         >
           Dobara load karen
         </button>
@@ -429,7 +429,7 @@ export default function AiKeysPanel() {
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5">
-        <h2 className="text-lg font-bold text-[#1B4332]">AI Keys and Models</h2>
+        <h2 className="text-lg font-bold text-[#111827]">AI Keys and Models</h2>
         <p className="mt-1 text-sm text-[#57534E]">
           Key save karte hi Sehat Check mein live kaam karegi, redeploy ki zaroorat nahi.
         </p>
@@ -439,7 +439,7 @@ export default function AiKeysPanel() {
           <select
             value={mode}
             onChange={(e) => changeMode(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm outline-none focus:border-[#2D6A4F] sm:w-64"
+            className="mt-1 w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm outline-none focus:border-[#16A34A] sm:w-64"
           >
             <option value="single">Single (ek provider)</option>
             <option value="fallback">Fallback (pehle wala fail ho to agla)</option>
@@ -453,7 +453,7 @@ export default function AiKeysPanel() {
             <select
               value={activeProviderId ?? ""}
               onChange={(e) => changeActiveProvider(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm outline-none focus:border-[#2D6A4F] sm:w-64"
+              className="mt-1 w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm outline-none focus:border-[#16A34A] sm:w-64"
             >
               <option value="">Provider chunen</option>
               {providers.map((p) => (
@@ -464,7 +464,7 @@ export default function AiKeysPanel() {
             </select>
           </div>
         )}
-        {settingsNote && <p className="mt-2 text-sm text-[#2D6A4F]">{settingsNote}</p>}
+        {settingsNote && <p className="mt-2 text-sm text-[#15803D]">{settingsNote}</p>}
       </div>
 
       {providers.length === 0 ? (
@@ -482,14 +482,14 @@ export default function AiKeysPanel() {
       )}
 
       <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5">
-        <h3 className="text-base font-bold text-[#1B4332]">Naya provider add karen</h3>
+        <h3 className="text-base font-bold text-[#111827]">Naya provider add karen</h3>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
             <label className="text-sm font-medium text-[#57534E]">Provider</label>
             <select
               value={newProvider}
               onChange={(e) => setNewProvider(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm outline-none focus:border-[#2D6A4F]"
+              className="mt-1 w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
             >
               {PROVIDER_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>
@@ -505,7 +505,7 @@ export default function AiKeysPanel() {
               value={newDisplayName}
               onChange={(e) => setNewDisplayName(e.target.value)}
               placeholder="jaise Gemini"
-              className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#2D6A4F]"
+              className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
             />
           </div>
           <div>
@@ -515,7 +515,7 @@ export default function AiKeysPanel() {
               value={newModel}
               onChange={(e) => setNewModel(e.target.value)}
               placeholder="jaise gemini-2.0-flash"
-              className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#2D6A4F]"
+              className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
             />
           </div>
           <div>
@@ -526,7 +526,7 @@ export default function AiKeysPanel() {
               onChange={(e) => setNewKey(e.target.value)}
               placeholder="Key yahan paste karen"
               autoComplete="off"
-              className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#2D6A4F]"
+              className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
             />
           </div>
         </div>
@@ -534,15 +534,15 @@ export default function AiKeysPanel() {
           type="button"
           onClick={addProvider}
           disabled={adding}
-          className="mt-3 rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="mt-3 rounded-full bg-[#15803D] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           {adding ? "Adding..." : "Add provider"}
         </button>
-        {addMessage && <p className="mt-2 text-sm text-[#2D6A4F]">{addMessage}</p>}
+        {addMessage && <p className="mt-2 text-sm text-[#15803D]">{addMessage}</p>}
       </div>
 
       <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5">
-        <h3 className="text-base font-bold text-[#1B4332]">Try Sehat Check</h3>
+        <h3 className="text-base font-bold text-[#111827]">Try Sehat Check</h3>
         <p className="mt-1 text-sm text-[#57534E]">
           Sample symptoms likhen aur dekhen ke current mode mein kaunsa model jawab deta hai.
         </p>
@@ -551,13 +551,13 @@ export default function AiKeysPanel() {
           onChange={(e) => setTrySymptoms(e.target.value)}
           placeholder="jaise bakri ko bukhar hai aur khana nahi kha rahi"
           rows={3}
-          className="mt-3 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#2D6A4F]"
+          className="mt-3 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
         />
         <button
           type="button"
           onClick={runTry}
           disabled={tryRunning}
-          className="mt-3 rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="mt-3 rounded-full bg-[#15803D] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           {tryRunning ? "Chal raha hai..." : "Run"}
         </button>
@@ -565,7 +565,7 @@ export default function AiKeysPanel() {
         {tryResult && (
           <div className="mt-3 rounded-xl bg-[#EAF4EC] p-4">
             {tryResult.providerLabel && (
-              <p className="text-sm font-bold text-[#1B4332]">Jawab: {tryResult.providerLabel}</p>
+              <p className="text-sm font-bold text-[#166534]">Jawab: {tryResult.providerLabel}</p>
             )}
             <p className="mt-1 text-sm text-[#1C1917]">{tryResult.explanation}</p>
             <p className="mt-2 text-xs text-[#57534E]">

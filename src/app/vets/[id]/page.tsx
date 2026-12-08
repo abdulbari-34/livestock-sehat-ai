@@ -20,14 +20,14 @@ function todayLocal(): string {
 function statusBadge(status: BookingStatus) {
   if (status === "confirmed") {
     return (
-      <span className="inline-block rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-700">
+      <span className="inline-block rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-800">
         Confirmed
       </span>
     );
   }
   if (status === "completed") {
     return (
-      <span className="inline-block rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-700">
+      <span className="inline-block rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-800">
         Completed
       </span>
     );
@@ -40,7 +40,7 @@ function statusBadge(status: BookingStatus) {
     );
   }
   return (
-    <span className="inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">
+    <span className="inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
       Requested
     </span>
   );
@@ -196,7 +196,7 @@ export default function VetDetailPage() {
         <p className="text-sm text-red-600">{error || "Vet nahi mila."}</p>
         <Link
           href="/vets"
-          className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           Vets par wapas
         </Link>
@@ -212,13 +212,13 @@ export default function VetDetailPage() {
 
       <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-bold text-brand-900">{vet.clinic_name}</h1>
+          <h1 className="text-2xl font-extrabold text-[#111827]">{vet.clinic_name}</h1>
           {vet.is_verified ? (
-            <span className="inline-block rounded-full bg-brand-100 px-3 py-1 text-sm font-bold text-brand-700">
+            <span className="inline-block rounded-full bg-brand-100 px-3 py-1 text-sm font-bold text-brand-800">
               Verified
             </span>
           ) : (
-            <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-700">
+            <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800">
               Unverified
             </span>
           )}
@@ -251,7 +251,7 @@ export default function VetDetailPage() {
 
       {!isOwnClinic && (
         <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
-          <h2 className="text-lg font-bold text-brand-900">Visit book karen</h2>
+          <h2 className="text-lg font-bold text-[#111827]">Visit book karen</h2>
           {!userId ? (
             <p className="mt-2 text-sm text-[#57534E]">
               Please sign in to book — booking ke liye sign in zaroori hai.
@@ -318,7 +318,7 @@ export default function VetDetailPage() {
               <button
                 type="submit"
                 disabled={bookingSubmitting}
-                className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
               >
                 {bookingSubmitting ? "Bhej rahe hain..." : "Booking request bhejen"}
               </button>
@@ -329,7 +329,7 @@ export default function VetDetailPage() {
 
       {userId && !isOwnClinic && (
         <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
-          <h2 className="text-lg font-bold text-brand-900">Is vet ke liye meri bookings</h2>
+          <h2 className="text-lg font-bold text-[#111827]">Is vet ke liye meri bookings</h2>
           {myBookings.length === 0 ? (
             <p className="mt-2 text-sm text-[#57534E]">
               Is vet ke liye abhi koi booking nahi hai.
@@ -354,7 +354,7 @@ export default function VetDetailPage() {
 
       {isOwnClinic && (
         <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
-          <h2 className="text-lg font-bold text-brand-900">
+          <h2 className="text-lg font-bold text-[#111827]">
             Apki clinic ki bookings (Vet view)
           </h2>
           {actionError && (
@@ -387,7 +387,7 @@ export default function VetDetailPage() {
                           type="button"
                           disabled={updatingId === b.id}
                           onClick={() => updateBookingStatus(b.id, "confirmed")}
-                          className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                          className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                         >
                           Confirm
                         </button>
@@ -395,7 +395,7 @@ export default function VetDetailPage() {
                           type="button"
                           disabled={updatingId === b.id}
                           onClick={() => updateBookingStatus(b.id, "cancelled")}
-                          className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+                          className="rounded-full border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
                         >
                           Decline
                         </button>
@@ -406,7 +406,7 @@ export default function VetDetailPage() {
                         type="button"
                         disabled={updatingId === b.id}
                         onClick={() => updateBookingStatus(b.id, "completed")}
-                        className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                        className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                       >
                         Mark completed
                       </button>

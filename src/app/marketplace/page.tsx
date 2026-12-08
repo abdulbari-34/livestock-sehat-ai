@@ -62,14 +62,14 @@ export default function MarketplacePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-brand-900">Marketplace</h1>
+          <h1 className="text-2xl font-extrabold text-[#111827]">Marketplace</h1>
           <p className="mt-1 text-[#57534E]">
             Janwar khareeden ya bechen — seedha kissan se, bina middleman ke.
           </p>
         </div>
         <Link
           href="/marketplace/new"
-          className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           + Create Listing
         </Link>
@@ -159,7 +159,7 @@ export default function MarketplacePage() {
               )}
               <div className="p-5">
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-lg font-semibold text-brand-900">
+                  <h2 className="text-lg font-semibold text-[#111827]">
                     {ANIMAL_TYPE_LABELS[l.animal_type]}
                     {l.breed ? ` — ${l.breed}` : ""}
                   </h2>
@@ -175,7 +175,7 @@ export default function MarketplacePage() {
                 </p>
                 <Link
                   href={`/marketplace/${l.id}`}
-                  className="mt-4 inline-block rounded-xl border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
+                  className="mt-4 inline-block rounded-full border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
                 >
                   View details
                 </Link>

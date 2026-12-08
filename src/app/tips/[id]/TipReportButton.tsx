@@ -51,7 +51,7 @@ export default function TipReportButton({ tipId }: { tipId: string }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="rounded-full border border-[#B91C1C] bg-white px-3 py-1.5 text-sm font-semibold text-[#B91C1C]"
+        className="rounded-xl border border-[#B91C1C] bg-white px-3 py-1.5 text-sm font-semibold text-[#B91C1C]"
       >
         Report
       </button>

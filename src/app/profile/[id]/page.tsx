@@ -87,10 +87,10 @@ export default async function CreatorPage({
         <div className="flex items-start gap-4">
           <Avatar name={profile.name} avatarUrl={profile.avatar_url} size={72} />
           <div className="min-w-0">
-            <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold text-[#1B4332]">
+            <h1 className="flex flex-wrap items-center gap-2 text-2xl font-extrabold text-[#111827]">
               {profile.name}
               {isVet && (
-                <span className="rounded-full bg-[#EAF4EC] px-2 py-0.5 text-xs font-semibold text-[#2D6A4F]">
+                <span className="rounded-full bg-[#EAF4EC] px-2 py-0.5 text-xs font-semibold text-[#166534]">
                   Vet Verified
                 </span>
               )}
@@ -127,7 +127,7 @@ export default async function CreatorPage({
       <OwnPendingTips userId={profile.id} />
 
       <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-bold text-[#1B4332]">
+        <h2 className="text-lg font-bold text-[#111827]">
           Tips ({tips.length})
         </h2>
         {tips.length === 0 ? (
@@ -143,7 +143,7 @@ export default async function CreatorPage({
               >
                 <Link
                   href={`/tips/${t.id}`}
-                  className="font-semibold text-[#1C1917] hover:text-[#2D6A4F]"
+                  className="font-semibold text-[#1C1917] hover:text-[#15803D]"
                 >
                   {t.title}
                 </Link>
@@ -165,7 +165,7 @@ export default async function CreatorPage({
 
       <section className="grid gap-6 sm:grid-cols-2">
         <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-bold text-[#1B4332]">
+          <h2 className="text-lg font-bold text-[#111827]">
             Followers ({followers.length})
           </h2>
           {followers.length === 0 ? (
@@ -178,7 +178,7 @@ export default async function CreatorPage({
                 <li key={f.id}>
                   <Link
                     href={`/profile/${f.id}`}
-                    className="font-medium text-[#1C1917] hover:text-[#2D6A4F]"
+                    className="font-medium text-[#1C1917] hover:text-[#15803D]"
                   >
                     {f.name}
                   </Link>
@@ -188,7 +188,7 @@ export default async function CreatorPage({
           )}
         </div>
         <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-bold text-[#1B4332]">
+          <h2 className="text-lg font-bold text-[#111827]">
             Following ({following.length})
           </h2>
           {following.length === 0 ? (
@@ -201,7 +201,7 @@ export default async function CreatorPage({
                 <li key={f.id}>
                   <Link
                     href={`/profile/${f.id}`}
-                    className="font-medium text-[#1C1917] hover:text-[#2D6A4F]"
+                    className="font-medium text-[#1C1917] hover:text-[#15803D]"
                   >
                     {f.name}
                   </Link>

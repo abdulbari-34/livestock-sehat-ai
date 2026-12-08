@@ -279,7 +279,7 @@ export default function TipsAdmin() {
   if (!checkedRole || loading) {
     return (
       <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-bold text-[#1B4332]">Sehat Tips Admin</h2>
+        <h2 className="text-lg font-bold text-[#111827]">Sehat Tips Admin</h2>
         <p className="mt-2 text-sm text-[#57534E]">Load ho raha hai...</p>
       </section>
     );
@@ -288,7 +288,7 @@ export default function TipsAdmin() {
   if (!isAdmin) {
     return (
       <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-bold text-[#1B4332]">Sehat Tips Admin</h2>
+        <h2 className="text-lg font-bold text-[#111827]">Sehat Tips Admin</h2>
         <p className="mt-2 text-sm text-[#57534E]">
           Ye section sirf admin ke liye hai.
         </p>
@@ -301,18 +301,18 @@ export default function TipsAdmin() {
   return (
     <section className="space-y-6 rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-[#1B4332]">Sehat Tips Admin</h2>
+        <h2 className="text-lg font-bold text-[#111827]">Sehat Tips Admin</h2>
         <button
           type="button"
           onClick={() => void loadAll()}
-          className="rounded-xl border border-[#2D6A4F] bg-white px-3 py-1.5 text-sm font-semibold text-[#2D6A4F]"
+          className="rounded-full border border-[#16A34A] bg-white px-3 py-1.5 text-sm font-semibold text-[#15803D]"
         >
           Refresh
         </button>
       </div>
 
       {notice ? (
-        <p className="rounded-xl bg-[#EAF4EC] px-3 py-2 text-sm font-semibold text-[#1B4332]">
+        <p className="rounded-xl bg-[#EAF4EC] px-3 py-2 text-sm font-semibold text-[#166534]">
           {notice}
         </p>
       ) : null}
@@ -320,7 +320,7 @@ export default function TipsAdmin() {
 
       {/* (d) Tips stats */}
       <div>
-        <h3 className="font-bold text-[#1B4332]">Tips Stats</h3>
+        <h3 className="font-bold text-[#111827]">Tips Stats</h3>
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
           {[
             { label: "Total tips", value: stats.total },
@@ -331,14 +331,14 @@ export default function TipsAdmin() {
           ].map((s) => (
             <div
               key={s.label}
-              className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3 text-center"
+              className="rounded-xl border border-[#E7E5E4] bg-[#F0FDF4] p-3 text-center"
             >
-              <p className="text-xl font-bold text-[#1B4332]">{s.value}</p>
+              <p className="text-xl font-bold text-[#15803D]">{s.value}</p>
               <p className="text-xs text-[#57534E]">{s.label}</p>
             </div>
           ))}
         </div>
-        <h4 className="mt-4 font-semibold text-[#1B4332]">
+        <h4 className="mt-4 font-semibold text-[#15803D]">
           Top creators (approved tips)
         </h4>
         {topCreators.length === 0 ? (
@@ -358,7 +358,7 @@ export default function TipsAdmin() {
 
       {/* (a) Moderation queue */}
       <div>
-        <h3 className="font-bold text-[#1B4332]">
+        <h3 className="font-bold text-[#111827]">
           Moderation Queue ({pendingTips.length} pending)
         </h3>
         {pendingTips.length === 0 ? (
@@ -370,7 +370,7 @@ export default function TipsAdmin() {
             {pendingTips.map((tip) => (
               <article
                 key={tip.id}
-                className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3"
+                className="rounded-xl border border-[#E7E5E4] bg-[#F0FDF4] p-3"
               >
                 <div className="flex flex-wrap gap-3">
                   {tip.video_url ? (
@@ -398,7 +398,7 @@ export default function TipsAdmin() {
                         type="button"
                         onClick={() => approveTip(tip.id)}
                         disabled={busyId === tip.id}
-                        className="rounded-xl bg-[#1B4332] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+                        className="rounded-full bg-[#15803D] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
                       >
                         Approve
                       </button>
@@ -411,13 +411,13 @@ export default function TipsAdmin() {
                           setRejectReason("");
                         }}
                         disabled={busyId === tip.id}
-                        className="rounded-xl border border-[#B91C1C] bg-white px-3 py-1.5 text-sm font-semibold text-[#B91C1C] disabled:opacity-50"
+                        className="rounded-full border border-[#B91C1C] bg-white px-3 py-1.5 text-sm font-semibold text-[#B91C1C] disabled:opacity-50"
                       >
                         Reject
                       </button>
                       <Link
                         href={`/tips/${tip.id}`}
-                        className="rounded-xl border border-[#2D6A4F] bg-white px-3 py-1.5 text-sm font-semibold text-[#2D6A4F]"
+                        className="rounded-full border border-[#16A34A] bg-white px-3 py-1.5 text-sm font-semibold text-[#15803D]"
                       >
                         Kholein
                       </Link>
@@ -438,7 +438,7 @@ export default function TipsAdmin() {
                           type="button"
                           onClick={() => rejectTip(tip.id)}
                           disabled={busyId === tip.id}
-                          className="mt-2 rounded-xl border border-[#B91C1C] bg-white px-3 py-1.5 text-sm font-semibold text-[#B91C1C] disabled:opacity-50"
+                          className="mt-2 rounded-full border border-[#B91C1C] bg-white px-3 py-1.5 text-sm font-semibold text-[#B91C1C] disabled:opacity-50"
                         >
                           {busyId === tip.id ? "Rukiye..." : "Reject confirm karen"}
                         </button>
@@ -454,7 +454,7 @@ export default function TipsAdmin() {
 
       {/* (b) Tip of the Day picker */}
       <div>
-        <h3 className="font-bold text-[#1B4332]">Tip of the Day</h3>
+        <h3 className="font-bold text-[#111827]">Tip of the Day</h3>
         {currentTipOfDay ? (
           <p className="mt-1 text-sm text-[#57534E]">
             Aaj ki tip: {currentTipOfDay.title} ({currentTipOfDay.tip_date})
@@ -473,7 +473,7 @@ export default function TipsAdmin() {
             {approvedTips.slice(0, 20).map((tip) => (
               <li
                 key={tip.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E5E4] bg-[#F0FDF4] px-3 py-2"
               >
                 <span className="text-sm text-[#1C1917]">
                   {tip.is_tip_of_day ? "Aaj ki tip: " : ""}
@@ -487,7 +487,7 @@ export default function TipsAdmin() {
                   type="button"
                   onClick={() => pickTipOfDay(tip.id)}
                   disabled={busyId === tip.id || tip.is_tip_of_day}
-                  className="rounded-xl bg-[#1B4332] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+                  className="rounded-full bg-[#15803D] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
                 >
                   {tip.is_tip_of_day ? "Selected" : "Tip of the Day banayen"}
                 </button>
@@ -499,7 +499,7 @@ export default function TipsAdmin() {
 
       {/* (c) Reports queue */}
       <div>
-        <h3 className="font-bold text-[#1B4332]">
+        <h3 className="font-bold text-[#111827]">
           Reports Queue ({reports.length} open)
         </h3>
         {reports.length === 0 ? (
@@ -509,7 +509,7 @@ export default function TipsAdmin() {
             {reports.map((report) => (
               <article
                 key={report.id}
-                className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3"
+                className="rounded-xl border border-[#E7E5E4] bg-[#F0FDF4] p-3"
               >
                 <p className="text-sm font-semibold text-[#1C1917]">
                   {TIP_REPORT_REASON_LABELS[report.reason]}
@@ -519,7 +519,7 @@ export default function TipsAdmin() {
                     Tip:{" "}
                     <Link
                       href={`/tips/${report.tip_id}`}
-                      className="font-semibold text-[#2D6A4F] underline"
+                      className="font-semibold text-[#15803D] underline"
                     >
                       {report.sehat_tips?.title ?? report.tip_id}
                     </Link>
@@ -538,7 +538,7 @@ export default function TipsAdmin() {
                     type="button"
                     onClick={() => markReportReviewed(report.id)}
                     disabled={busyId === report.id}
-                    className="rounded-xl border border-[#2D6A4F] bg-white px-3 py-1.5 text-sm font-semibold text-[#2D6A4F] disabled:opacity-50"
+                    className="rounded-full border border-[#16A34A] bg-white px-3 py-1.5 text-sm font-semibold text-[#15803D] disabled:opacity-50"
                   >
                     Mark reviewed
                   </button>
@@ -546,7 +546,7 @@ export default function TipsAdmin() {
                     type="button"
                     onClick={() => deleteReportedContent(report)}
                     disabled={busyId === report.id}
-                    className="rounded-xl border border-[#B91C1C] bg-white px-3 py-1.5 text-sm font-semibold text-[#B91C1C] disabled:opacity-50"
+                    className="rounded-full border border-[#B91C1C] bg-white px-3 py-1.5 text-sm font-semibold text-[#B91C1C] disabled:opacity-50"
                   >
                     Delete content
                   </button>

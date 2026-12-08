@@ -18,11 +18,11 @@ import type {
 const inputCls =
   "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 focus:border-brand-600 focus:outline-none";
 const btnPrimary =
-  "rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50";
+  "rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50";
 const btnSecondary =
-  "rounded-lg border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50";
+  "rounded-full border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50";
 const btnDanger =
-  "rounded-lg border border-red-600 bg-white px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50";
+  "rounded-full border border-red-600 bg-white px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50";
 const cardCls = "rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm";
 
 interface PostWithRelations extends Omit<CommunityPost, "profiles"> {
@@ -270,7 +270,7 @@ export default function AdminPage() {
     return (
       <main className="mx-auto max-w-5xl px-4 py-8">
         <div className={cardCls}>
-          <h1 className="text-2xl font-bold text-brand-900">Admin</h1>
+          <h1 className="text-2xl font-extrabold text-[#111827]">Admin</h1>
           <p className="mt-2 text-stone-600">
             Please sign in — pehle sign in karen.
           </p>
@@ -286,7 +286,7 @@ export default function AdminPage() {
     return (
       <main className="mx-auto max-w-5xl px-4 py-8">
         <div className={cardCls}>
-          <h1 className="text-2xl font-bold text-brand-900">Admin only</h1>
+          <h1 className="text-2xl font-extrabold text-[#111827]">Admin only</h1>
           <p className="mt-2 text-stone-600">
             Admin only — ye page sirf admin ke liye hai.
           </p>
@@ -303,7 +303,7 @@ export default function AdminPage() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="text-3xl font-bold text-brand-900">Admin Dashboard</h1>
+      <h1 className="text-3xl font-extrabold text-[#111827]">Admin Dashboard</h1>
       <p className="mt-1 text-stone-600">
         Vets verify karen, posts aur listings moderate karen, users manage
         karen.
@@ -317,7 +317,7 @@ export default function AdminPage() {
 
       {/* ---- (a) Counts overview ---- */}
       <section className={`${cardCls} mt-6`}>
-        <h2 className="text-xl font-bold text-brand-900">Overview</h2>
+        <h2 className="text-xl font-bold text-[#111827]">Overview</h2>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
           {(
             [
@@ -329,8 +329,8 @@ export default function AdminPage() {
             ] as const
           ).map(([label, value]) => (
             <div key={label} className="rounded-lg bg-brand-50 px-4 py-3">
-              <p className="text-xs text-stone-500">{label}</p>
-              <p className="text-2xl font-bold text-brand-900">{value}</p>
+              <p className="text-xs text-stone-600">{label}</p>
+              <p className="text-2xl font-bold text-[#111827]">{value}</p>
             </div>
           ))}
         </div>
@@ -338,7 +338,7 @@ export default function AdminPage() {
 
       {/* ---- (b) Verify vets queue ---- */}
       <section className={`${cardCls} mt-6`}>
-        <h2 className="text-xl font-bold text-brand-900">
+        <h2 className="text-xl font-bold text-[#111827]">
           Verify Vets (Queue: {unverifiedVets.length})
         </h2>
         {unverifiedVets.length === 0 ? (
@@ -376,7 +376,7 @@ export default function AdminPage() {
           </ul>
         )}
 
-        <h3 className="mt-6 text-lg font-semibold text-brand-900">
+        <h3 className="mt-6 text-lg font-semibold text-[#111827]">
           Verified Vets ({verifiedVets.length})
         </h3>
         {verifiedVets.length === 0 ? (
@@ -393,7 +393,7 @@ export default function AdminPage() {
                 <div className="text-sm">
                   <p className="font-semibold text-stone-900">
                     {v.clinic_name}{" "}
-                    <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700">
+                    <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-800">
                       Verified
                     </span>
                   </p>
@@ -418,7 +418,7 @@ export default function AdminPage() {
 
       {/* ---- (c) Moderate posts ---- */}
       <section className={`${cardCls} mt-6`}>
-        <h2 className="text-xl font-bold text-brand-900">
+        <h2 className="text-xl font-bold text-[#111827]">
           Moderate Posts (latest 20)
         </h2>
         {posts.length === 0 ? (
@@ -435,7 +435,7 @@ export default function AdminPage() {
                 <div className="text-sm">
                   <p className="font-semibold text-stone-900">{p.title}</p>
                   <p className="line-clamp-2 text-stone-600">{p.body}</p>
-                  <p className="mt-1 text-xs text-stone-500">
+                  <p className="mt-1 text-xs text-stone-600">
                     {p.profiles?.name ?? "Unknown"} ·{" "}
                     {p.communities?.name ?? "Community"} ·{" "}
                     {new Date(p.created_at).toLocaleDateString("en-PK")}
@@ -456,7 +456,7 @@ export default function AdminPage() {
 
       {/* ---- (d) Moderate listings ---- */}
       <section className={`${cardCls} mt-6`}>
-        <h2 className="text-xl font-bold text-brand-900">
+        <h2 className="text-xl font-bold text-[#111827]">
           Moderate Listings (latest 20)
         </h2>
         {listings.length === 0 ? (
@@ -479,7 +479,7 @@ export default function AdminPage() {
                   <p className="line-clamp-2 text-stone-600">
                     {l.description ?? ""}
                   </p>
-                  <p className="mt-1 text-xs text-stone-500">
+                  <p className="mt-1 text-xs text-stone-600">
                     Seller: {l.profiles?.name ?? "Unknown"} · {l.city} ·{" "}
                     {l.status} ·{" "}
                     {new Date(l.created_at).toLocaleDateString("en-PK")}
@@ -500,7 +500,7 @@ export default function AdminPage() {
 
       {/* ---- (e) Users ---- */}
       <section className={`${cardCls} mt-6`}>
-        <h2 className="text-xl font-bold text-brand-900">
+        <h2 className="text-xl font-bold text-[#111827]">
           Users (latest 30)
         </h2>
         {users.length === 0 ? (
@@ -509,7 +509,7 @@ export default function AdminPage() {
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-stone-200 text-stone-500">
+                <tr className="border-b border-stone-200 text-stone-600">
                   <th className="py-2 pr-3">Name</th>
                   <th className="py-2 pr-3">Email</th>
                   <th className="py-2 pr-3">City</th>
@@ -548,7 +548,7 @@ export default function AdminPage() {
       </section>
       {/* ---- (f-i) Sehat Tips admin: moderation, Tip of the Day, reports, stats ---- */}
       <section className={`${cardCls} mt-6`}>
-        <h2 className="text-xl font-bold text-[#1B4332]">Sehat Tips Admin</h2>
+        <h2 className="text-xl font-bold text-[#111827]">Sehat Tips Admin</h2>
         <p className="mt-1 text-sm text-stone-600">
           Pending tips approve/reject karen, Tip of the Day chunen, reports
           dekhen, aur tips stats dekhen.
@@ -560,7 +560,7 @@ export default function AdminPage() {
 
       {/* ---- (j) AI Keys & Models ---- */}
       <section className={`${cardCls} mt-6`}>
-        <h2 className="text-xl font-bold text-[#1B4332]">AI Keys &amp; Models</h2>
+        <h2 className="text-xl font-bold text-[#111827]">AI Keys &amp; Models</h2>
         <p className="mt-1 text-sm text-stone-600">
           Gemini, ChatGPT, Grok, ya kisi aur model ki key yahan dalen — key
           save hote hi Sehat Check usi se jawab dega, koi redeploy nahi.

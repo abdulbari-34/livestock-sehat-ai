@@ -26,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <meta name="color-scheme" content="light" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <SiteHeader nav={NAV} />
-        <main className="mx-auto min-h-[70vh] w-full max-w-6xl bg-[#FAF9F6] px-4 py-6 sm:px-6">
+        <main className="mx-auto min-h-[70vh] w-full max-w-6xl bg-[#F0FDF4] px-4 py-6 sm:px-6">
           {children}
         </main>
         <footer className="bg-[#1B4332] text-white">

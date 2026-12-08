@@ -132,7 +132,7 @@ export default function MyTipsPage() {
 
   return (
     <div className="-mx-4 -my-6 min-h-[70vh] bg-[#FAF9F6] px-4 py-6 sm:-mx-6 sm:px-6">
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold text-[#1B4332]">Meri Tips</h1>
@@ -159,12 +159,30 @@ export default function MyTipsPage() {
             Abhi koi tip nahi hai. Apni pehli tip upload karen.
           </p>
         ) : (
-          <div className="mt-4 space-y-4">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tips.map((tip) => (
               <article
                 key={tip.id}
-                className="rounded-2xl border border-[#E7E5E4] bg-white p-4 shadow-sm"
+                className="overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-sm"
               >
+                {tip.video_url ? (
+                  <div className="w-full bg-black">
+                    <video
+                      src={tip.video_url}
+                      poster={tip.thumbnail_url ?? undefined}
+                      muted
+                      playsInline
+                      preload="metadata"
+                      controls
+                      className="aspect-[9/16] w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex aspect-[9/16] w-full items-center justify-center bg-[#EAF4EC] px-6 text-center text-sm text-[#57534E]">
+                    Is tip ki video abhi available nahi hai.
+                  </div>
+                )}
+                <div className="p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-bold text-[#1B4332]">
@@ -224,6 +242,7 @@ export default function MyTipsPage() {
                       {deletingId === tip.id ? "Delete ho rahi hai..." : "Delete karen"}
                     </button>
                   ) : null}
+                </div>
                 </div>
               </article>
             ))}

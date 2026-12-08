@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase/client";
 import type { TipComment } from "@/lib/tips";
 import { TIP_COMMENT_MAX, TIP_REPORT_REASONS, type TipReportReason } from "@/lib/tips";
 import { CreatorAvatar, VetBadge } from "./TipCard";
+import VoiceInput from "@/components/voice/VoiceInput";
 
 interface CommentSectionProps {
   tipId: string;
@@ -258,14 +259,23 @@ export default function CommentSection({
               placeholder="Reply likhen..."
               className="w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm text-[#1C1917]"
             />
-            <button
-              type="button"
-              onClick={() => addComment(comment.id, replyBody)}
-              disabled={submitting}
-              className="mt-2 rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
-            >
-              {submitting ? "Rukiye..." : "Reply bhejen"}
-            </button>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <VoiceInput
+                onResult={(spoken) =>
+                  setReplyBody((prev) =>
+                    `${prev ? `${prev} ` : ""}${spoken}`.slice(0, TIP_COMMENT_MAX)
+                  )
+                }
+              />
+              <button
+                type="button"
+                onClick={() => addComment(comment.id, replyBody)}
+                disabled={submitting}
+                className="rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              >
+                {submitting ? "Rukiye..." : "Reply bhejen"}
+              </button>
+            </div>
           </div>
         ) : null}
       </div>
@@ -288,18 +298,27 @@ export default function CommentSection({
             placeholder="Apna sawal ya mashwara likhen..."
             className="w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm text-[#1C1917]"
           />
-          <div className="mt-2 flex items-center justify-between">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs text-[#57534E]">
               {body.length}/{TIP_COMMENT_MAX}
             </span>
-            <button
-              type="button"
-              onClick={() => addComment(null, body)}
-              disabled={submitting}
-              className="rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
-            >
-              {submitting ? "Rukiye..." : "Comment bhejen"}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <VoiceInput
+                onResult={(spoken) =>
+                  setBody((prev) =>
+                    `${prev ? `${prev} ` : ""}${spoken}`.slice(0, TIP_COMMENT_MAX)
+                  )
+                }
+              />
+              <button
+                type="button"
+                onClick={() => addComment(null, body)}
+                disabled={submitting}
+                className="rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              >
+                {submitting ? "Rukiye..." : "Comment bhejen"}
+              </button>
+            </div>
           </div>
         </div>
       ) : (

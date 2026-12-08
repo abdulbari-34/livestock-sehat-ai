@@ -138,13 +138,13 @@ export default function NewAnimalPage() {
   if (!signedIn) {
     return (
       <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-center">
-        <h1 className="text-2xl font-bold text-brand-900">Add Animal</h1>
+        <h1 className="text-2xl font-extrabold text-[#111827]">Add Animal</h1>
         <p className="mt-2 text-[#57534E]">
           Janwar add karne ke liye pehle sign in karen.
         </p>
         <Link
           href="/auth"
-          className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           Sign in karen
         </Link>
@@ -158,7 +158,7 @@ export default function NewAnimalPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-brand-900">Add Animal</h1>
+        <h1 className="text-2xl font-extrabold text-[#111827]">Add Animal</h1>
         <p className="mt-1 text-sm text-[#57534E]">
           Naya janwar add karen — vaccination schedule khud ban jayega.
         </p>
@@ -340,13 +340,13 @@ export default function NewAnimalPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+            className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
           >
             {saving ? "Save ho raha hai..." : "Save karen"}
           </button>
           <Link
             href="/animals"
-            className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+            className="rounded-full border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
           >
             Wapas
           </Link>

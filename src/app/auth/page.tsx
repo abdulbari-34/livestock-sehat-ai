@@ -147,7 +147,7 @@ export default function AuthPage() {
   return (
     <div className="mx-auto max-w-md">
       <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 sm:p-6">
-        <h1 className="text-2xl font-bold text-brand-900">
+        <h1 className="text-2xl font-extrabold text-[#111827]">
           {mode === "signin" ? "Sign in karen" : "Naya account banayen"}
         </h1>
         <p className="mt-1 text-sm text-[#57534E]">
@@ -164,10 +164,10 @@ export default function AuthPage() {
               setError(null);
               setMessage(null);
             }}
-            className={`rounded-xl px-3 py-2 text-sm font-semibold ${
+            className={`rounded-full px-3 py-2 text-sm font-semibold ${
               mode === "signin"
                 ? "bg-brand-600 text-white"
-                : "text-brand-700 hover:bg-brand-100"
+                : "text-brand-800 hover:bg-brand-100"
             }`}
           >
             Sign in
@@ -179,10 +179,10 @@ export default function AuthPage() {
               setError(null);
               setMessage(null);
             }}
-            className={`rounded-xl px-3 py-2 text-sm font-semibold ${
+            className={`rounded-full px-3 py-2 text-sm font-semibold ${
               mode === "signup"
                 ? "bg-brand-600 text-white"
-                : "text-brand-700 hover:bg-brand-100"
+                : "text-brand-800 hover:bg-brand-100"
             }`}
           >
             Sign up
@@ -195,7 +195,7 @@ export default function AuthPage() {
           </p>
         )}
         {message && (
-          <p className="mt-4 rounded-xl border border-brand-100 bg-brand-50 px-3 py-2 text-sm font-medium text-brand-900">
+          <p className="mt-4 rounded-xl border border-brand-100 bg-brand-50 px-3 py-2 text-sm font-medium text-[#111827]">
             {message}
           </p>
         )}
@@ -301,7 +301,7 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+            className="w-full rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
           >
             {busy
               ? "Rukiye..."

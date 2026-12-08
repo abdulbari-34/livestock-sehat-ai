@@ -133,12 +133,12 @@ export default function CommunityListPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-brand-900">Community</h1>
+        <h1 className="text-2xl font-extrabold text-[#111827]">Community</h1>
         <p className="mt-1 text-[#57534E]">
           Apne sheher ke kisano se baat karen — sawal poochhen, tajurba share karen.
         </p>
         {!userId && (
-          <p className="mt-3 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
+          <p className="mt-3 rounded-xl bg-brand-50 px-4 py-3 text-sm text-[#111827]">
             Sign in to join a community and post.{" "}
             <Link href="/auth" className="font-semibold underline">
               Sign in karen
@@ -165,7 +165,7 @@ export default function CommunityListPage() {
                 className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-lg font-semibold text-brand-900">
+                  <h2 className="text-lg font-semibold text-[#111827]">
                     <Link href={`/community/${c.id}`} className="hover:underline">
                       {c.name}
                     </Link>
@@ -174,7 +174,7 @@ export default function CommunityListPage() {
                     className={`shrink-0 rounded-full px-2 py-1 text-xs font-semibold ${
                       c.type === "general"
                         ? "bg-brand-50 text-brand-700"
-                        : "bg-amber-50 text-amber-600"
+                        : "bg-amber-50 text-amber-800"
                     }`}
                   >
                     {c.type === "general" ? "General" : "City"}
@@ -196,7 +196,7 @@ export default function CommunityListPage() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link
                     href={`/community/${c.id}`}
-                    className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+                    className="rounded-full border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
                   >
                     View posts
                   </Link>
@@ -206,7 +206,7 @@ export default function CommunityListPage() {
                         type="button"
                         disabled={busyId === c.id}
                         onClick={() => toggleJoin(c.id, true)}
-                        className="rounded-xl border border-[#D6D3D1] bg-white px-4 py-2 font-semibold text-stone-700 disabled:opacity-50"
+                        className="rounded-full border border-[#D6D3D1] bg-white px-4 py-2 font-semibold text-stone-700 disabled:opacity-50"
                       >
                         {busyId === c.id ? "Leaving..." : "Leave"}
                       </button>
@@ -215,7 +215,7 @@ export default function CommunityListPage() {
                         type="button"
                         disabled={busyId === c.id}
                         onClick={() => toggleJoin(c.id, false)}
-                        className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                        className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                       >
                         {busyId === c.id ? "Joining..." : "Join"}
                       </button>

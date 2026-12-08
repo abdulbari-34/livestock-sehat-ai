@@ -7,6 +7,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase/client";
 import { ANIMAL_TYPES, ANIMAL_TYPE_LABELS } from "@/lib/constants";
 import type { AnimalType, Disease, Urgency } from "@/lib/types";
+import VoiceInput from "@/components/voice/VoiceInput";
 
 function urgencyBadge(urgency: Urgency) {
   if (urgency === "emergency") {
@@ -18,13 +19,13 @@ function urgencyBadge(urgency: Urgency) {
   }
   if (urgency === "urgent") {
     return (
-      <span className="inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">
+      <span className="inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
         Urgent
       </span>
     );
   }
   return (
-    <span className="inline-block rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-700">
+    <span className="inline-block rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-800">
       Normal
     </span>
   );
@@ -71,7 +72,7 @@ export default function DiseasesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-brand-900">Disease Library — Bimariyon ki kitab</h1>
+        <h1 className="text-2xl font-extrabold text-[#111827]">Disease Library — Bimariyon ki kitab</h1>
         <p className="mt-1 text-sm text-[#57534E]">
           Pakistan mein janwaron ki aam bimariyan — alamat, bachao, aur general
           guidance. Dawaai ki khuraak hamesha vet batayega.
@@ -85,8 +86,8 @@ export default function DiseasesPage() {
             onClick={() => setFilter("all")}
             className={
               filter === "all"
-                ? "rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
-                : "rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+                ? "rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+                : "rounded-full border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
             }
           >
             All
@@ -98,21 +99,28 @@ export default function DiseasesPage() {
               onClick={() => setFilter(t.value)}
               className={
                 filter === t.value
-                  ? "rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
-                  : "rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+                  ? "rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+                  : "rounded-full border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
               }
             >
               {t.label} ({t.label_urdu})
             </button>
           ))}
         </div>
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Bimari dhoondhen — naam likhen (e.g. FMD, mastitis)"
-          className="w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2"
-        />
+        <div className="flex items-start gap-2">
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Bimari dhoondhen — naam likhen (e.g. FMD, mastitis)"
+            className="w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2"
+          />
+          <VoiceInput
+            onResult={(spoken) =>
+              setSearch((prev) => (prev ? `${prev} ${spoken}` : spoken))
+            }
+          />
+        </div>
       </div>
 
       {loading ? (

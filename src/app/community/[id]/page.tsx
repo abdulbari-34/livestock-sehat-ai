@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import type { Community, CommunityPost, Profile } from "@/lib/types";
+import VoiceInput from "@/components/voice/VoiceInput";
 
 export const dynamic = "force-dynamic";
 
@@ -183,7 +184,7 @@ export default function CommunityDetailPage() {
         <Link href="/community" className="text-sm font-semibold text-brand-700">
           &larr; All communities
         </Link>
-        <h1 className="mt-2 text-2xl font-bold text-brand-900">{community?.name}</h1>
+        <h1 className="mt-2 text-2xl font-extrabold text-[#111827]">{community?.name}</h1>
         <p className="mt-1 text-sm text-[#57534E]">
           {community?.type === "general" ? "General community" : "City community"}
           {community?.city ? ` — ${community.city}` : ""}
@@ -203,7 +204,7 @@ export default function CommunityDetailPage() {
           onSubmit={handleCreatePost}
           className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
         >
-          <h2 className="text-lg font-semibold text-brand-900">New post likhen</h2>
+          <h2 className="text-lg font-semibold text-[#111827]">New post likhen</h2>
           {formError && (
             <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
               {formError}
@@ -211,14 +212,21 @@ export default function CommunityDetailPage() {
           )}
           <label className="mt-4 block text-sm font-semibold text-stone-700">
             Title
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              required
-              className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
-              placeholder="Apna sawal ya update likhen"
-            />
+            <span className="mt-1 flex items-start gap-2">
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+                className="w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
+                placeholder="Apna sawal ya update likhen"
+              />
+              <VoiceInput
+                onResult={(spoken) =>
+                  setTitle((prev) => (prev ? `${prev} ${spoken}` : spoken))
+                }
+              />
+            </span>
           </label>
           <label className="mt-3 block text-sm font-semibold text-stone-700">
             Details
@@ -231,16 +239,23 @@ export default function CommunityDetailPage() {
               placeholder="Tafseel se likhen..."
             />
           </label>
+          <div className="mt-2">
+            <VoiceInput
+              onResult={(spoken) =>
+                setBody((prev) => (prev ? `${prev} ${spoken}` : spoken))
+              }
+            />
+          </div>
           <button
             type="submit"
             disabled={submitting}
-            className="mt-4 rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+            className="mt-4 rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
           >
             {submitting ? "Posting..." : "Post karen"}
           </button>
         </form>
       ) : (
-        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
+        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-[#111827]">
           Please sign in to post.{" "}
           <Link href="/auth" className="font-semibold underline">
             Sign in karen
@@ -259,7 +274,7 @@ export default function CommunityDetailPage() {
               key={post.id}
               className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
             >
-              <h2 className="text-lg font-semibold text-brand-900">
+              <h2 className="text-lg font-semibold text-[#111827]">
                 <Link
                   href={`/community/post/${post.id}`}
                   className="hover:underline"
@@ -280,7 +295,7 @@ export default function CommunityDetailPage() {
               </p>
               <Link
                 href={`/community/post/${post.id}`}
-                className="mt-3 inline-block rounded-xl border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
+                className="mt-3 inline-block rounded-full border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
               >
                 Read & reply
               </Link>

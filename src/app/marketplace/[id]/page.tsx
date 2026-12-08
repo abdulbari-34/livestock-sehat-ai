@@ -147,7 +147,7 @@ export default function ListingDetailPage() {
         )}
         <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-start justify-between gap-2">
-            <h1 className="text-2xl font-bold text-brand-900">
+            <h1 className="text-2xl font-extrabold text-[#111827]">
               {ANIMAL_TYPE_LABELS[listing.animal_type]}
               {listing.breed ? ` — ${listing.breed}` : ""}
             </h1>
@@ -157,7 +157,7 @@ export default function ListingDetailPage() {
                   ? "bg-brand-50 text-brand-700"
                   : listing.status === "sold"
                     ? "bg-[#F5F5F4] text-[#57534E]"
-                    : "bg-amber-50 text-amber-600"
+                    : "bg-amber-50 text-amber-800"
               }`}
             >
               {listing.status === "available"
@@ -207,7 +207,7 @@ export default function ListingDetailPage() {
           )}
 
           <div className="rounded-xl bg-brand-50 p-4">
-            <h2 className="font-semibold text-brand-900">Seller contact</h2>
+            <h2 className="font-semibold text-[#111827]">Seller contact</h2>
             {userId ? (
               <div className="mt-2 text-sm text-stone-700">
                 <p className="font-semibold">{seller?.name ?? "Seller"}</p>
@@ -215,7 +215,7 @@ export default function ListingDetailPage() {
                 {seller?.phone ? (
                   <a
                     href={`tel:${seller.phone}`}
-                    className="mt-1 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+                    className="mt-1 inline-block rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
                   >
                     Call: {seller.phone}
                   </a>
@@ -240,7 +240,7 @@ export default function ListingDetailPage() {
                   type="button"
                   disabled={actionBusy}
                   onClick={() => updateListing({ status: "sold" })}
-                  className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                  className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                 >
                   Mark Sold
                 </button>
@@ -249,7 +249,7 @@ export default function ListingDetailPage() {
                 type="button"
                 disabled={actionBusy}
                 onClick={renewListing}
-                className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 disabled:opacity-50"
+                className="rounded-full border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 disabled:opacity-50"
               >
                 Renew (30 din)
               </button>
@@ -257,7 +257,7 @@ export default function ListingDetailPage() {
                 type="button"
                 disabled={actionBusy}
                 onClick={deleteListing}
-                className="rounded-xl border border-red-600 bg-white px-4 py-2 font-semibold text-red-600 disabled:opacity-50"
+                className="rounded-full border border-red-600 bg-white px-4 py-2 font-semibold text-red-600 disabled:opacity-50"
               >
                 Delete
               </button>

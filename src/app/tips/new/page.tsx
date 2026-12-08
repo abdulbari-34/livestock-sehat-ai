@@ -17,6 +17,8 @@ import {
   TIPS_VIDEO_BUCKET,
   type TipCategory,
 } from "@/lib/tips";
+import { validateReelVideo } from "@/lib/reels";
+import VoiceInput from "@/components/voice/VoiceInput";
 
 const inputCls =
   "w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm text-[#1C1917]";
@@ -24,6 +26,49 @@ const inputCls =
 function fileExtension(name: string): string {
   const parts = name.split(".");
   return parts.length > 1 ? (parts[parts.length - 1] ?? "").toLowerCase() : "";
+}
+
+// Fallback mime type from the file extension, used when the browser did
+// not report a mime type for the picked file.
+function mimeTypeForFile(file: File): string {
+  if (file.type) return file.type;
+  const ext = fileExtension(file.name);
+  if (ext === "mp4") return "video/mp4";
+  if (ext === "webm") return "video/webm";
+  if (ext === "mov") return "video/quicktime";
+  return "";
+}
+
+// Read a video file's real dimensions from its metadata before upload.
+// Loads it in a temporary <video> element and reads videoWidth and
+// videoHeight once metadata is ready. Rejects on load error or timeout.
+function readVideoDimensions(
+  file: File
+): Promise<{ width: number; height: number }> {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const video = document.createElement("video");
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    const cleanup = () => URL.revokeObjectURL(objectUrl);
+    const timer = window.setTimeout(() => {
+      cleanup();
+      reject(new Error("video metadata timeout"));
+    }, 15000);
+    video.onloadedmetadata = () => {
+      window.clearTimeout(timer);
+      const dims = { width: video.videoWidth, height: video.videoHeight };
+      cleanup();
+      resolve(dims);
+    };
+    video.onerror = () => {
+      window.clearTimeout(timer);
+      cleanup();
+      reject(new Error("video load failed"));
+    };
+    video.src = objectUrl;
+  });
 }
 
 // Best-effort thumbnail: capture the first video frame to a canvas and
@@ -90,6 +135,11 @@ export default function UploadTipPage() {
   const [defaultCity, setDefaultCity] = useState(PUNJAB_CITIES[0]);
 
   const [file, setFile] = useState<File | null>(null);
+  const [videoDims, setVideoDims] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+  const [checkingVideo, setCheckingVideo] = useState(false);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState<TipCategory | "">("");
@@ -130,9 +180,10 @@ export default function UploadTipPage() {
     };
   }, []);
 
-  function onFileChange(selected: File | null) {
+  async function onFileChange(selected: File | null) {
     setError(null);
     setFile(null);
+    setVideoDims(null);
     if (!selected) return;
     const ext = fileExtension(selected.name);
     const typeOk =
@@ -148,7 +199,28 @@ export default function UploadTipPage() {
       setError("Video 500 MB se zyada hai, chhoti video upload karen.");
       return;
     }
-    setFile(selected);
+    // Reels only: read the real dimensions from the video metadata and
+    // run the shared validation. Landscape ya square video reject hoti hai.
+    setCheckingVideo(true);
+    try {
+      const dims = await readVideoDimensions(selected);
+      const result = validateReelVideo({
+        width: dims.width,
+        height: dims.height,
+        sizeBytes: selected.size,
+        mimeType: mimeTypeForFile(selected),
+      });
+      if (!result.ok) {
+        setError(result.error ?? "Sirf vertical (9:16) reel video upload karen");
+        return;
+      }
+      setVideoDims(dims);
+      setFile(selected);
+    } catch {
+      setError("Video parhi nahi ja saki, koi aur video file chunen.");
+    } finally {
+      setCheckingVideo(false);
+    }
   }
 
   function toggleAnimal(type: AnimalType) {
@@ -329,24 +401,33 @@ export default function UploadTipPage() {
       <div className="mx-auto max-w-xl rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm sm:p-6">
         <h1 className="text-xl font-bold text-[#1B4332]">Tip Upload Karen</h1>
         <p className="mt-1 text-sm text-[#57534E]">
-          Apni video tip share karen. Video ki koi time limit nahi hai, chhoti
-          ya lambi dono chalengi. Sirf livestock ke bare mein tip honi chahiye.
+          Apni reel tip share karen. Sirf vertical (9:16) reel video upload
+          hoti hai, video ki koi time limit nahi hai. Sirf livestock ke bare
+          mein tip honi chahiye.
         </p>
 
         <div className="mt-4 space-y-4">
           <div>
             <label className="mb-1 block text-sm font-semibold text-[#1C1917]">
-              Video (mp4, webm ya mov, max 500 MB)
+              Reel video (mp4, webm ya mov, max 500 MB, sirf vertical 9:16)
             </label>
             <input
               type="file"
               accept="video/mp4,video/webm,video/quicktime"
-              onChange={(e) => onFileChange(e.target.files?.[0] ?? null)}
+              onChange={(e) => void onFileChange(e.target.files?.[0] ?? null)}
               className={inputCls}
             />
+            {checkingVideo ? (
+              <p className="mt-1 text-xs text-[#2D6A4F]">
+                Video check ho rahi hai, rukiye...
+              </p>
+            ) : null}
             {file ? (
               <p className="mt-1 text-xs text-[#57534E]">
                 {file.name} ({(file.size / (1024 * 1024)).toFixed(1)} MB)
+                {videoDims
+                  ? `, ${videoDims.width}x${videoDims.height} vertical reel`
+                  : ""}
               </p>
             ) : null}
           </div>
@@ -355,14 +436,24 @@ export default function UploadTipPage() {
             <label className="mb-1 block text-sm font-semibold text-[#1C1917]">
               Title (max {TIP_TITLE_MAX} characters)
             </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              maxLength={TIP_TITLE_MAX}
-              placeholder="Misal: Saaf shed, sehatmand bakri"
-              className={inputCls}
-            />
+            <div className="flex items-start gap-2">
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                maxLength={TIP_TITLE_MAX}
+                placeholder="Misal: Saaf shed, sehatmand bakri"
+                className={`${inputCls} flex-1`}
+              />
+              <VoiceInput
+                label="Title bol kar likhen"
+                onResult={(text) =>
+                  setTitle((prev) =>
+                    (prev ? `${prev} ${text}` : text).slice(0, TIP_TITLE_MAX)
+                  )
+                }
+              />
+            </div>
             <p className="mt-1 text-xs text-[#57534E]">
               {title.length}/{TIP_TITLE_MAX}
             </p>
@@ -372,14 +463,27 @@ export default function UploadTipPage() {
             <label className="mb-1 block text-sm font-semibold text-[#1C1917]">
               Description (max {TIP_DESCRIPTION_MAX} characters)
             </label>
-            <textarea
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              rows={3}
-              maxLength={TIP_DESCRIPTION_MAX}
-              placeholder="Tip ke bare mein mukhtasar likhen..."
-              className={inputCls}
-            />
+            <div className="flex items-start gap-2">
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={3}
+                maxLength={TIP_DESCRIPTION_MAX}
+                placeholder="Tip ke bare mein mukhtasar likhen..."
+                className={`${inputCls} flex-1`}
+              />
+              <VoiceInput
+                label="Description bol kar likhen"
+                onResult={(text) =>
+                  setDescription((prev) =>
+                    (prev ? `${prev} ${text}` : text).slice(
+                      0,
+                      TIP_DESCRIPTION_MAX
+                    )
+                  )
+                }
+              />
+            </div>
             <p className="mt-1 text-xs text-[#57534E]">
               {description.length}/{TIP_DESCRIPTION_MAX}
             </p>
@@ -454,10 +558,14 @@ export default function UploadTipPage() {
           <button
             type="button"
             onClick={submit}
-            disabled={uploading}
+            disabled={uploading || checkingVideo}
             className="w-full rounded-xl bg-[#1B4332] px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
           >
-            {uploading ? "Upload ho rahi hai..." : "Tip Submit Karen"}
+            {uploading
+              ? "Upload ho rahi hai..."
+              : checkingVideo
+                ? "Video check ho rahi hai..."
+                : "Tip Submit Karen"}
           </button>
           <p className="text-xs text-[#57534E]">
             Submit karne ke baad tip admin review mein jayegi. Dawaai ki dose

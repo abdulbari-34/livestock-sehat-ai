@@ -46,7 +46,7 @@ export default function OwnPendingTips({ userId }: { userId: string }) {
 
   return (
     <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-bold text-[#1B4332]">
+      <h2 className="text-lg font-bold text-[#111827]">
         Aapki pending tips ({tips.length})
       </h2>
       <p className="mt-1 text-sm text-[#57534E]">
@@ -61,11 +61,11 @@ export default function OwnPendingTips({ userId }: { userId: string }) {
           >
             <Link
               href={`/tips/${t.id}`}
-              className="font-medium text-[#1C1917] hover:text-[#2D6A4F]"
+              className="font-medium text-[#1C1917] hover:text-[#15803D]"
             >
               {t.title}
             </Link>
-            <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-[#B45309]">
+            <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">
               Pending
             </span>
           </li>

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { ANIMAL_TYPES, PUNJAB_CITIES } from "@/lib/constants";
 import type { AnimalType, Gender } from "@/lib/types";
+import VoiceInput from "@/components/voice/VoiceInput";
 
 export const dynamic = "force-dynamic";
 
@@ -93,8 +94,8 @@ export default function NewListingPage() {
   if (!userId) {
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-bold text-brand-900">Create Listing</h1>
-        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
+        <h1 className="text-2xl font-extrabold text-[#111827]">Create Listing</h1>
+        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-[#111827]">
           Listing banane ke liye sign in karen.{" "}
           <Link href="/auth" className="font-semibold underline">
             Sign in karen
@@ -113,7 +114,7 @@ export default function NewListingPage() {
         <Link href="/marketplace" className="text-sm font-semibold text-brand-700">
           &larr; Back to marketplace
         </Link>
-        <h1 className="mt-2 text-2xl font-bold text-brand-900">Create Listing</h1>
+        <h1 className="mt-2 text-2xl font-extrabold text-[#111827]">Create Listing</h1>
         <p className="mt-1 text-[#57534E]">
           Apna janwar bechen — photo, price aur city saaf likhen. Listing 30 din ke
           liye live rahegi.
@@ -229,11 +230,18 @@ export default function NewListingPage() {
             placeholder="Janwar ki sehat, doodh, ya khaas baat likhen..."
           />
         </label>
+        <div>
+          <VoiceInput
+            onResult={(spoken) =>
+              setDescription((prev) => (prev ? `${prev} ${spoken}` : spoken))
+            }
+          />
+        </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+          className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
         >
           {submitting ? "Publishing..." : "Publish listing"}
         </button>

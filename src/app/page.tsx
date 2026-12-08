@@ -40,82 +40,11 @@ async function getHomeData() {
   }
 }
 
-type TipOfDay = {
-  id: string;
-  title?: string | null;
-  body?: string | null;
-  description?: string | null;
-  video_url?: string | null;
-  poster_url?: string | null;
-  thumbnail_url?: string | null;
-};
-
-async function getTipOfDay(): Promise<TipOfDay | null> {
-  // Same guard as getHomeData: never let a slow/unreachable database hang
-  // the home page — race the query against a short timeout.
-  const work = (async (): Promise<TipOfDay | null> => {
-    try {
-      const db = getServerSupabase();
-      const { data, error } = await db
-        .from("sehat_tips")
-        .select("*")
-        .eq("is_tip_of_day", true)
-        .eq("status", "approved")
-        .order("tip_date", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      if (error || !data) return null;
-      return data as TipOfDay;
-    } catch {
-      return null;
-    }
-  })();
-  try {
-    return await Promise.race([
-      work,
-      new Promise<TipOfDay | null>((resolve) =>
-        setTimeout(() => resolve(null), 4000)
-      ),
-    ]);
-  } catch {
-    return null;
-  }
-}
-
 export default async function HomePage() {
   const { diseases, listings, posts } = await getHomeData();
-  const tip = await getTipOfDay();
 
   return (
     <div className="space-y-12">
-      {/* Tip of the Day */}
-      {tip && (
-        <section className="rounded-2xl border border-[#E7E5E4] bg-white p-4 shadow-sm sm:p-5">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-lg font-bold text-[#1B4332]">Aaj ki Sehat Tip</h2>
-            <Link href="/tips" className="text-sm font-semibold text-[#2D6A4F]">
-              Sab tips dekhen
-            </Link>
-          </div>
-          {tip.video_url ? (
-            <video
-              className="mt-3 aspect-video w-full rounded-2xl bg-[#1C1917] object-cover"
-              src={tip.video_url}
-              poster={tip.poster_url ?? tip.thumbnail_url ?? undefined}
-              controls
-              preload="metadata"
-              playsInline
-            />
-          ) : null}
-          {tip.title ? (
-            <p className="mt-3 font-semibold text-[#1C1917]">{tip.title}</p>
-          ) : null}
-          {tip.body || tip.description ? (
-            <p className="mt-1 text-sm text-[#57534E]">{tip.body ?? tip.description}</p>
-          ) : null}
-        </section>
-      )}
-
       {/* Hero */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-[#EAF4EC] px-6 py-10 shadow-sm sm:px-10">
         <h1 className="text-3xl font-bold leading-tight tracking-tight text-[#1B4332] sm:text-4xl">
@@ -138,6 +67,12 @@ export default async function HomePage() {
             className="rounded-xl border border-[#2D6A4F] bg-white px-5 py-3 font-semibold text-[#2D6A4F] hover:bg-[#EAF4EC]"
           >
             Apna janwar add karen
+          </Link>
+          <Link
+            href="/tips"
+            className="rounded-xl border border-[#2D6A4F] bg-white px-5 py-3 font-semibold text-[#2D6A4F] hover:bg-[#EAF4EC]"
+          >
+            Sehat Tips dekhen
           </Link>
         </div>
         <p className="mt-4 text-sm text-[#57534E]">

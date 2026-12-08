@@ -26,7 +26,7 @@ interface ProfileWithSocial extends Profile {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-[#1C1917] focus:border-[#2D6A4F] focus:outline-none focus:ring-1 focus:ring-[#2D6A4F]";
+  "w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-[#1C1917] focus:border-[#16A34A] focus:outline-none focus:ring-1 focus:ring-[#16A34A]";
 const labelClass = "mb-1 block text-sm font-semibold text-[#1C1917]";
 
 const BOOKING_STATUS_LABELS: Record<string, string> = {
@@ -56,9 +56,9 @@ function animalLabel(a: Animal): string {
 
 function tipStatusBadge(status: string) {
   if (status === "approved")
-    return "bg-[#EAF4EC] text-[#2D6A4F]";
+    return "bg-[#EAF4EC] text-[#166534]";
   if (status === "rejected") return "bg-red-50 text-[#B91C1C]";
-  return "bg-amber-50 text-[#B45309]";
+  return "bg-amber-50 text-amber-800";
 }
 
 export default function ProfilePage() {
@@ -215,13 +215,13 @@ export default function ProfilePage() {
     return (
       <div className="mx-auto max-w-md">
         <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 text-center shadow-sm">
-          <h1 className="text-xl font-bold text-[#1B4332]">Please sign in</h1>
+          <h1 className="text-xl font-extrabold text-[#111827]">Please sign in</h1>
           <p className="mt-2 text-sm text-[#57534E]">
             Profile dekhne ke liye pehle sign in karen.
           </p>
           <Link
             href="/auth"
-            className="mt-4 inline-block rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white"
+            className="mt-4 inline-block rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white"
           >
             Sign in karen
           </Link>
@@ -239,7 +239,7 @@ export default function ProfilePage() {
           size={64}
         />
         <div>
-          <h1 className="text-2xl font-bold text-[#1B4332]">Meri Profile</h1>
+          <h1 className="text-2xl font-extrabold text-[#111827]">Meri Profile</h1>
           {profile?.bio && (
             <p className="mt-1 text-sm text-[#57534E]">{profile.bio}</p>
           )}
@@ -250,19 +250,19 @@ export default function ProfilePage() {
       </div>
 
       {error && (
-        <p className="rounded-xl border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
+        <p className="rounded-full border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
           {error}
         </p>
       )}
       {saved && (
-        <p className="rounded-xl border border-[#2D6A4F]/30 bg-[#EAF4EC] px-3 py-2 text-sm font-medium text-[#1B4332]">
+        <p className="rounded-full border border-[#16A34A]/30 bg-[#EAF4EC] px-3 py-2 text-sm font-medium text-[#166534]">
           Profile save ho gayi.
         </p>
       )}
 
       {/* Edit profile */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-bold text-[#1B4332]">Profile edit karen</h2>
+        <h2 className="text-lg font-bold text-[#111827]">Profile edit karen</h2>
         <form onSubmit={handleSave} className="mt-4 space-y-4">
           <div>
             <label htmlFor="profile-name" className={labelClass}>
@@ -357,7 +357,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white disabled:opacity-60"
+            className="rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white disabled:opacity-60"
           >
             {saving ? "Save ho raha hai..." : "Save karen"}
           </button>
@@ -367,12 +367,12 @@ export default function ProfilePage() {
       {/* My tips */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#1B4332]">
+          <h2 className="text-lg font-bold text-[#111827]">
             Meri tips ({tips.length})
           </h2>
           <Link
             href="/tips/new"
-            className="text-sm font-semibold text-[#2D6A4F]"
+            className="text-sm font-semibold text-[#15803D]"
           >
             Nayi tip upload karen
           </Link>
@@ -391,7 +391,7 @@ export default function ProfilePage() {
               >
                 <Link
                   href={`/tips/${t.id}`}
-                  className="font-medium text-[#1C1917] hover:text-[#2D6A4F]"
+                  className="font-medium text-[#1C1917] hover:text-[#15803D]"
                 >
                   {t.title}
                 </Link>
@@ -414,12 +414,12 @@ export default function ProfilePage() {
       {/* My animals */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#1B4332]">
+          <h2 className="text-lg font-bold text-[#111827]">
             Mere janwar ({animals.length})
           </h2>
           <Link
             href="/animals/new"
-            className="text-sm font-semibold text-[#2D6A4F]"
+            className="text-sm font-semibold text-[#15803D]"
           >
             Naya janwar add karen
           </Link>
@@ -429,7 +429,7 @@ export default function ProfilePage() {
             Abhi koi janwar add nahi kiya, 
             <Link
               href="/animals/new"
-              className="font-semibold text-[#2D6A4F]"
+              className="font-semibold text-[#15803D]"
             >
               pehla janwar add karen
             </Link>
@@ -444,7 +444,7 @@ export default function ProfilePage() {
               >
                 <Link
                   href={`/animals/${a.id}`}
-                  className="font-medium text-[#1C1917] hover:text-[#2D6A4F]"
+                  className="font-medium text-[#1C1917] hover:text-[#15803D]"
                 >
                   {animalLabel(a)}
                 </Link>
@@ -460,12 +460,12 @@ export default function ProfilePage() {
       {/* My marketplace listings */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#1B4332]">
+          <h2 className="text-lg font-bold text-[#111827]">
             Meri marketplace listings ({listings.length})
           </h2>
           <Link
             href="/marketplace/new"
-            className="text-sm font-semibold text-[#2D6A4F]"
+            className="text-sm font-semibold text-[#15803D]"
           >
             Nayi listing banayen
           </Link>
@@ -484,7 +484,7 @@ export default function ProfilePage() {
               >
                 <Link
                   href={`/marketplace/${l.id}`}
-                  className="font-medium capitalize text-[#1C1917] hover:text-[#2D6A4F]"
+                  className="font-medium capitalize text-[#1C1917] hover:text-[#15803D]"
                 >
                   {l.animal_type}
                   {l.breed ? ` - ${l.breed}` : ""} · Rs{" "}
@@ -493,10 +493,10 @@ export default function ProfilePage() {
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                     l.status === "available"
-                      ? "bg-[#EAF4EC] text-[#2D6A4F]"
+                      ? "bg-[#EAF4EC] text-[#166534]"
                       : l.status === "sold"
                         ? "bg-stone-100 text-stone-600"
-                        : "bg-amber-50 text-amber-600"
+                        : "bg-amber-50 text-amber-800"
                   }`}
                 >
                   {LISTING_STATUS_LABELS[l.status] ?? l.status}
@@ -510,12 +510,12 @@ export default function ProfilePage() {
       {/* My vet bookings */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-sm">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#1B4332]">
+          <h2 className="text-lg font-bold text-[#111827]">
             Meri vet bookings ({bookings.length})
           </h2>
           <Link
             href="/vets"
-            className="text-sm font-semibold text-[#2D6A4F]"
+            className="text-sm font-semibold text-[#15803D]"
           >
             Vet dhoondhen
           </Link>
@@ -543,12 +543,12 @@ export default function ProfilePage() {
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                     b.status === "confirmed"
-                      ? "bg-[#EAF4EC] text-[#2D6A4F]"
+                      ? "bg-[#EAF4EC] text-[#166534]"
                       : b.status === "cancelled"
                         ? "bg-red-50 text-red-700"
                         : b.status === "completed"
                           ? "bg-stone-100 text-stone-600"
-                          : "bg-amber-50 text-amber-600"
+                          : "bg-amber-50 text-amber-800"
                   }`}
                 >
                   {BOOKING_STATUS_LABELS[b.status] ?? b.status}

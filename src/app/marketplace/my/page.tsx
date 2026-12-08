@@ -90,8 +90,8 @@ export default function MyListingsPage() {
   if (!userId) {
     return (
       <div className="space-y-4">
-        <h1 className="text-2xl font-bold text-brand-900">My Listings</h1>
-        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
+        <h1 className="text-2xl font-extrabold text-[#111827]">My Listings</h1>
+        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-[#111827]">
           Apni listings dekhne ke liye sign in karen.{" "}
           <Link href="/auth" className="font-semibold underline">
             Sign in karen
@@ -108,14 +108,14 @@ export default function MyListingsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-brand-900">My Listings</h1>
+          <h1 className="text-2xl font-extrabold text-[#111827]">My Listings</h1>
           <p className="mt-1 text-[#57534E]">
             Apki marketplace listings — sold mark karen, renew karen, ya delete karen.
           </p>
         </div>
         <Link
           href="/marketplace/new"
-          className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           + Create Listing
         </Link>
@@ -141,7 +141,7 @@ export default function MyListingsPage() {
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-semibold text-brand-900">
+                  <h2 className="text-lg font-semibold text-[#111827]">
                     <Link
                       href={`/marketplace/${l.id}`}
                       className="hover:underline"
@@ -175,7 +175,7 @@ export default function MyListingsPage() {
                       ? "bg-brand-50 text-brand-700"
                       : l.status === "sold"
                         ? "bg-[#F5F5F4] text-[#57534E]"
-                        : "bg-amber-50 text-amber-600"
+                        : "bg-amber-50 text-amber-800"
                   }`}
                 >
                   {l.status === "available"
@@ -188,7 +188,7 @@ export default function MyListingsPage() {
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link
                   href={`/marketplace/${l.id}`}
-                  className="rounded-xl border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
+                  className="rounded-full border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700"
                 >
                   View
                 </Link>
@@ -197,7 +197,7 @@ export default function MyListingsPage() {
                     type="button"
                     disabled={busyId === l.id}
                     onClick={() => updateListing(l.id, { status: "sold" })}
-                    className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+                    className="rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                   >
                     Mark Sold
                   </button>
@@ -206,7 +206,7 @@ export default function MyListingsPage() {
                   type="button"
                   disabled={busyId === l.id}
                   onClick={() => renewListing(l.id)}
-                  className="rounded-xl border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700 disabled:opacity-50"
+                  className="rounded-full border border-brand-600 bg-white px-4 py-2 text-sm font-semibold text-brand-700 disabled:opacity-50"
                 >
                   Renew (30 din)
                 </button>
@@ -214,7 +214,7 @@ export default function MyListingsPage() {
                   type="button"
                   disabled={busyId === l.id}
                   onClick={() => deleteListing(l.id)}
-                  className="rounded-xl border border-red-600 bg-white px-4 py-2 text-sm font-semibold text-red-600 disabled:opacity-50"
+                  className="rounded-full border border-red-600 bg-white px-4 py-2 text-sm font-semibold text-red-600 disabled:opacity-50"
                 >
                   Delete
                 </button>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import type { CommunityPost, CommunityReply, Profile } from "@/lib/types";
+import VoiceInput from "@/components/voice/VoiceInput";
 
 export const dynamic = "force-dynamic";
 
@@ -203,7 +204,7 @@ export default function PostDetailPage() {
             &larr; Back to community
           </Link>
         )}
-        <h1 className="mt-2 text-2xl font-bold text-brand-900">{post?.title}</h1>
+        <h1 className="mt-2 text-2xl font-extrabold text-[#111827]">{post?.title}</h1>
         <p className="mt-1 text-sm text-[#57534E]">
           {authorName} ·{" "}
           {post &&
@@ -227,7 +228,7 @@ export default function PostDetailPage() {
               type="button"
               disabled={likeBusy}
               onClick={toggleLike}
-              className={`rounded-xl px-4 py-2 font-semibold disabled:opacity-50 ${
+              className={`rounded-full px-4 py-2 font-semibold disabled:opacity-50 ${
                 likedByMe
                   ? "bg-brand-600 text-white hover:bg-brand-700"
                   : "border border-brand-600 bg-white text-brand-700"
@@ -247,7 +248,7 @@ export default function PostDetailPage() {
             <button
               type="button"
               onClick={deletePost}
-              className="rounded-xl border border-red-600 bg-white px-4 py-2 font-semibold text-red-600"
+              className="rounded-full border border-red-600 bg-white px-4 py-2 font-semibold text-red-600"
             >
               Delete post
             </button>
@@ -256,7 +257,7 @@ export default function PostDetailPage() {
       </article>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-brand-900">
+        <h2 className="text-lg font-semibold text-[#111827]">
           Replies ({replies.length})
         </h2>
         {replies.length === 0 ? (
@@ -270,7 +271,7 @@ export default function PostDetailPage() {
               className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-brand-900">
+                <span className="font-semibold text-[#111827]">
                   {replyAuthors[reply.user_id] ?? "Kissan"}
                 </span>
                 {verifiedVets.has(reply.user_id) && (
@@ -291,7 +292,7 @@ export default function PostDetailPage() {
                 <button
                   type="button"
                   onClick={() => deleteReply(reply.id)}
-                  className="mt-3 rounded-xl border border-red-600 bg-white px-3 py-1 text-sm font-semibold text-red-600"
+                  className="mt-3 rounded-full border border-red-600 bg-white px-3 py-1 text-sm font-semibold text-red-600"
                 >
                   Delete reply
                 </button>
@@ -306,7 +307,7 @@ export default function PostDetailPage() {
           onSubmit={handleReply}
           className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5"
         >
-          <h2 className="text-lg font-semibold text-brand-900">Reply likhen</h2>
+          <h2 className="text-lg font-semibold text-[#111827]">Reply likhen</h2>
           {formError && (
             <p className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
               {formError}
@@ -320,19 +321,26 @@ export default function PostDetailPage() {
             className="mt-3 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
             placeholder="Apna jawab likhen..."
           />
+          <div className="mt-2">
+            <VoiceInput
+              onResult={(spoken) =>
+                setReplyBody((prev) => (prev ? `${prev} ${spoken}` : spoken))
+              }
+            />
+          </div>
           <button
             type="submit"
             disabled={replying}
-            className="mt-3 rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
+            className="mt-3 rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
           >
             {replying ? "Sending..." : "Reply karen"}
           </button>
-          <p className="mt-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-600">
+          <p className="mt-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
             Dawaai ki khuraak ke mashware na den — hamesha vet se confirm karen.
           </p>
         </form>
       ) : (
-        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-900">
+        <p className="rounded-xl bg-brand-50 px-4 py-3 text-sm text-[#111827]">
           Please sign in to reply.{" "}
           <Link href="/auth" className="font-semibold underline">
             Sign in karen

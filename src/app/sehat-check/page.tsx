@@ -5,10 +5,10 @@ export const dynamic = "force-dynamic";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase/client";
+import VoiceInput from "@/components/voice/VoiceInput";
 import {
   ANIMAL_TYPES,
   ANIMAL_TYPE_LABELS,
-  SYMPTOM_CHECKLIST,
   AI_DISCLAIMER,
 } from "@/lib/constants";
 import type { AiCheck, AiCheckResult, Animal, AnimalType, Urgency } from "@/lib/types";
@@ -47,7 +47,6 @@ export default function SehatCheckPage() {
   const [selectedAnimalId, setSelectedAnimalId] = useState("");
   const [animalType, setAnimalType] = useState<AnimalType | "">("");
   const [symptomsText, setSymptomsText] = useState("");
-  const [checked, setChecked] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -91,12 +90,6 @@ export default function SehatCheckPage() {
     load();
   }, []);
 
-  function toggleSymptom(symptom: string) {
-    setChecked((prev) =>
-      prev.includes(symptom) ? prev.filter((s) => s !== symptom) : [...prev, symptom]
-    );
-  }
-
   function handleAnimalChange(value: string) {
     setSelectedAnimalId(value);
     const animal = animals.find((a) => a.id === value);
@@ -111,8 +104,8 @@ export default function SehatCheckPage() {
     setReused(false);
 
     const text = symptomsText.trim();
-    if (!text && checked.length === 0) {
-      setError("Symptoms likhen ya checklist se kam se kam ek symptom chunen.");
+    if (!text) {
+      setError("Symptoms likhen ya mic se bolen.");
       return;
     }
     if (!animalType) {
@@ -133,7 +126,6 @@ export default function SehatCheckPage() {
           symptoms_text: text,
           animal_id: selectedAnimalId || null,
           animal_type: animalType,
-          checklist: checked,
         }),
       });
       const json = await res.json();
@@ -242,29 +234,14 @@ export default function SehatCheckPage() {
             placeholder="bakri khana nahi kha rahi, bukhar hai"
             className="mt-1 w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2"
           />
-        </div>
-
-        <fieldset>
-          <legend className="text-sm font-semibold text-[#1C1917]">
-            Symptom checklist (jo bhi ho, tick karen)
-          </legend>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2">
-            {SYMPTOM_CHECKLIST.map((symptom) => (
-              <label
-                key={symptom}
-                className="flex cursor-pointer items-start gap-2 rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm text-stone-700"
-              >
-                <input
-                  type="checkbox"
-                  checked={checked.includes(symptom)}
-                  onChange={() => toggleSymptom(symptom)}
-                  className="mt-0.5"
-                />
-                {symptom}
-              </label>
-            ))}
+          <div className="mt-2">
+            <VoiceInput
+              onResult={(spoken) =>
+                setSymptomsText((prev) => (prev ? `${prev} ${spoken}` : spoken))
+              }
+            />
           </div>
-        </fieldset>
+        </div>
 
         {error && (
           <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700">

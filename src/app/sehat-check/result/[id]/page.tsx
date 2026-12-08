@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
+import ReadAloudButton from "@/components/voice/ReadAloudButton";
 import type { AiCheck, Urgency } from "@/lib/types";
 
 const RESULT_DISCLAIMER =
@@ -129,6 +130,16 @@ export default function SehatCheckResultPage() {
 
   const result = check.ai_result;
   const vetHref = city ? `/vets?city=${encodeURIComponent(city)}` : "/vets";
+  const readAloudText = [
+    result.ai_explanation ?? "",
+    ...result.matches.map((m) => `${m.name}. ${m.why}`),
+    result.home_care.length > 0
+      ? `Ghar par dekh-bhaal: ${result.home_care.join(". ")}`
+      : "",
+    `Vet ki salah: ${result.vet_advice}`,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div className="space-y-6">
@@ -143,6 +154,9 @@ export default function SehatCheckResultPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-[#1B4332]">Result</h2>
           {urgencyBadge(result.urgency)}
+        </div>
+        <div>
+          <ReadAloudButton text={readAloudText} label="Result sunen" />
         </div>
         {(result.urgency === "urgent" || result.urgency === "emergency") && (
           <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-bold text-[#B91C1C]">

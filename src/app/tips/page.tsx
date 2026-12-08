@@ -10,6 +10,7 @@ import type { AnimalType } from "@/lib/types";
 import type { SehatTip, TipCategory } from "@/lib/tips";
 import { TIP_CATEGORIES } from "@/lib/tips";
 import TipCard from "@/components/tips/TipCard";
+import VoiceInput from "@/components/voice/VoiceInput";
 
 const chipCls = (active: boolean) =>
   active
@@ -158,7 +159,7 @@ export default function TipsFeedPage() {
 
   return (
     <div className="-mx-4 -my-6 min-h-[70vh] bg-[#FAF9F6] px-4 py-6 sm:-mx-6 sm:px-6">
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold text-[#1B4332]">Sehat Tips</h1>
@@ -205,13 +206,21 @@ export default function TipsFeedPage() {
           </button>
         </div>
 
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Title ya keyword se dhoonden..."
-          className="mt-3 w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm text-[#1C1917]"
-        />
+        <div className="mt-3 flex items-start gap-2">
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Title ya keyword se dhoonden..."
+            className="w-full flex-1 rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm text-[#1C1917]"
+          />
+          <VoiceInput
+            label="Bol kar dhoonden"
+            onResult={(text) =>
+              setSearch((prev) => (prev ? `${prev} ${text}` : text))
+            }
+          />
+        </div>
 
         <div className="mt-3">
           <p className="mb-1 text-xs font-semibold text-[#57534E]">Janwar</p>
@@ -278,12 +287,14 @@ export default function TipsFeedPage() {
         ) : (
           <div className="mt-6 space-y-6">
             {tipOfDay && tab === "foryou" && animalFilter === "all" && categoryFilter === "all" && cityFilter === "all" && !search.trim() ? (
-              <TipCard
-                tip={tipOfDay}
-                currentUserId={userId}
-                pinned
-                initialFollowing={followingIds.has(tipOfDay.creator_id)}
-              />
+              <div className="mx-auto w-full max-w-[420px]">
+                <TipCard
+                  tip={tipOfDay}
+                  currentUserId={userId}
+                  pinned
+                  initialFollowing={followingIds.has(tipOfDay.creator_id)}
+                />
+              </div>
             ) : null}
 
             {tab === "following" && !userId ? (
@@ -299,14 +310,16 @@ export default function TipsFeedPage() {
                 Abhi koi tip nahi hai.
               </p>
             ) : (
-              visibleTips.map((tip) => (
-                <TipCard
-                  key={tip.id}
-                  tip={tip}
-                  currentUserId={userId}
-                  initialFollowing={followingIds.has(tip.creator_id)}
-                />
-              ))
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleTips.map((tip) => (
+                  <TipCard
+                    key={tip.id}
+                    tip={tip}
+                    currentUserId={userId}
+                    initialFollowing={followingIds.has(tip.creator_id)}
+                  />
+                ))}
+              </div>
             )}
           </div>
         )}

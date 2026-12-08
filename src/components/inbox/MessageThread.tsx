@@ -6,6 +6,7 @@
 import { useState } from "react";
 import type { MessageRow } from "@/lib/social";
 import { formatMessageTime } from "@/lib/social";
+import VoiceInput from "@/components/voice/VoiceInput";
 
 export default function MessageThread({
   messages,
@@ -82,12 +83,12 @@ export default function MessageThread({
 
       <div className="border-t border-[#E7E5E4] bg-white px-4 py-3">
         {sendDisabledReason && (
-          <p className="mb-2 rounded-xl border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
+          <p className="mb-2 rounded-full border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
             {sendDisabledReason}
           </p>
         )}
         {error && (
-          <p className="mb-2 rounded-xl border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
+          <p className="mb-2 rounded-full border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
             {error}
           </p>
         )}
@@ -99,12 +100,17 @@ export default function MessageThread({
             maxLength={2000}
             disabled={sendDisabled || sending}
             placeholder="Message likhen..."
-            className="w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-[#1C1917] focus:border-[#2D6A4F] focus:outline-none focus:ring-1 focus:ring-[#2D6A4F] disabled:opacity-60"
+            className="w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-[#1C1917] focus:border-[#16A34A] focus:outline-none focus:ring-1 focus:ring-[#16A34A] disabled:opacity-60"
+          />
+          <VoiceInput
+            onResult={(spoken) =>
+              setBody((prev) => `${prev ? `${prev} ` : ""}${spoken}`.slice(0, 2000))
+            }
           />
           <button
             type="submit"
             disabled={sendDisabled || sending || !body.trim()}
-            className="shrink-0 rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white disabled:opacity-60"
+            className="shrink-0 rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white disabled:opacity-60"
           >
             {sending ? "Bhej rahe hain..." : "Bhejen"}
           </button>

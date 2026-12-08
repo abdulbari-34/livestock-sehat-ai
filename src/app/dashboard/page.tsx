@@ -193,13 +193,13 @@ export default function DashboardPage() {
     return (
       <div className="mx-auto max-w-md">
         <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5 text-center">
-          <h1 className="text-xl font-bold text-brand-900">Please sign in</h1>
+          <h1 className="text-xl font-extrabold text-[#111827]">Please sign in</h1>
           <p className="mt-2 text-sm text-[#57534E]">
             Dashboard dekhne ke liye pehle sign in karen.
           </p>
           <Link
             href="/auth"
-            className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+            className="mt-4 inline-block rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
           >
             Sign in karen
           </Link>
@@ -213,7 +213,7 @@ export default function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <h1 className="text-2xl font-bold text-brand-900">Mera Dashboard</h1>
+      <h1 className="text-2xl font-extrabold text-[#111827]">Mera Dashboard</h1>
 
       {error && (
         <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
@@ -225,7 +225,7 @@ export default function DashboardPage() {
       <section className="grid grid-cols-3 gap-3">
         <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
           <p className="text-sm font-medium text-[#57534E]">Kul janwar</p>
-          <p className="mt-1 text-3xl font-bold text-brand-900">
+          <p className="mt-1 text-3xl font-bold text-[#111827]">
             {animals.length}
           </p>
         </div>
@@ -233,7 +233,7 @@ export default function DashboardPage() {
           <p className="text-sm font-medium text-[#57534E]">
             Aaj ka doodh (litres)
           </p>
-          <p className="mt-1 text-3xl font-bold text-brand-900">
+          <p className="mt-1 text-3xl font-bold text-[#111827]">
             {milkToday.toFixed(1)}
           </p>
         </div>
@@ -241,7 +241,7 @@ export default function DashboardPage() {
           <p className="text-sm font-medium text-[#57534E]">
             Due vaccinations
           </p>
-          <p className="mt-1 text-3xl font-bold text-brand-900">
+          <p className="mt-1 text-3xl font-bold text-[#111827]">
             {dueVaccines.length}
           </p>
         </div>
@@ -249,7 +249,7 @@ export default function DashboardPage() {
 
       {/* Today's tasks */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
-        <h2 className="text-lg font-bold text-[#1C1917]">
+        <h2 className="text-lg font-bold text-[#111827]">
           Aaj ke kaam (Today&apos;s tasks)
         </h2>
         {!hasTasks ? (
@@ -285,7 +285,7 @@ export default function DashboardPage() {
                             Overdue
                           </span>
                         ) : (
-                          <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-600">
+                          <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">
                             Aaj due hai
                           </span>
                         )}
@@ -356,7 +356,7 @@ export default function DashboardPage() {
                           ? animalDisplayName(b.animals)
                           : "Janwar"}
                       </Link>
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-600">
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
                         Expected:{" "}
                         {b.expected_calving_date
                           ? formatDate(b.expected_calving_date)
@@ -374,7 +374,7 @@ export default function DashboardPage() {
       {/* Recent AI checks */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#1C1917]">
+          <h2 className="text-lg font-bold text-[#111827]">
             Recent AI Sehat Checks
           </h2>
           <Link href="/sehat-check" className="text-sm font-semibold">
@@ -406,7 +406,7 @@ export default function DashboardPage() {
                     c.urgency === "emergency"
                       ? "bg-red-50 text-red-700"
                       : c.urgency === "urgent"
-                        ? "bg-amber-50 text-amber-600"
+                        ? "bg-amber-50 text-amber-800"
                         : "bg-brand-50 text-brand-700"
                   }`}
                 >
@@ -421,7 +421,7 @@ export default function DashboardPage() {
       {/* Recent community posts */}
       <section className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#1C1917]">
+          <h2 className="text-lg font-bold text-[#111827]">
             Community mein naya
           </h2>
           <Link href="/community" className="text-sm font-semibold">
@@ -457,7 +457,7 @@ export default function DashboardPage() {
       {/* Empty state: no animals yet */}
       {animals.length === 0 && (
         <section className="rounded-2xl border border-brand-100 bg-brand-50 p-5">
-          <h2 className="text-lg font-bold text-brand-900">
+          <h2 className="text-lg font-bold text-[#111827]">
             Abhi koi janwar add nahi kiya — pehla janwar add karen
           </h2>
           <p className="mt-1 text-sm text-[#57534E]">
@@ -467,7 +467,7 @@ export default function DashboardPage() {
           </p>
           <Link
             href="/animals/new"
-            className="mt-3 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+            className="mt-3 inline-block rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
           >
             Pehla janwar add karen
           </Link>

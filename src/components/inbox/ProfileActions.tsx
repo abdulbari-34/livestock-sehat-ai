@@ -68,7 +68,7 @@ export default function ProfileActions({ userId }: { userId: string }) {
   return (
     <div>
       {error && (
-        <p className="mb-3 rounded-xl border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
+        <p className="mb-3 rounded-full border border-[#B91C1C]/30 bg-red-50 px-3 py-2 text-sm font-medium text-[#B91C1C]">
           {error}
         </p>
       )}
@@ -81,8 +81,8 @@ export default function ProfileActions({ userId }: { userId: string }) {
               disabled={busy}
               className={
                 following
-                  ? "rounded-xl border border-[#2D6A4F] px-4 py-2 font-semibold text-[#2D6A4F] disabled:opacity-60"
-                  : "rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white disabled:opacity-60"
+                  ? "rounded-full border border-[#16A34A] px-4 py-2 font-semibold text-[#15803D] disabled:opacity-60"
+                  : "rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white disabled:opacity-60"
               }
             >
               {busy
@@ -95,7 +95,7 @@ export default function ProfileActions({ userId }: { userId: string }) {
               type="button"
               onClick={handleMessage}
               disabled={msgBusy}
-              className="rounded-xl border border-[#2D6A4F] px-4 py-2 font-semibold text-[#2D6A4F] disabled:opacity-60"
+              className="rounded-full border border-[#16A34A] px-4 py-2 font-semibold text-[#15803D] disabled:opacity-60"
             >
               {msgBusy ? "Khul raha hai..." : "Message karen"}
             </button>
@@ -103,7 +103,7 @@ export default function ProfileActions({ userId }: { userId: string }) {
         ) : (
           <a
             href="/auth"
-            className="rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white"
+            className="rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white"
           >
             Follow ya message ke liye sign in karen
           </a>

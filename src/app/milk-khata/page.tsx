@@ -21,9 +21,9 @@ const inputCls =
   "w-full rounded-xl border border-[#D6D3D1] bg-white px-3 py-2 text-sm text-[#1C1917] focus:border-brand-600 focus:outline-none";
 const labelCls = "mb-1 block text-sm font-medium text-stone-700";
 const btnPrimary =
-  "rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50";
+  "rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50";
 const btnSecondary =
-  "rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 hover:bg-brand-50";
+  "rounded-full border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700 hover:bg-brand-50";
 const cardCls = "rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5";
 
 function todayStr(): string {
@@ -346,7 +346,7 @@ export default function MilkKhataPage() {
     return (
       <main className="mx-auto max-w-5xl px-4 py-8">
         <div className={cardCls}>
-          <h1 className="text-2xl font-bold text-brand-900">
+          <h1 className="text-2xl font-extrabold text-[#111827]">
             Milk &amp; Khata
           </h1>
           <p className="mt-2 text-[#57534E]">
@@ -363,7 +363,7 @@ export default function MilkKhataPage() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="text-3xl font-bold text-brand-900">Milk &amp; Khata</h1>
+      <h1 className="text-3xl font-extrabold text-[#111827]">Milk &amp; Khata</h1>
       <p className="mt-1 text-[#57534E]">
         Rozana doodh, khata (income / expense) aur breeding record — sab aik
         jagah.
@@ -393,7 +393,7 @@ export default function MilkKhataPage() {
               key={al.animal.id}
               className="rounded-2xl border border-amber-300 bg-amber-50 p-5"
             >
-              <p className="font-semibold text-amber-700">
+              <p className="font-semibold text-amber-800">
                 Doodh kam ho gaya: {animalLabel(al.animal)} — aaj{" "}
                 {al.todayTotal}L, average {al.avg}L. Sehat Check karen.
               </p>
@@ -410,7 +410,7 @@ export default function MilkKhataPage() {
 
       {/* ---- (a) Daily milk entry ---- */}
       <section className={`${cardCls} mt-6`}>
-        <h2 className="text-xl font-bold text-brand-900">
+        <h2 className="text-xl font-bold text-[#111827]">
           Rozana Doodh (Daily Milk Entry)
         </h2>
         <form onSubmit={submitMilk} className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -488,7 +488,7 @@ export default function MilkKhataPage() {
           </div>
         </form>
 
-        <h3 className="mt-6 text-lg font-semibold text-brand-900">
+        <h3 className="mt-6 text-lg font-semibold text-[#111827]">
           Milk History (Pichle 14 din)
         </h3>
         {milkRecords.length === 0 ? (
@@ -531,7 +531,7 @@ export default function MilkKhataPage() {
 
       {/* ---- (c) Khata ---- */}
       <section className={`${cardCls} mt-6`}>
-        <h2 className="text-xl font-bold text-brand-900">
+        <h2 className="text-xl font-bold text-[#111827]">
           Khata (Income / Expense)
         </h2>
 
@@ -555,7 +555,7 @@ export default function MilkKhataPage() {
                 Rs {monthIncome.toLocaleString("en-PK")}
               </p>
             </div>
-            <div className="rounded-xl bg-[#F5F5F4] px-4 py-2">
+            <div className="rounded-full bg-[#F5F5F4] px-4 py-2">
               <p className="text-xs text-[#57534E]">Total Expense</p>
               <p className="font-bold text-stone-800">
                 Rs {monthExpense.toLocaleString("en-PK")}
@@ -563,7 +563,7 @@ export default function MilkKhataPage() {
             </div>
             <div className="rounded-xl bg-brand-50 px-4 py-2">
               <p className="text-xs text-[#57534E]">Balance</p>
-              <p className="font-bold text-brand-900">
+              <p className="font-bold text-[#111827]">
                 Rs {(monthIncome - monthExpense).toLocaleString("en-PK")}
               </p>
             </div>
@@ -670,7 +670,7 @@ export default function MilkKhataPage() {
           </div>
         </form>
 
-        <h3 className="mt-6 text-lg font-semibold text-brand-900">
+        <h3 className="mt-6 text-lg font-semibold text-[#111827]">
           Transactions
         </h3>
         {transactions.length === 0 ? (
@@ -688,7 +688,7 @@ export default function MilkKhataPage() {
                   <span
                     className={
                       t.type === "income"
-                        ? "rounded-full bg-[#EAF4EC] px-2 py-0.5 text-xs font-semibold text-[#1B4332]"
+                        ? "rounded-full bg-[#EAF4EC] px-2 py-0.5 text-xs font-semibold text-[#166534]"
                         : "rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-800"
                     }
                   >
@@ -721,7 +721,7 @@ export default function MilkKhataPage() {
 
       {/* ---- (d) Breeding ---- */}
       <section className={`${cardCls} mt-6`}>
-        <h2 className="text-xl font-bold text-brand-900">
+        <h2 className="text-xl font-bold text-[#111827]">
           Breeding Records
         </h2>
 
@@ -732,7 +732,7 @@ export default function MilkKhataPage() {
                 key={b.id}
                 className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3"
               >
-                <p className="font-semibold text-amber-700">
+                <p className="font-semibold text-amber-800">
                   Calving due soon:{" "}
                   {animalById.get(b.animal_id)
                     ? animalLabel(animalById.get(b.animal_id)!)
@@ -837,7 +837,7 @@ export default function MilkKhataPage() {
           </div>
         </form>
 
-        <h3 className="mt-6 text-lg font-semibold text-brand-900">
+        <h3 className="mt-6 text-lg font-semibold text-[#111827]">
           Breeding Events
         </h3>
         {breeding.length === 0 ? (
@@ -867,7 +867,7 @@ export default function MilkKhataPage() {
                 </span>
                 <span className="flex items-center gap-3">
                   {b.expected_calving_date && (
-                    <span className="text-amber-700">
+                    <span className="text-amber-800">
                       Expected calving: {b.expected_calving_date}
                     </span>
                   )}

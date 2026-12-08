@@ -6,6 +6,7 @@ import type { SehatTip, TipComment } from "@/lib/tips";
 import CommentSection from "@/components/tips/CommentSection";
 import LikeSaveButtons from "@/components/tips/LikeSaveButtons";
 import FollowButton from "@/components/tips/FollowButton";
+import ReadAloudButton from "@/components/voice/ReadAloudButton";
 import { CreatorAvatar, VetBadge } from "@/components/tips/TipCard";
 
 interface TipDetailClientProps {
@@ -103,7 +104,8 @@ export default function TipDetailClient({
             />
           ) : null}
         </div>
-        <div className="mt-3">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <ReadAloudButton text={tip.description} label="Tip sunen" />
           {checked ? (
             <LikeSaveButtons
               tipId={tip.id}

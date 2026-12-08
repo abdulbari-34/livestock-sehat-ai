@@ -141,7 +141,7 @@ export default function TipCard({
         </p>
       ) : null}
       {tip.video_url ? (
-        <div className="relative mx-auto w-full max-w-[420px] bg-black">
+        <div className="relative w-full bg-black">
           <video
             ref={videoRef}
             src={tip.video_url}
@@ -154,7 +154,7 @@ export default function TipCard({
           />
         </div>
       ) : (
-        <div className="flex aspect-[9/16] w-full max-w-[420px] items-center justify-center bg-[#EAF4EC] px-6 text-center text-sm text-[#57534E]">
+        <div className="flex aspect-[9/16] w-full items-center justify-center bg-[#EAF4EC] px-6 text-center text-sm text-[#57534E]">
           Is tip ki video abhi available nahi hai.
         </div>
       )}
@@ -251,7 +251,7 @@ export default function TipCard({
             <button
               type="button"
               onClick={() => setReportOpen((v) => !v)}
-              className="rounded-full border border-[#B91C1C] bg-white px-3 py-1.5 text-sm font-semibold text-[#B91C1C]"
+              className="rounded-xl border border-[#B91C1C] bg-white px-3 py-1.5 text-sm font-semibold text-[#B91C1C]"
             >
               Report
             </button>

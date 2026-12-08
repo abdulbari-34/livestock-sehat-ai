@@ -128,7 +128,7 @@ export default async function TipDetailPage({
 
         <div className="overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-sm">
           {tip.video_url ? (
-            <div className="mx-auto w-full max-w-[480px] bg-black">
+            <div className="mx-auto w-full max-w-[420px] bg-black">
               <video
                 src={tip.video_url}
                 poster={tip.thumbnail_url ?? undefined}
@@ -140,7 +140,7 @@ export default async function TipDetailPage({
               />
             </div>
           ) : (
-            <div className="flex aspect-[9/16] w-full max-w-[480px] items-center justify-center bg-[#EAF4EC] px-6 text-center text-sm text-[#57534E]">
+            <div className="mx-auto flex aspect-[9/16] w-full max-w-[420px] items-center justify-center bg-[#EAF4EC] px-6 text-center text-sm text-[#57534E]">
               Is tip ki video abhi available nahi hai.
             </div>
           )}

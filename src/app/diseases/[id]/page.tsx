@@ -19,13 +19,13 @@ function urgencyBadge(urgency: Urgency) {
   }
   if (urgency === "urgent") {
     return (
-      <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-700">
+      <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800">
         Urgent — foran vet se rabta karen
       </span>
     );
   }
   return (
-    <span className="inline-block rounded-full bg-brand-100 px-3 py-1 text-sm font-bold text-brand-700">
+    <span className="inline-block rounded-full bg-brand-100 px-3 py-1 text-sm font-bold text-brand-800">
       Normal
     </span>
   );
@@ -72,7 +72,7 @@ export default function DiseaseDetailPage() {
         <p className="text-sm text-red-600">{error || "Bimari nahi mili."}</p>
         <Link
           href="/diseases"
-          className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+          className="mt-4 inline-block rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
         >
           Disease library par wapas
         </Link>
@@ -88,16 +88,16 @@ export default function DiseaseDetailPage() {
 
       <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-bold text-brand-900">
+          <h1 className="text-2xl font-extrabold text-[#111827]">
             {disease.name} {disease.name_urdu ? `(${disease.name_urdu})` : ""}
           </h1>
           {urgencyBadge(disease.urgency)}
           {disease.is_verified ? (
-            <span className="inline-block rounded-full bg-brand-100 px-3 py-1 text-sm font-bold text-brand-700">
+            <span className="inline-block rounded-full bg-brand-100 px-3 py-1 text-sm font-bold text-brand-800">
               Verified
             </span>
           ) : (
-            <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-700">
+            <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800">
               Unverified
             </span>
           )}
@@ -112,7 +112,7 @@ export default function DiseaseDetailPage() {
 
       <div className="space-y-4 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm p-5">
         <div>
-          <h2 className="font-semibold text-[#1C1917]">Alamat (Symptoms)</h2>
+          <h2 className="font-semibold text-[#111827]">Alamat (Symptoms)</h2>
           {disease.symptoms.length > 0 ? (
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-stone-700">
               {disease.symptoms.map((s, i) => (
@@ -127,14 +127,14 @@ export default function DiseaseDetailPage() {
         </div>
 
         <div>
-          <h2 className="font-semibold text-[#1C1917]">Bachao (Prevention)</h2>
+          <h2 className="font-semibold text-[#111827]">Bachao (Prevention)</h2>
           <p className="mt-1 text-sm text-stone-700">
             {disease.prevention ?? "Bachao ki maloomat abhi darj nahi hain."}
           </p>
         </div>
 
         <div>
-          <h2 className="font-semibold text-[#1C1917]">
+          <h2 className="font-semibold text-[#111827]">
             Treatment guidance — General guidance — dawaai ki khuraak vet batayega
           </h2>
           <p className="mt-1 text-sm text-stone-700">
@@ -149,13 +149,13 @@ export default function DiseaseDetailPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/sehat-check"
-            className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
+            className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
           >
             AI Sehat Check karen
           </Link>
           <Link
             href="/vets"
-            className="rounded-xl border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
+            className="rounded-full border border-brand-600 bg-white px-4 py-2 font-semibold text-brand-700"
           >
             Vet dhoondhen
           </Link>

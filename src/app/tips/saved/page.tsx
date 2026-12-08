@@ -143,7 +143,7 @@ export default function SavedTipsPage() {
 
   return (
     <div className="-mx-4 -my-6 min-h-[70vh] bg-[#FAF9F6] px-4 py-6 sm:-mx-6 sm:px-6">
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-5xl">
         <h1 className="text-2xl font-bold text-[#1B4332]">Saved Tips</h1>
         <p className="mt-1 text-sm text-[#57534E]">
           Apki save ki hui tips, baad mein dekhne ke liye.
@@ -157,7 +157,7 @@ export default function SavedTipsPage() {
             Abhi koi tip nahi hai.
           </p>
         ) : (
-          <div className="mt-4 space-y-6">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tips.map((tip) => (
               <TipCard
                 key={tip.id}

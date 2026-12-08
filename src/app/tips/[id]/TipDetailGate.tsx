@@ -149,7 +149,7 @@ export default function TipDetailGate({ tipId }: { tipId: string }) {
 
         <div className="overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-sm">
           {tip.video_url ? (
-            <div className="mx-auto w-full max-w-[480px] bg-black">
+            <div className="mx-auto w-full max-w-[420px] bg-black">
               <video
                 src={tip.video_url}
                 poster={tip.thumbnail_url ?? undefined}

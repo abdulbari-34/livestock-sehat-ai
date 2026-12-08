@@ -5,27 +5,29 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* Livestock Sehat AI design system: warm paper, deep forest, leaf, sage */
-  --color-brand-50: #eaf4ec;
-  --color-brand-100: #d8ebdd;
-  --color-brand-200: #b7dcc4;
-  --color-brand-300: #8fcfa8;
-  --color-brand-400: #74c69d;
-  --color-brand-500: #40916c;
-  --color-brand-600: #2d6a4f;
-  --color-brand-700: #1b4332;
-  --color-brand-800: #1b4332;
-  --color-brand-900: #1b4332;
-  --color-brand-950: #1c1917;
+  /* Livestock Sehat AI design system: Blood Dost language, green accent.
+     Soft green-tinted page, white cards, vivid green primary. */
+  --color-brand-50: #f0fdf4;
+  --color-brand-100: #dcfce7;
+  --color-brand-200: #bbf7d0;
+  --color-brand-300: #86efac;
+  --color-brand-400: #4ade80;
+  --color-brand-500: #22c55e;
+  --color-brand-600: #16a34a;
+  --color-brand-700: #15803d;
+  --color-brand-800: #166534;
+  --color-brand-900: #14532d;
+  --color-brand-950: #052e16;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
-  background-color: #faf9f6;
+  background-color: #f0fdf4;
   color: #1c1917;
   font-family: var(--font-sans);
   font-size: 15px;
@@ -86,73 +88,44 @@ textarea {
 }
 
 :root {
-  --background: #faf9f6;
-  --foreground: #1c1917;
+  color-scheme: light;
+  --background: #f0fdf4;
+  --foreground: #111827;
   --card: #ffffff;
-  --card-foreground: #1c1917;
+  --card-foreground: #111827;
   --popover: #ffffff;
-  --popover-foreground: #1c1917;
-  --primary: #1b4332;
+  --popover-foreground: #111827;
+  --primary: #15803d;
   --primary-foreground: #ffffff;
-  --secondary: #eaf4ec;
-  --secondary-foreground: #1b4332;
-  --muted: #eaf4ec;
+  --secondary: #dcfce7;
+  --secondary-foreground: #14532d;
+  --muted: #f0fdf4;
   --muted-foreground: #57534e;
-  --accent: #eaf4ec;
-  --accent-foreground: #1b4332;
+  --accent: #dcfce7;
+  --accent-foreground: #14532d;
   --destructive: #b91c1c;
   --border: #e7e5e4;
-  --input: #e7e5e4;
-  --ring: #2d6a4f;
-  --chart-1: #2d6a4f;
-  --chart-2: #74c69d;
-  --chart-3: #1b4332;
+  --input: #d6d3d1;
+  --ring: #16a34a;
+  --chart-1: #16a34a;
+  --chart-2: #4ade80;
+  --chart-3: #15803d;
   --chart-4: #b45309;
   --chart-5: #57534e;
   --radius: 0.75rem;
-  --sidebar: #faf9f6;
-  --sidebar-foreground: #1c1917;
-  --sidebar-primary: #1b4332;
+  --sidebar: #f0fdf4;
+  --sidebar-foreground: #111827;
+  --sidebar-primary: #16a34a;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eaf4ec;
-  --sidebar-accent-foreground: #1b4332;
+  --sidebar-accent: #dcfce7;
+  --sidebar-accent-foreground: #14532d;
   --sidebar-border: #e7e5e4;
-  --sidebar-ring: #2d6a4f;
+  --sidebar-ring: #16a34a;
 }
 
-.dark {
-  --background: #1c1917;
-  --foreground: #faf9f6;
-  --card: #292524;
-  --card-foreground: #faf9f6;
-  --popover: #292524;
-  --popover-foreground: #faf9f6;
-  --primary: #74c69d;
-  --primary-foreground: #1c1917;
-  --secondary: #2d6a4f;
-  --secondary-foreground: #faf9f6;
-  --muted: #292524;
-  --muted-foreground: #d6d3d1;
-  --accent: #2d6a4f;
-  --accent-foreground: #faf9f6;
-  --destructive: #f87171;
-  --border: #44403c;
-  --input: #44403c;
-  --ring: #74c69d;
-  --chart-1: #74c69d;
-  --chart-2: #2d6a4f;
-  --chart-3: #b7dcc4;
-  --chart-4: #d97706;
-  --chart-5: #a8a29e;
-  --sidebar: #1c1917;
-  --sidebar-foreground: #faf9f6;
-  --sidebar-primary: #74c69d;
-  --sidebar-primary-foreground: #1c1917;
-  --sidebar-accent: #2d6a4f;
-  --sidebar-accent-foreground: #faf9f6;
-  --sidebar-border: #44403c;
-  --sidebar-ring: #74c69d;
-}
+/* Light-only site: no .dark block. Nothing in the app ever adds a .dark
+   class, and color-scheme: light above tells browsers not to force-darken
+   the page (the cause of the invisible-text report on the live site). */
 
 @layer base {
   * {
