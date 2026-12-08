@@ -7,6 +7,11 @@ import { supabase } from "@/lib/supabase/client";
 import { ANIMAL_TYPES, PUNJAB_CITIES } from "@/lib/constants";
 import type { AnimalType, Gender } from "@/lib/types";
 import VoiceInput from "@/components/voice/VoiceInput";
+import { ensureProfile } from "@/lib/profile";
+import {
+  uploadListingPhoto,
+  validateListingPhoto,
+} from "@/lib/marketplace-photos";
 
 export const dynamic = "force-dynamic";
 
@@ -23,9 +28,32 @@ export default function NewListingPage() {
   const [city, setCity] = useState(PUNJAB_CITIES[0]);
   const [description, setDescription] = useState("");
   const [photoUrl, setPhotoUrl] = useState("");
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  function onPhotoPicked(file: File | undefined) {
+    if (!file) return;
+    const bad = validateListingPhoto(file);
+    if (bad) {
+      setError(bad);
+      return;
+    }
+    setError(null);
+    if (photoPreview) URL.revokeObjectURL(photoPreview);
+    setPhotoFile(file);
+    setPhotoPreview(URL.createObjectURL(file));
+    setPhotoUrl("");
+  }
+
+  function removePhoto() {
+    if (photoPreview) URL.revokeObjectURL(photoPreview);
+    setPhotoFile(null);
+    setPhotoPreview(null);
+  }
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -43,8 +71,9 @@ export default function NewListingPage() {
       setError("Price Rs mein 0 se zyada honi chahiye.");
       return;
     }
-    if (!photoUrl.trim().startsWith("http")) {
-      setError("Photo URL zaroori hai — ye http se shuru honi chahiye.");
+    const hasPhoto = photoFile !== null || photoUrl.trim().startsWith("http");
+    if (!hasPhoto) {
+      setError("Janwar ki photo zaroori hai — photo upload karen ya link likhen.");
       return;
     }
     const ageNum = Number(ageYears);
@@ -60,11 +89,37 @@ export default function NewListingPage() {
     setSubmitting(true);
     setError(null);
 
+    // seller_id references profiles(id), not auth.users — a signed-in user
+    // with no profile row hits a foreign-key error on insert. Make sure
+    // the row exists first (creates it from sign-up metadata if missing).
+    const profile = await ensureProfile();
+    if ("error" in profile) {
+      setError(profile.error);
+      setSubmitting(false);
+      return;
+    }
+
+    // Upload the picked photo first; the listing stores its public URL.
+    let finalPhotoUrl = photoUrl.trim();
+    let uploadedPath: string | null = null;
+    if (photoFile) {
+      setUploadingPhoto(true);
+      const uploaded = await uploadListingPhoto(photoFile, profile.userId);
+      setUploadingPhoto(false);
+      if ("error" in uploaded) {
+        setError(uploaded.error);
+        setSubmitting(false);
+        return;
+      }
+      finalPhotoUrl = uploaded.url;
+      uploadedPath = uploaded.path;
+    }
+
     const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
     const { data, error: insError } = await supabase
       .from("marketplace_listings")
       .insert({
-        seller_id: userId,
+        seller_id: profile.userId,
         animal_type: animalType,
         breed: breed.trim() || null,
         age_years: ageYears.trim() === "" ? 0 : ageNum,
@@ -72,7 +127,7 @@ export default function NewListingPage() {
         price_pkr: priceNum,
         city,
         description: description.trim() || null,
-        photo_url: photoUrl.trim(),
+        photo_url: finalPhotoUrl,
         status: "available",
         expires_at: expiresAt,
       })
@@ -80,6 +135,12 @@ export default function NewListingPage() {
       .single();
 
     if (insError) {
+      // Listing nahi bani to orphan photo storage mein na chhore.
+      if (uploadedPath) {
+        await supabase.storage
+          .from("marketplace-photos")
+          .remove([uploadedPath]);
+      }
       setError(insError.message);
       setSubmitting(false);
       return;
@@ -208,17 +269,51 @@ export default function NewListingPage() {
           </select>
         </label>
 
-        <label className="block text-sm font-semibold text-stone-700">
-          Photo URL *
+        <div>
+          <span className="block text-sm font-semibold text-stone-700">
+            Janwar ki photo *
+          </span>
+          {photoPreview ? (
+            <div className="mt-1 flex items-start gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photoPreview}
+                alt="Listing photo preview"
+                className="h-28 w-28 rounded-xl border border-[#D6D3D1] object-cover"
+              />
+              <button
+                type="button"
+                onClick={removePhoto}
+                className="rounded-full border border-[#B91C1C] px-3 py-1 text-sm font-semibold text-[#B91C1C]"
+              >
+                Photo hatayen
+              </button>
+            </div>
+          ) : (
+            <label className="mt-1 flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-[#16A34A] bg-[#F0FDF4] px-3 py-6 text-center text-sm font-semibold text-[#166534]">
+              Photo upload karen (gallery ya camera se)
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="hidden"
+                onChange={(e) => onPhotoPicked(e.target.files?.[0])}
+              />
+            </label>
+          )}
+          <p className="mt-1 text-xs text-[#57534E]">
+            JPG, PNG ya WebP — 5 MB tak. Ya neeche photo ka link likhen.
+          </p>
           <input
             type="url"
             value={photoUrl}
-            onChange={(e) => setPhotoUrl(e.target.value)}
-            required
-            className="mt-1 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
-            placeholder="https://... (janwar ki photo ka link)"
+            onChange={(e) => {
+              setPhotoUrl(e.target.value);
+              if (e.target.value.trim() && photoFile) removePhoto();
+            }}
+            className="mt-2 w-full rounded-xl border border-[#D6D3D1] px-3 py-2"
+            placeholder="https://... (photo ka link — optional)"
           />
-        </label>
+        </div>
 
         <label className="block text-sm font-semibold text-stone-700">
           Description
@@ -243,7 +338,11 @@ export default function NewListingPage() {
           disabled={submitting}
           className="rounded-full bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
         >
-          {submitting ? "Publishing..." : "Publish listing"}
+          {submitting
+            ? uploadingPhoto
+              ? "Photo upload ho rahi hai..."
+              : "Publishing..."
+            : "Publish listing"}
         </button>
       </form>
     </div>
