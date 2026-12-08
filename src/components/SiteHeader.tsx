@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase/client";
+import { ensureProfile } from "@/lib/profile";
 
 export interface NavItem {
   href: string;
@@ -21,6 +22,14 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
       const email = data.session?.user?.email ?? null;
       setUserEmail(email);
       if (data.session?.user) {
+        // Guarantee: a signed-in user always has a profiles row. The
+        // sign-up insert is RLS-blocked while email confirmation is
+        // pending (no session yet), and the sign-in form's fallback only
+        // runs on a fresh password sign-in — restored sessions skipped
+        // it, so users ended up with no profile row and hit foreign-key
+        // errors on every insert (marketplace, animals, ...). The header
+        // runs on every page, so this covers every sign-in path.
+        await ensureProfile();
         const { data: profile } = await supabase
           .from("profiles")
           .select("role")

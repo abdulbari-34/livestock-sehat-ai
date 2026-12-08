@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { PUNJAB_CITIES } from "@/lib/constants";
+import { ensureProfile } from "@/lib/profile";
 
 type Mode = "signin" | "signup";
 
@@ -122,22 +123,14 @@ export default function AuthPage() {
     }
     // If email confirmation was on, the profile row could not be created at
     // sign-up (no session yet). Create it now from the sign-up metadata.
+    // The insert used to fail SILENTLY here (error ignored) — that is how
+    // users ended up signed in with no profile row. Surface the error
+    // instead; the header also re-runs this guarantee on every page load.
     if (data.user) {
-      const { data: existing } = await supabase
-        .from("profiles")
-        .select("id")
-        .eq("id", data.user.id)
-        .maybeSingle();
-      if (!existing) {
-        const meta = data.user.user_metadata ?? {};
-        await supabase.from("profiles").insert({
-          id: data.user.id,
-          name: String(meta.name ?? data.user.email ?? "Farmer"),
-          email: data.user.email ?? email.trim(),
-          phone: (meta.phone as string | null) ?? null,
-          city: (meta.city as string | null) ?? null,
-          role: (meta.role as "farmer" | "vet" | undefined) ?? "farmer",
-        });
+      const ensured = await ensureProfile();
+      if ("error" in ensured) {
+        setError(ensured.error);
+        return;
       }
     }
     router.push("/dashboard");
