@@ -34,10 +34,6 @@ body {
   line-height: 1.6;
 }
 
-a {
-  color: var(--color-brand-700);
-}
-
 input,
 select,
 textarea {
@@ -136,5 +132,14 @@ textarea {
   }
   html {
     @apply font-sans;
+  }
+  /* Default link colour MUST live in @layer base, never as a bare rule:
+     a bare (unlayered) `a { color: ... }` beats every Tailwind utility
+     (unlayered author CSS outranks all layers), so it forced dark-green
+     text onto every green-button link (Sign in, hero CTA, footer links,
+     Tip Upload Karen) even though they all carry text-white. In @layer
+     base the default still applies, but text-white and friends win. */
+  a {
+    color: var(--color-brand-700);
   }
 }
