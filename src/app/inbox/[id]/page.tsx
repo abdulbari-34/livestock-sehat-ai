@@ -183,7 +183,7 @@ export default function InboxThreadPage({
           </p>
           <Link
             href="/auth"
-            className="mt-4 inline-block rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white"
+            className="mt-4 inline-block rounded-full bg-[#16A34A] px-4 py-2 font-semibold text-white"
           >
             Sign in karen
           </Link>

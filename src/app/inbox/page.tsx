@@ -155,7 +155,7 @@ export default function InboxPage() {
           </p>
           <Link
             href="/auth"
-            className="mt-4 inline-block rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white"
+            className="mt-4 inline-block rounded-full bg-[#16A34A] px-4 py-2 font-semibold text-white"
           >
             Sign in karen
           </Link>
@@ -211,7 +211,7 @@ export default function InboxPage() {
                   </span>
                 </span>
                 {item.unreadCount > 0 && (
-                  <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-[#15803D] px-1.5 text-xs font-bold text-white">
+                  <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-[#16A34A] px-1.5 text-xs font-bold text-white">
                     {item.unreadCount}
                   </span>
                 )}

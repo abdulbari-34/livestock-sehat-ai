@@ -36,7 +36,7 @@ export function CreatorAvatar({
   }
   return (
     <span
-      className={`${sizeCls} flex items-center justify-center rounded-full bg-[#1B4332] font-bold text-white`}
+      className={`${sizeCls} flex items-center justify-center rounded-full bg-[#16A34A] font-bold text-white`}
       aria-label={name}
     >
       {initialsOf(name)}
@@ -136,7 +136,7 @@ export default function TipCard({
   return (
     <article className="overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-sm">
       {pinned ? (
-        <p className="bg-[#1B4332] px-4 py-2 text-sm font-bold text-white">
+        <p className="bg-[#16A34A] px-4 py-2 text-sm font-bold text-white">
           Aaj ki Tip (Tip of the Day)
         </p>
       ) : null}
@@ -213,7 +213,7 @@ export default function TipCard({
             {tip.city}
           </span>
           {tip.is_official ? (
-            <span className="rounded-full bg-[#1B4332] px-2.5 py-1 text-xs font-semibold text-white">
+            <span className="rounded-full bg-[#16A34A] px-2.5 py-1 text-xs font-semibold text-white">
               Official
             </span>
           ) : null}

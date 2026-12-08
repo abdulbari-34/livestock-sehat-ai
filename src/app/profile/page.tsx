@@ -221,7 +221,7 @@ export default function ProfilePage() {
           </p>
           <Link
             href="/auth"
-            className="mt-4 inline-block rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white"
+            className="mt-4 inline-block rounded-full bg-[#16A34A] px-4 py-2 font-semibold text-white"
           >
             Sign in karen
           </Link>
@@ -357,7 +357,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white disabled:opacity-60"
+            className="rounded-full bg-[#16A34A] px-4 py-2 font-semibold text-white disabled:opacity-60"
           >
             {saving ? "Save ho raha hai..." : "Save karen"}
           </button>

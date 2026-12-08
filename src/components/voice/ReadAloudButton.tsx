@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  VOICE_LANG_CHANGE_EVENT,
+  getVoiceMode,
+  type VoiceMode,
+} from "@/lib/voice-language";
 
 export interface ReadAloudButtonProps {
   text: string;
@@ -11,6 +16,7 @@ export interface ReadAloudButtonProps {
 export default function ReadAloudButton({ text, label = "Sunen", className = "" }: ReadAloudButtonProps) {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [mode, setMode] = useState<VoiceMode>(() => getVoiceMode());
   const speakingRef = useRef(false);
 
   useEffect(() => {
@@ -19,6 +25,10 @@ export default function ReadAloudButton({ text, label = "Sunen", className = "" 
         "speechSynthesis" in window &&
         typeof window.speechSynthesis?.speak === "function"
     );
+    setMode(getVoiceMode());
+    const onModeChange = () => setMode(getVoiceMode());
+    window.addEventListener(VOICE_LANG_CHANGE_EVENT, onModeChange);
+    return () => window.removeEventListener(VOICE_LANG_CHANGE_EVENT, onModeChange);
   }, []);
 
   useEffect(() => {
@@ -50,7 +60,19 @@ export default function ReadAloudButton({ text, label = "Sunen", className = "" 
     try {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "ur-PK";
+      // Same boli the user picked on the mic (Roman Urdu / Urdu /
+      // Punjabi / Saraiki). Falls back to the browser default voice
+      // when no matching voice exists on the device.
+      utterance.lang = mode.ttsLang;
+      try {
+        const base = mode.ttsLang.slice(0, 2).toLowerCase();
+        const voice = window.speechSynthesis
+          .getVoices()
+          .find((v) => v.lang.toLowerCase().startsWith(base));
+        if (voice) utterance.voice = voice;
+      } catch {
+        // Voice lookup is best-effort; lang alone is enough.
+      }
       utterance.onend = () => {
         speakingRef.current = false;
         setSpeaking(false);
@@ -75,10 +97,10 @@ export default function ReadAloudButton({ text, label = "Sunen", className = "" 
       title={speaking ? "Bolna band karen" : "Ye text sunen"}
       aria-label={label}
       aria-pressed={speaking}
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors ${
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-semibold transition-colors ${
         speaking
           ? "animate-pulse border-red-600 bg-red-600 text-white"
-          : "border-[#2D6A4F] bg-white text-[#2D6A4F] hover:bg-[#EAF4EC]"
+          : "border-[#16A34A] bg-[#16A34A] text-white hover:bg-[#15803D]"
       } ${className}`}
     >
       <svg

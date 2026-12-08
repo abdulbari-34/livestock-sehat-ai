@@ -115,7 +115,7 @@ export default function TipDetailGate({ tipId }: { tipId: string }) {
           </p>
           <Link
             href="/tips"
-            className="mt-4 inline-block rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 inline-block rounded-xl bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white"
           >
             Sehat Tips feed par wapas
           </Link>

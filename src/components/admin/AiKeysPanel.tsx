@@ -221,7 +221,7 @@ function ProviderCard({
           type="button"
           onClick={save}
           disabled={saving}
-          className="rounded-full bg-[#15803D] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-full bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save"}
         </button>
@@ -534,7 +534,7 @@ export default function AiKeysPanel() {
           type="button"
           onClick={addProvider}
           disabled={adding}
-          className="mt-3 rounded-full bg-[#15803D] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="mt-3 rounded-full bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           {adding ? "Adding..." : "Add provider"}
         </button>
@@ -557,7 +557,7 @@ export default function AiKeysPanel() {
           type="button"
           onClick={runTry}
           disabled={tryRunning}
-          className="mt-3 rounded-full bg-[#15803D] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="mt-3 rounded-full bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           {tryRunning ? "Chal raha hai..." : "Run"}
         </button>

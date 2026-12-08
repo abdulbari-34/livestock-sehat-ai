@@ -48,7 +48,7 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
     <header className="sticky top-0 z-40 border-b border-[#E7E5E4] bg-white shadow-sm">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2 text-[#111827]">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1B4332] text-lg font-bold text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#16A34A] text-lg font-bold text-white">
             L
           </span>
           <span className="leading-tight">
@@ -98,7 +98,7 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
           ) : (
             <Link
               href="/auth"
-              className="rounded-full bg-[#15803D] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#166534]"
+              className="rounded-full bg-[#16A34A] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#15803D]"
             >
               Sign in
             </Link>
@@ -155,7 +155,7 @@ export default function SiteHeader({ nav }: { nav: NavItem[] }) {
             ) : (
               <Link
                 href="/auth"
-                className="rounded-full bg-[#15803D] px-3 py-2 font-semibold text-white"
+                className="rounded-full bg-[#16A34A] px-3 py-2 font-semibold text-white"
                 onClick={() => setMenuOpen(false)}
               >
                 Sign in

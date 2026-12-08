@@ -115,7 +115,7 @@ export default function LikeSaveButtons({
         aria-pressed={liked}
         className={
           liked
-            ? "rounded-full bg-[#1B4332] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+            ? "rounded-full bg-[#16A34A] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
             : "rounded-full border border-[#2D6A4F] bg-white px-3 py-1.5 text-sm font-semibold text-[#2D6A4F] disabled:opacity-50"
         }
       >
@@ -128,7 +128,7 @@ export default function LikeSaveButtons({
         aria-pressed={saved}
         className={
           saved
-            ? "rounded-full bg-[#1B4332] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+            ? "rounded-full bg-[#16A34A] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
             : "rounded-full border border-[#2D6A4F] bg-white px-3 py-1.5 text-sm font-semibold text-[#2D6A4F] disabled:opacity-50"
         }
       >

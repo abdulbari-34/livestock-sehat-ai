@@ -14,7 +14,7 @@ import VoiceInput from "@/components/voice/VoiceInput";
 
 const chipCls = (active: boolean) =>
   active
-    ? "rounded-full bg-[#1B4332] px-3 py-1.5 text-sm font-semibold text-white"
+    ? "rounded-full bg-[#16A34A] px-3 py-1.5 text-sm font-semibold text-white"
     : "rounded-full border border-[#E7E5E4] bg-white px-3 py-1.5 text-sm font-semibold text-[#57534E]";
 
 export default function TipsFeedPage() {
@@ -182,7 +182,7 @@ export default function TipsFeedPage() {
             </Link>
             <Link
               href="/tips/new"
-              className="rounded-xl bg-[#1B4332] px-3 py-2 text-sm font-semibold text-white"
+              className="rounded-xl bg-[#16A34A] px-3 py-2 text-sm font-semibold text-white"
             >
               Tip Upload Karen
             </Link>

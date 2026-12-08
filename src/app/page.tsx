@@ -58,7 +58,7 @@ export default async function HomePage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/sehat-check"
-            className="rounded-xl bg-[#1B4332] px-5 py-3 font-semibold text-white hover:bg-[#2D6A4F]"
+            className="rounded-xl bg-[#16A34A] px-5 py-3 font-semibold text-white hover:bg-[#15803D]"
           >
             AI Sehat Check karen
           </Link>

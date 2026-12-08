@@ -28,7 +28,7 @@ export default function Avatar({
   return (
     <span
       aria-hidden="true"
-      className="flex shrink-0 items-center justify-center rounded-full bg-[#15803D] font-bold text-white"
+      className="flex shrink-0 items-center justify-center rounded-full bg-[#16A34A] font-bold text-white"
       style={{ width: size, height: size, fontSize: Math.max(13, size * 0.36) }}
     >
       {initials(name)}

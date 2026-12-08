@@ -82,7 +82,7 @@ export default function ProfileActions({ userId }: { userId: string }) {
               className={
                 following
                   ? "rounded-full border border-[#16A34A] px-4 py-2 font-semibold text-[#15803D] disabled:opacity-60"
-                  : "rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white disabled:opacity-60"
+                  : "rounded-full bg-[#16A34A] px-4 py-2 font-semibold text-white disabled:opacity-60"
               }
             >
               {busy
@@ -103,7 +103,7 @@ export default function ProfileActions({ userId }: { userId: string }) {
         ) : (
           <a
             href="/auth"
-            className="rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white"
+            className="rounded-full bg-[#16A34A] px-4 py-2 font-semibold text-white"
           >
             Follow ya message ke liye sign in karen
           </a>

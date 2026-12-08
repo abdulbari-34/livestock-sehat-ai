@@ -271,7 +271,7 @@ export default function CommentSection({
                 type="button"
                 onClick={() => addComment(comment.id, replyBody)}
                 disabled={submitting}
-                className="rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                className="rounded-xl bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
               >
                 {submitting ? "Rukiye..." : "Reply bhejen"}
               </button>
@@ -314,7 +314,7 @@ export default function CommentSection({
                 type="button"
                 onClick={() => addComment(null, body)}
                 disabled={submitting}
-                className="rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                className="rounded-xl bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
               >
                 {submitting ? "Rukiye..." : "Comment bhejen"}
               </button>

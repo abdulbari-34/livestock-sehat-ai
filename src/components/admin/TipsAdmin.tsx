@@ -398,7 +398,7 @@ export default function TipsAdmin() {
                         type="button"
                         onClick={() => approveTip(tip.id)}
                         disabled={busyId === tip.id}
-                        className="rounded-full bg-[#15803D] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+                        className="rounded-full bg-[#16A34A] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
                       >
                         Approve
                       </button>
@@ -487,7 +487,7 @@ export default function TipsAdmin() {
                   type="button"
                   onClick={() => pickTipOfDay(tip.id)}
                   disabled={busyId === tip.id || tip.is_tip_of_day}
-                  className="rounded-full bg-[#15803D] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+                  className="rounded-full bg-[#16A34A] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
                 >
                   {tip.is_tip_of_day ? "Selected" : "Tip of the Day banayen"}
                 </button>

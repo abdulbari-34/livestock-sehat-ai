@@ -165,7 +165,7 @@ export default async function TipDetailPage({
                 {tip.city}
               </span>
               {tip.is_official ? (
-                <span className="rounded-full bg-[#1B4332] px-2.5 py-1 text-xs font-semibold text-white">
+                <span className="rounded-full bg-[#16A34A] px-2.5 py-1 text-xs font-semibold text-white">
                   Official
                 </span>
               ) : null}

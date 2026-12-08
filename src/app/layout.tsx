@@ -39,11 +39,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="mx-auto min-h-[70vh] w-full max-w-6xl bg-[#F0FDF4] px-4 py-6 sm:px-6">
           {children}
         </main>
-        <footer className="bg-[#1B4332] text-white">
+        <footer className="bg-[#16A34A] text-white">
           <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3 sm:px-6">
             <div>
               <p className="text-lg font-bold text-white">Livestock Sehat AI</p>
-              <p className="mt-2 text-sm text-[#D8EBDD]">
+              <p className="mt-2 text-sm text-white/90">
                 Janwaron ki sehat, AI ki madad se. Built for small farmers in
                 Punjab, Pakistan — 1 to 50 animals.
               </p>
@@ -51,24 +51,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div>
               <p className="font-semibold text-white">Quick links</p>
               <ul className="mt-2 space-y-1 text-sm">
-                <li><Link href="/tips" className="text-[#D8EBDD] hover:text-white">Sehat Tips</Link></li>
-                <li><Link href="/sehat-check" className="text-[#D8EBDD] hover:text-white">AI Sehat Check</Link></li>
-                <li><Link href="/animals" className="text-[#D8EBDD] hover:text-white">My Animals</Link></li>
-                <li><Link href="/vets" className="text-[#D8EBDD] hover:text-white">Find a Vet</Link></li>
-                <li><Link href="/marketplace" className="text-[#D8EBDD] hover:text-white">Marketplace</Link></li>
-                <li><Link href="/community" className="text-[#D8EBDD] hover:text-white">Community</Link></li>
-                <li><Link href="/inbox" className="text-[#D8EBDD] hover:text-white">Inbox</Link></li>
+                <li><Link href="/tips" className="text-white/90 hover:text-white">Sehat Tips</Link></li>
+                <li><Link href="/sehat-check" className="text-white/90 hover:text-white">AI Sehat Check</Link></li>
+                <li><Link href="/animals" className="text-white/90 hover:text-white">My Animals</Link></li>
+                <li><Link href="/vets" className="text-white/90 hover:text-white">Find a Vet</Link></li>
+                <li><Link href="/marketplace" className="text-white/90 hover:text-white">Marketplace</Link></li>
+                <li><Link href="/community" className="text-white/90 hover:text-white">Community</Link></li>
+                <li><Link href="/inbox" className="text-white/90 hover:text-white">Inbox</Link></li>
               </ul>
             </div>
             <div>
               <p className="font-semibold text-white">Zaroori baat</p>
-              <p className="mt-2 text-sm text-[#D8EBDD]">
+              <p className="mt-2 text-sm text-white/90">
                 AI sirf mashwara deta hai — ilaaj nahi. Bimari ki tasdeeq aur
                 dawaai ki khuraak hamesha vet se confirm karen.
               </p>
             </div>
           </div>
-          <div className="border-t border-[#2D6A4F] py-4 text-center text-xs text-[#B7DCC4]">
+          <div className="border-t border-white/25 py-4 text-center text-xs text-white/80">
             Livestock Sehat AI — built by Abdul Bari, BS Computer Science, MNSUAM Multan.
           </div>
         </footer>

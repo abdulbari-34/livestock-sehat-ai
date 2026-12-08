@@ -58,7 +58,7 @@ export default function FollowButton({
         className={
           following
             ? "rounded-full border border-[#E7E5E4] bg-white px-3 py-1 text-xs font-semibold text-[#57534E] disabled:opacity-50"
-            : "rounded-full bg-[#1B4332] px-3 py-1 text-xs font-semibold text-white disabled:opacity-50"
+            : "rounded-full bg-[#16A34A] px-3 py-1 text-xs font-semibold text-white disabled:opacity-50"
         }
       >
         {busy ? "Rukiye..." : following ? "Following" : "Follow"}
@@ -72,7 +72,7 @@ export function FollowSignInHint() {
   return (
     <Link
       href="/auth"
-      className="rounded-full bg-[#1B4332] px-3 py-1 text-xs font-semibold text-white"
+      className="rounded-full bg-[#16A34A] px-3 py-1 text-xs font-semibold text-white"
     >
       Follow karne ke liye sign in karen
     </Link>

@@ -132,7 +132,7 @@ export default function SavedTipsPage() {
           </p>
           <Link
             href="/auth"
-            className="mt-4 inline-block rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 inline-block rounded-xl bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white"
           >
             Sign In
           </Link>

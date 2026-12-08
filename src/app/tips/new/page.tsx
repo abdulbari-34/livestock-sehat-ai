@@ -364,7 +364,7 @@ export default function UploadTipPage() {
           </p>
           <Link
             href="/auth"
-            className="mt-4 inline-block rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 inline-block rounded-xl bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white"
           >
             Sign In
           </Link>
@@ -387,7 +387,7 @@ export default function UploadTipPage() {
           </p>
           <Link
             href="/tips/my"
-            className="mt-4 inline-block rounded-xl bg-[#1B4332] px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 inline-block rounded-xl bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white"
           >
             Meri Tips dekhen
           </Link>
@@ -522,7 +522,7 @@ export default function UploadTipPage() {
                     aria-pressed={active}
                     className={
                       active
-                        ? "rounded-full bg-[#1B4332] px-3 py-1.5 text-sm font-semibold text-white"
+                        ? "rounded-full bg-[#16A34A] px-3 py-1.5 text-sm font-semibold text-white"
                         : "rounded-full border border-[#E7E5E4] bg-white px-3 py-1.5 text-sm font-semibold text-[#57534E]"
                     }
                   >
@@ -559,7 +559,7 @@ export default function UploadTipPage() {
             type="button"
             onClick={submit}
             disabled={uploading || checkingVideo}
-            className="w-full rounded-xl bg-[#1B4332] px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+            className="w-full rounded-xl bg-[#16A34A] px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
           >
             {uploading
               ? "Upload ho rahi hai..."

@@ -105,7 +105,7 @@ export default function SehatCheckResultPage() {
         <p className="mt-2 text-sm text-[#B91C1C]">Ye result ap ka nahi hai.</p>
         <Link
           href="/sehat-check"
-          className="mt-4 inline-block rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white"
+          className="mt-4 inline-block rounded-xl bg-[#16A34A] px-4 py-2 font-semibold text-white"
         >
           Apna Sehat Check karen
         </Link>
@@ -120,7 +120,7 @@ export default function SehatCheckResultPage() {
         <p className="mt-2 text-sm text-[#B91C1C]">{error || "Result nahi mila."}</p>
         <Link
           href="/sehat-check"
-          className="mt-4 inline-block rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white"
+          className="mt-4 inline-block rounded-xl bg-[#16A34A] px-4 py-2 font-semibold text-white"
         >
           Sehat Check par wapas
         </Link>
@@ -240,7 +240,7 @@ export default function SehatCheckResultPage() {
           </p>
           <Link
             href={vetHref}
-            className="mt-3 inline-block rounded-xl bg-[#1B4332] px-4 py-2 font-semibold text-white"
+            className="mt-3 inline-block rounded-xl bg-[#16A34A] px-4 py-2 font-semibold text-white"
           >
             Qareebi vet find karen
           </Link>

@@ -59,7 +59,7 @@ export default function MessageThread({
                 <div
                   className={`max-w-[80%] rounded-2xl px-3 py-2 shadow-sm ${
                     mine
-                      ? "bg-[#1B4332] text-white"
+                      ? "bg-[#16A34A] text-white"
                       : "border border-[#E7E5E4] bg-white text-[#1C1917]"
                   }`}
                 >
@@ -110,7 +110,7 @@ export default function MessageThread({
           <button
             type="submit"
             disabled={sendDisabled || sending || !body.trim()}
-            className="shrink-0 rounded-full bg-[#15803D] px-4 py-2 font-semibold text-white disabled:opacity-60"
+            className="shrink-0 rounded-full bg-[#16A34A] px-4 py-2 font-semibold text-white disabled:opacity-60"
           >
             {sending ? "Bhej rahe hain..." : "Bhejen"}
           </button>
