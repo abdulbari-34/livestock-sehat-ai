@@ -91,6 +91,32 @@ export default function VoiceInput({
   const fallbackIndexRef = useRef(0);
   const modeRef = useRef(mode);
   const onResultRef = useRef(onResult);
+  // Safety net: Chrome sometimes never fires onend after stop() (notably
+  // when the recogniser never really started — no mic/audio). Without
+  // this the button stays stuck red. endHold arms this timer; onend
+  // clears it. 1500ms is long enough for a normal onend, short enough
+  // that a stuck button visibly recovers.
+  const stopTimerRef = useRef<number | null>(null);
+
+  function clearStopTimer() {
+    if (stopTimerRef.current !== null) {
+      window.clearTimeout(stopTimerRef.current);
+      stopTimerRef.current = null;
+    }
+  }
+
+  function forceReset() {
+    clearStopTimer();
+    holdingRef.current = false;
+    try {
+      recognitionRef.current?.stop();
+    } catch {
+      // Already stopped; ignore.
+    }
+    recognitionRef.current = null;
+    setHolding(false);
+    deliverFinal();
+  }
 
   useEffect(() => {
     onResultRef.current = onResult;
@@ -108,6 +134,7 @@ export default function VoiceInput({
   useEffect(() => {
     return () => {
       holdingRef.current = false;
+      clearStopTimer();
       try {
         recognitionRef.current?.stop();
       } catch {
@@ -168,6 +195,7 @@ export default function VoiceInput({
       // while the button is still held.
     };
     recognition.onend = () => {
+      clearStopTimer();
       recognitionRef.current = null;
       if (holdingRef.current) {
         // Chrome can stop on long pauses even in continuous mode.
@@ -181,15 +209,17 @@ export default function VoiceInput({
     return recognition;
   }
 
-  function startRecognition(lang: string) {
+  function startRecognition(lang: string): boolean {
     try {
       const recognition = createRecognition(lang);
-      if (!recognition) return;
+      if (!recognition) return false;
       recognitionRef.current = recognition;
       recognition.start();
+      return true;
     } catch {
       // start() while already running etc. — onend/onerror handles it.
       recognitionRef.current = null;
+      return false;
     }
   }
 
@@ -201,7 +231,11 @@ export default function VoiceInput({
     fallbackIndexRef.current = 0;
     holdingRef.current = true;
     setHolding(true);
-    startRecognition(modeRef.current.recognitionLang);
+    if (!startRecognition(modeRef.current.recognitionLang)) {
+      // Recogniser never started — do not leave the button stuck red.
+      setNote("Mic start nahi ho saka — dobara dabayen");
+      forceReset();
+    }
   }
 
   function endHold() {
@@ -221,6 +255,16 @@ export default function VoiceInput({
       deliverFinal();
     }
     // onend delivers the final text once the recogniser actually stops.
+    // If onend never fires (no-mic environment), the timer recovers.
+    clearStopTimer();
+    stopTimerRef.current = window.setTimeout(() => {
+      stopTimerRef.current = null;
+      if (!holdingRef.current) {
+        recognitionRef.current = null;
+        setHolding(false);
+        deliverFinal();
+      }
+    }, 1500);
   }
 
   function changeMode(id: VoiceModeId) {
