@@ -39,7 +39,7 @@ interface ProviderKeyRow {
 }
 
 function defaultModel(provider: string): string {
-  if (provider === "gemini") return "gemini-3.8-flash";
+  if (provider === "gemini") return "gemini-3.5-flash-lite";
   if (provider === "openai") return "gpt-4o-mini";
   if (provider === "grok") return "grok-2";
   return "";
@@ -50,7 +50,7 @@ function envGeminiEntry(key: string): ProviderEntry {
     id: "env-gemini",
     provider: "gemini",
     displayName: "Gemini",
-    model: "gemini-3.8-flash",
+    model: "gemini-3.5-flash-lite",
     baseUrl: null,
     key,
     isEnabled: true,
@@ -176,7 +176,7 @@ async function callGemini(
   prompt: string,
   signal: AbortSignal
 ): Promise<string> {
-  const model = provider.model || "gemini-3.8-flash";
+  const model = provider.model || "gemini-3.5-flash-lite";
   const { ok, status, json } = await fetchJson(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(provider.key ?? "")}`,
     {
@@ -291,7 +291,7 @@ async function callAnthropic(
 export async function callProvider(
   provider: ProviderEntry,
   prompt: string,
-  timeoutMs = 60000
+  timeoutMs = 30000
 ): Promise<string> {
   if (!provider.key) throw new Error(`${provider.displayName} ki key set nahi hai.`);
   const controller = new AbortController();
