@@ -24,6 +24,18 @@ export function getServiceSupabase(): SupabaseClient | null {
   });
 }
 
+// User-scoped client: the anon key plus the signed-in user's own JWT, so
+// PostgREST applies RLS exactly as the browser client does. Used for the
+// admin role check, which the browser-side gate on /admin already proves
+// works (the service-role lookup used to fail there even though the
+// profile row is admin).
+export function getUserSupabase(token: string): SupabaseClient {
+  return createClient(supabaseUrl, supabaseAnonKey, {
+    global: { headers: { Authorization: `Bearer ${token}` } },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
 export function isSupabaseConfigured(): boolean {
   return (
     Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL) &&

@@ -2,7 +2,7 @@
 // GET defaults to mode "fallback" when no row exists yet.
 
 import { NextResponse } from "next/server";
-import { getServerSupabase, getServiceSupabase } from "@/lib/supabase/server";
+import { getServerSupabase, getServiceSupabase, getUserSupabase } from "@/lib/supabase/server";
 
 async function requireAdmin(req: Request): Promise<string | NextResponse> {
   const authHeader = req.headers.get("authorization") ?? "";
@@ -20,11 +20,22 @@ async function requireAdmin(req: Request): Promise<string | NextResponse> {
   if (!service) {
     return NextResponse.json({ error: "Server setup incomplete." }, { status: 500 });
   }
-  const { data: profile } = await service
+  // Role check with the user's own JWT, exactly like the browser-side admin
+  // gate on /admin (which works). The service-role lookup used to fail here
+  // even though the profile row is admin; a lookup error is now surfaced
+  // instead of silently becoming "Sirf admin."
+  const userClient = getUserSupabase(token);
+  const { data: profile, error: profileError } = await userClient
     .from("profiles")
     .select("role")
     .eq("id", userId)
     .maybeSingle();
+  if (profileError) {
+    return NextResponse.json(
+      { error: `Profile check failed: ${profileError.message}` },
+      { status: 500 }
+    );
+  }
   if ((profile as { role?: string } | null)?.role !== "admin") {
     return NextResponse.json({ error: "Sirf admin." }, { status: 403 });
   }
