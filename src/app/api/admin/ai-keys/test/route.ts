@@ -107,7 +107,7 @@ export async function POST(req: Request) {
   let reply = "";
   let errorMessage = "";
   try {
-    reply = await callProvider(entry, "Reply with the single word OK.", 20000);
+    reply = await callProvider(entry, "Reply with the single word OK.", 60000);
     ok = reply.trim().length > 0;
     if (!ok) errorMessage = "Khaali jawab mila.";
   } catch (err) {

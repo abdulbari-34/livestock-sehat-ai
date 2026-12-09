@@ -162,7 +162,7 @@ function ProviderCard({
             type="text"
             value={model}
             onChange={(e) => setModel(e.target.value)}
-            placeholder="jaise gemini-2.0-flash"
+            placeholder="jaise gemini-3.8-flash"
             className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
           />
         </div>
@@ -514,7 +514,7 @@ export default function AiKeysPanel() {
               type="text"
               value={newModel}
               onChange={(e) => setNewModel(e.target.value)}
-              placeholder="jaise gemini-2.0-flash"
+              placeholder="jaise gemini-3.8-flash"
               className="mt-1 w-full rounded-xl border border-[#E7E5E4] px-3 py-2 text-sm outline-none focus:border-[#16A34A]"
             />
           </div>
